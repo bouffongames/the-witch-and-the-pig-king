@@ -47,11 +47,11 @@ func _process(delta: float) -> void:
 
 	_dial_parent.rotation_degrees = fposmod(_dial_parent.rotation_degrees + speed * delta, 360.0)
 
-	for p: Pip in _pips:
+	#for p: Pip in _pips:
 		#p.letter.rotation_degrees = -p.angle - dial_parent.rotation_degrees
 
-		if _angle_is_inside_arc(0, _dial_parent.rotation_degrees + p.angle, p.arc_size):
-			_letter_texture.texture = p.letter.texture
+		#if _angle_is_inside_arc(0, _dial_parent.rotation_degrees + p.angle, p.arc_size):
+			#_letter_texture.texture = p.letter.texture
 
 	#_sequence_arrow_texture.visible = not _sequence.is_empty()
 	if _sequence.is_empty():
