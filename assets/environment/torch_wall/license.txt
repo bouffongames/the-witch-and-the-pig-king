@@ -1,0 +1,8 @@
+https://godotshaders.com/shader/stylized-fire-3d/
+https://github.com/gdquest-demos/godot-shaders
+https://github.com/gdquest-demos/godot-shaders/blob/main/LICENSE
+
+Shader code available under MIT
+Assets available under CC-BY-NC-SA 4.0 (must credit GDQuest)
+
+GDQuest adapted stylized fire from Unity tutorial by https://x.com/minionsart

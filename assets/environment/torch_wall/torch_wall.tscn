@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cg8fc5cmg0y30"]
+
+[ext_resource type="PackedScene" uid="uid://b624quu3lu0eo" path="res://assets/kaykit_dungeon/environment/torchWall.gltf.glb" id="1_4nyjp"]
+[ext_resource type="AudioStream" uid="uid://5wr7l1chr1xa" path="res://assets/sfx/the_witch_sfx_torch.wav" id="2_xoxuo"]
+[ext_resource type="Shader" uid="uid://566sncl6uwbq" path="res://assets/environment/torch_wall/flame.gdshader" id="3_jpl1i"]
+[ext_resource type="Texture2D" uid="uid://djmvcjn4u8ihw" path="res://assets/environment/torch_wall/hole_noise.png" id="4_jpl1i"]
+[ext_resource type="Texture2D" uid="uid://bei8hhwaj52ql" path="res://assets/environment/torch_wall/fire_mask.png" id="5_jpl1i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jpl1i"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_aew64"]
+sky_material = SubResource("ProceduralSkyMaterial_jpl1i")
+
+[sub_resource type="Environment" id="Environment_f6nqf"]
+background_mode = 2
+sky = SubResource("Sky_aew64")
+tonemap_mode = 3
+tonemap_white = 2.0
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xoxuo"]
+render_priority = 0
+shader = ExtResource("3_jpl1i")
+shader_parameter/noise_texture = ExtResource("4_jpl1i")
+shader_parameter/texture_mask = ExtResource("5_jpl1i")
+shader_parameter/emission_intensity = 2.0
+shader_parameter/time_scale = 3.0
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/edge_softness = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_c81q6"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_jpl1i"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.557, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_jpl1i"]
+colors = PackedColorArray(0.98039216, 0.8, 0, 1, 1, 0, 0.44705883, 0)
+
+[node name="TorchWall" unique_id=273786331 instance=ExtResource("1_4nyjp")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=763897925]
+environment = SubResource("Environment_f6nqf")
+
+[node name="torchWall" parent="." index="1" unique_id=505298091]
+layers = 2
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="2" unique_id=893375285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83705735, 0.6436939)
+light_color = Color(0.8616326, 0.4362361, 9.62615e-07, 1)
+light_specular = 0.0
+shadow_enabled = true
+shadow_caster_mask = 1
+omni_range = 5.545771
+
+[node name="TorchSound" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1984155571]
+stream = ExtResource("2_xoxuo")
+volume_db = -3.0
+autoplay = true
+max_distance = 14.0
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." index="4" unique_id=1315353340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6415185, 0.6)
+material_override = SubResource("ShaderMaterial_xoxuo")
+cast_shadow = 0
+amount = 50
+randomness = 0.74
+fixed_fps = 30
+draw_order = 1
+mesh = SubResource("QuadMesh_c81q6")
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 0.5
+linear_accel_min = 4.0
+linear_accel_max = 4.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_jpl1i")
+color_ramp = SubResource("Gradient_jpl1i")
