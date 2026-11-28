@@ -57,6 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _icons.keys().has(event_key.keycode):
 		if _sequence[_seq_idx].value == event_key.keycode:
+			AudioManager.play_ui("validate")
 			var texture: TextureRect = _sequence[_seq_idx].input
 			texture.modulate = SUCCESS_COLOR
 			_seq_idx += 1
@@ -160,6 +161,7 @@ func _animate_hide() -> void:
 
 func _animate_failure() -> void:
 	# for texture: TextureRect in _textures:
+	AudioManager.play_ui("esc")
 	for seq: SequenceEntry in _sequence:
 		var texture: TextureRect = seq.input
 		var tween: Tween = create_tween()

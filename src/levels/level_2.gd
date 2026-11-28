@@ -14,6 +14,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioManager.play_music("level2")
 	player.hud.enable_spells("merge")  # exclude merge spell in case we loaded a checkpoint
 	
 	# if player gets to close to boundaries reset level
@@ -66,14 +67,14 @@ func _on_scene_restarting() -> void:
 
 
 func _on_journal_interacted() -> void:
-	AudioManager.play_sfx("journal discovered")
+	AudioManager.play_sfx("journal discovered", 0.0, 0.0, -7.0)
 	Global.game.merge_spell_learned = true
 
 	journal.hide()
 	Dialogue.play_from_string("""
 	You have learned the Merge spell!
 	You can now quickly evade guards by merging with the floor.
-	Press 'R' to quickly hide and evade chasing guards!
+	Press 'Q' to quickly hide and evade chasing guards!
 	""")
 
 	await Dialogue.dialogue_ended
@@ -141,6 +142,7 @@ func _on_journal_interacted() -> void:
 
 func _on_door_interacted() -> void:
 	AudioManager.play_sfx("wood door next level")
+	AudioManager.stop_music(1.0)
 	Global.scene.change(Const.SCENE_LEVEL_03)
 
 

@@ -170,6 +170,7 @@ func _restart_level() -> void:
 
 
 func _pause_game() -> void:
+	AudioManager.play_ui("esc")
 	state = MenuState.NONE
 	options_menu.state = Options.MenuState.NONE
 	_was_paused_before = get_tree().paused

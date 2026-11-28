@@ -80,6 +80,7 @@ func _on_scene_restarting() -> void:
 
 func _on_door_interacted() -> void:
 	AudioManager.play_sfx("wood door next level")
+	AudioManager.stop_music(1.0)
 	Global.scene.change(Const.SCENE_LEVEL_02)
 
 

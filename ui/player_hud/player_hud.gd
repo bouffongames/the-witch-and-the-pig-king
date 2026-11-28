@@ -336,4 +336,16 @@ func _finish_self_spell(spell: SelfSpell, success: bool) -> void:
 
 
 func _on_read_mind_button_pressed() -> void:
-	AudioManager.play_sfx("active spell", 0.0, 0.0, -15.0)
+	AudioManager.play_sfx("active spell", 0.0, 0.0, -8.0)
+
+
+func _on_merge_button_pressed() -> void:
+	AudioManager.play_sfx("active spell", 0.0, 0.0, -8.0)
+
+
+func _on_mind_control_button_pressed() -> void:
+	AudioManager.play_sfx("active spell", 0.0, 0.0, -8.0)
+
+
+func _on_anger_button_pressed() -> void:
+	AudioManager.play_sfx("active spell", 0.0, 0.0, -8.0)

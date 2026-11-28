@@ -256,6 +256,7 @@ func _animate_hide() -> void:
 
 
 func _animate_lock_arrow() -> void:
+	AudioManager.play_sfx("dial click", 0.0, 0.0, -5.0)
 	var tween: Tween = create_tween()
 	var init_position: Vector2 = _arrow_texture.position
 	tween.tween_property(

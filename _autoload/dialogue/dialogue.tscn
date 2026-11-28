@@ -68,7 +68,7 @@ bus = &"SFX"
 
 [node name="WitchBlip" type="AudioStreamPlayer2D" parent="." unique_id=1416842692]
 stream = SubResource("AudioStreamRandomizer_xggbr")
-pitch_scale = 1.6
+pitch_scale = 1.2
 
 [node name="NarratorBlip" type="AudioStreamPlayer2D" parent="." unique_id=911112045]
 stream = SubResource("AudioStreamRandomizer_i1pto")

@@ -13,21 +13,31 @@
 [ext_resource type="AudioStream" uid="uid://6ce1xryve380" path="res://assets/sfx/the_witch_UI_esc.wav" id="6_gv0l6"]
 [ext_resource type="AudioStream" uid="uid://dth11jtu74ds7" path="res://assets/sfx/the_witch_sfx_movement_click.wav" id="7_gv0l6"]
 [ext_resource type="AudioStream" uid="uid://ddhxyl4uo0ijp" path="res://assets/sfx/the_witch_sfx_journal_discovered.wav" id="7_k2rf7"]
-[ext_resource type="AudioStream" uid="uid://cukhmb7ktpxd6" path="res://assets/music/the_witch_level1.ogg" id="7_xk672"]
+[ext_resource type="AudioStream" uid="uid://c51linjel1voi" path="res://assets/sfx/the_witch_sfx_pressure_plate.wav" id="8_vvu61"]
+[ext_resource type="AudioStream" uid="uid://ca5jyp8x64fp8" path="res://assets/sfx/the_witch_sfx_trap.wav" id="9_2v3q7"]
+[ext_resource type="AudioStream" uid="uid://cbxsf7w7i4qnb" path="res://assets/sfx/the_witch_sfx_minigame_dial_click.wav" id="10_iiia5"]
 [ext_resource type="AudioStream" uid="uid://5hc8sokaigio" path="res://assets/sfx/the_witch_sfx_minigame_circle_step_success.wav" id="11_3gghr"]
+[ext_resource type="AudioStream" uid="uid://ddqvqfupy2of0" path="res://assets/music/the_witch_music_level1.ogg" id="12_s2ilq"]
+[ext_resource type="AudioStream" uid="uid://bl8ekbqrndvv6" path="res://assets/music/the_witch_music_level2.ogg" id="13_3erdm"]
+[ext_resource type="AudioStream" uid="uid://c5h57nh0oy0le" path="res://assets/music/the_witch_music_level3.ogg" id="14_voyxu"]
 
 [node name="AudioManager" type="Node2D" unique_id=1475408820]
 script = ExtResource("1_ttvpj")
 sfx_library = Dictionary[String, AudioStream]({
 "active spell": ExtResource("6_buyb6"),
+"dial click": ExtResource("10_iiia5"),
 "journal discovered": ExtResource("7_k2rf7"),
 "open metal door": ExtResource("5_vm143"),
+"plate pressed": ExtResource("8_vvu61"),
 "spell failed": ExtResource("3_3gghr"),
 "spell success": ExtResource("2_aboh3"),
+"trap": ExtResource("9_2v3q7"),
 "wood door next level": ExtResource("4_3gghr")
 })
 music_library = Dictionary[String, AudioStream]({
-"level1": ExtResource("7_xk672"),
+"level1": ExtResource("12_s2ilq"),
+"level2": ExtResource("13_3erdm"),
+"level3": ExtResource("14_voyxu"),
 "theme": ExtResource("2_8stsb")
 })
 ui_library = Dictionary[String, AudioStream]({

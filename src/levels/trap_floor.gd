@@ -31,6 +31,7 @@ func enable(bake: bool = true) -> void:
 
 func disable() -> void:
 	if is_instance_valid(door):
+		AudioManager.play_sfx("trap", 0.0, 0.0)
 		door.disabled = false
 
 	for tile: StaticBody3D in floor_tiles:

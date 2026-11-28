@@ -329,4 +329,7 @@ label_settings = SubResource("LabelSettings_bh0t8")
 unique_name_in_owner = true
 layout_mode = 1
 
+[connection signal="pressed" from="Control/HBoxContainer/MergeButton" to="." method="_on_merge_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/ReadMindButton" to="." method="_on_read_mind_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/MindControlButton" to="." method="_on_mind_control_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/AngerButton" to="." method="_on_anger_button_pressed"]

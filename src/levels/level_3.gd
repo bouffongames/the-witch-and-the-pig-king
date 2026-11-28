@@ -10,6 +10,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioManager.play_music("level3")
 	player.hud.enable_spells("mind control")  # exclude mind control spell in case we loaded a checkpoint
 	
 	for g: Guard in get_tree().get_nodes_in_group("Guard"):
@@ -46,6 +47,7 @@ func _on_scene_restarting() -> void:
 
 
 func _on_journal_interacted() -> void:
+	AudioManager.play_sfx("journal discovered", 0.0, 0.0, -7.0)
 	Global.game.mind_control_spell_learned = true
 
 	journal.hide()
@@ -64,6 +66,7 @@ func _on_door_interacted() -> void:
 
 func _on_pressure_tile_state_changed(pressed: bool) -> void:
 	if pressed:
+		AudioManager.play_sfx("plate pressed", 0.0, 0.0, 2.0)
 		trap.disable()  # the trap is permanently disabled
 
 

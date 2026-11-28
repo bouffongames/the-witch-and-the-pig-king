@@ -8,7 +8,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ighfc"]
 shader = ExtResource("3_ayqse")
-shader_parameter/blur_amount = 1.5000000712500001
+shader_parameter/blur_amount = 1.50000007125
+shader_parameter/mix_amount = 0.5
 
 [node name="Menu" type="CanvasLayer" unique_id=1980467688 node_paths=PackedStringArray("resume_game_menu_button", "restart_level_menu_button", "options_menu_button", "return_to_main_menu_button", "back_button", "options_menu")]
 layer = 10
