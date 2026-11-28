@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://e84obh6rkmtw" path="res://src/levels/level_1.gd" id="1_qehtc"]
 [ext_resource type="Script" uid="uid://vyc2re6lskqy" path="res://src/actors/player/follow_target.gd" id="2_i13qr"]
+[ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="2_xyn7s"]
 [ext_resource type="Script" uid="uid://b75hmodvj1h3" path="res://src/actors/player/player_controller.gd" id="3_i14qy"]
 [ext_resource type="PackedScene" uid="uid://djejd13sihbqb" path="res://src/actors/player/player.tscn" id="4_4noo8"]
 [ext_resource type="PackedScene" uid="uid://cwdedgjg7fm3b" path="res://assets/environment/tile/tile_brick_large_cracked_b.tscn" id="5_ofrt1"]
@@ -27,7 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://bexpxa0g5doeq" path="res://assets/kaykit_dungeon/environment/stool.gltf.glb" id="24_e7kbp"]
 [ext_resource type="PackedScene" uid="uid://c57lbujuobsnf" path="res://assets/environment/door_gate.tscn" id="24_ofrt1"]
 [ext_resource type="Script" uid="uid://dynj51bteb77q" path="res://src/levels/door_gate.gd" id="24_owqi3"]
-[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall.tscn" id="24_rxcxo"]
+[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="24_rxcxo"]
 [ext_resource type="PackedScene" uid="uid://bdas2l4s82wcw" path="res://assets/kaykit_dungeon/environment/tableSmall.gltf.glb" id="25_etdeu"]
 [ext_resource type="PackedScene" uid="uid://c4jetnxroevwg" path="res://assets/kaykit_dungeon/environment/tableLarge.gltf.glb" id="27_maga3"]
 [ext_resource type="PackedScene" uid="uid://b4yg3e503cet5" path="res://assets/kaykit_dungeon/environment/pots.gltf.glb" id="31_h8g0h"]
@@ -57,23 +58,6 @@
 [ext_resource type="PackedScene" uid="uid://b6j7vqhy4td3s" path="res://interactable/key.tscn" id="55_rxcxo"]
 [ext_resource type="PackedScene" uid="uid://dtd37pfrkn0y" path="res://assets/kaykit_dungeon/environment/crateDark.gltf.glb" id="56_263vh"]
 [ext_resource type="PackedScene" uid="uid://bcrff5oxseojs" path="res://assets/kaykit_dungeon/environment/cratePlatform_medium.gltf.glb" id="57_wu0k3"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4u2fb"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_127ug"]
-sky_material = SubResource("ProceduralSkyMaterial_4u2fb")
-
-[sub_resource type="Environment" id="Environment_awv4v"]
-background_mode = 1
-sky = SubResource("Sky_127ug")
-ambient_light_source = 2
-ambient_light_color = Color(0.26063833, 0.28769162, 0.54944974, 1)
-adjustment_enabled = true
-adjustment_brightness = 1.32
-adjustment_contrast = 1.04
-adjustment_saturation = 0.82
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_cln75"]
 vertices = PackedVector3Array(-16.75, 1.5, -8.250034, -16.75, 1.5, 8.999966, -15.25, 1.5, 8.999966, -15.25, 1.5, -8.250034, -4.25, 2.5, 7.7499657, -4.25, 2.5, 8.499966, -2.25, 2.5, 8.749966, -1.5, 2.5, 7.7499657, 12.25, 2.5, -1.0000343, 11.75, 2.5, -1.0000343, 11.5, 2.5, 15.749966, 12.25, 2.5, 16.249966, 1.75, 2.5, -0.50003433, -0.25, 2.5, -0.25003433, -0.25, 2.5, 0.49996567, 2.25, 2.5, 0.49996567, -1.5, 2.5, 15.749966, -14.5, 2.5, 16.249966, -3.5, 2.5, 0.49996567, -3.5, 2.5, -0.25003433, -5.75, 2.5, -0.50003433, -6.5, 2.5, 0.49996567, -13.75, 2.5, -0.50003433, -13.75, 2.5, -7.5000343, -14.25, 2.5, -8.250034, 11.5, 2.5, -7.5000343, 11.75, 2.5, -5.0000343, 12.25, 2.5, -5.0000343, 12.25, 2.5, -8.250034, -13.75, 2.5, 0.74996567, -10.75, 2.5, 0.49996567, -10.75, 2.5, -0.25003433, -14.5, 2.5, 14.249966, -13.75, 2.5, 7.4999657, -13.75, 2.5, 8.749966, -7.75, 2.5, 8.499966, -7.75, 2.5, 7.7499657, -2.5, 2.5, 15.749966, -6.25, 2.5, -7.2500343, -5.75, 2.5, -7.2500343, -13.5, 2.5, 15.749966, 2.5, 2.5, -7.5000343, 1.5, 2.5, -7.5000343, -8.5, 1.5, 6.7499657, -8.5, 1.5, 5.2499657, -11.25, 1.5, 5.4999657, -12.5, 1.5, 6.7499657, -7.25, 1.5, 1.4999657, -7.25, 1.5, -6.5000343, -9.75, 1.5, -1.0000343, -10, 1.5, 1.4999657, -8.5, 1.5, 2.7499657, -11.5, 1.5, 2.7499657, -12.5, 1.5, 1.4999657, -12.5, 1.5, -6.5000343, -12.5, 1.5, -1.2500343, -2.75, 1.5, -1.2500343, -2.5, 1.5, -0.75003433, 0.75, 1.5, -1.2500343, -4.75, 1.5, -1.5000343, 0.75, 1.5, -6.5000343, -4.5, 1.5, -6.5000343, 8.25, 1.5, 2.4999657, 8.5, 1.5, 3.9999657, 10.75, 1.5, 3.9999657, 10.75, 1.5, -6.5000343, 3.5, 1.5, 0.99996567, 5.5, 1.5, 2.7499657, 3.5, 1.5, -6.5000343, -7, 1.5, 6.7499657, -6.75, 1.5, 7.2499657, -5.5, 1.5, 7.2499657, -5.25, 1.5, 6.7499657, -1, 1.5, 1.4999657, -1.25, 1.5, 0.74996567, -2.5, 1.5, 0.74996567, -2.75, 1.5, 1.4999657, -0.5, 1.5, 6.9999657, -0.25, 1.5, 1.4999657, 3.25, 1.5, 1.4999657, 5.5, 1.5, 5.2499657, 6, 1.5, 8.999966, 6, 1.5, 5.4999657, 5.5, 1.5, 9.499966, -0.5, 1.5, 9.499966, -10.5, 2, 3.4999657, -10.5, 2, 4.4999657, -9.5, 2, 4.4999657, -9.5, 2, 3.4999657, 6.5, 2, 3.4999657, 6.5, 2, 4.4999657, 7.5, 2, 4.4999657, 7.5, 2, 3.4999657, 5.75, 1.5, 11.999966, 5.5, 1.5, 11.499966, 5.25, 1.5, 14.749966, 8.25, 1.5, 5.4999657, 8.5, 1.5, 9.249966, 8.5, 1.5, 11.749966, 10.75, 1.5, 14.749966, -5.25, 1.5, 9.499966, -5.5, 1.5, 8.749966, -6.75, 1.5, 8.749966, -7, 1.5, 9.499966, -3.25, 1.5, 14.749966, -3.25, 1.5, 9.499966, -12.75, 1.5, 14.499966, -12.5, 1.5, 9.499966, -0.5, 1.5, 14.749966, 6.5, 2, 9.999966, 6.5, 2, 10.999966, 7.5, 2, 10.999966, 7.5, 2, 9.999966)
@@ -107,7 +91,7 @@ door_gate = NodePath("NavigationRegion3D/Objects/DoorGate")
 key = NodePath("Key")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1505161459]
-environment = SubResource("Environment_awv4v")
+environment = ExtResource("2_xyn7s")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1478223155]
 transform = Transform3D(-0.94653, -0.30446136, 0.106697194, 0.3139637, -0.79322964, 0.5217409, -0.07421457, 0.52734244, 0.8464055, 0, 15, 0)
@@ -393,7 +377,7 @@ script = ExtResource("24_owqi3")
 _body = NodePath("StaticBody3D")
 _navigation_region = NodePath("../..")
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]
@@ -517,7 +501,7 @@ transform = Transform3D(0.9979803, 0.06257694, 0.010927665, -0.06332877, 0.96660
 [node name="crate_gltf" parent="NavigationRegion3D/Decorations" unique_id=881540509 instance=ExtResource("55_4vvpn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.909088, 0, 12.742737)
 
-[node name="crate" parent="NavigationRegion3D/Decorations/crate_gltf" index="0" unique_id=1191946455]
+[node name="crate" parent="NavigationRegion3D/Decorations/crate_gltf" index="0" unique_id=269847566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
 [node name="crateDark_gltf" parent="NavigationRegion3D/Decorations" unique_id=1850862491 instance=ExtResource("56_263vh")]

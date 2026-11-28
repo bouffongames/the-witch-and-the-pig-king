@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5b6vxsegpamc" path="res://src/levels/level_3.gd" id="1_q0622"]
 [ext_resource type="Script" uid="uid://vyc2re6lskqy" path="res://src/actors/player/follow_target.gd" id="2_hfgta"]
+[ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="2_riius"]
 [ext_resource type="Script" uid="uid://b75hmodvj1h3" path="res://src/actors/player/player_controller.gd" id="3_d27vx"]
 [ext_resource type="PackedScene" uid="uid://djejd13sihbqb" path="res://src/actors/player/player.tscn" id="4_3wteo"]
 [ext_resource type="Script" uid="uid://di8ia8eclgux0" path="res://src/levels/hide_all_walls.gd" id="5_e0xi3"]
@@ -24,27 +25,10 @@
 [ext_resource type="PackedScene" uid="uid://spptx3iy7hdi" path="res://interactable/journal.tscn" id="20_p0eqc"]
 [ext_resource type="PackedScene" uid="uid://bqe28gf57rcvi" path="res://assets/environment/table_medium.tscn" id="22_1b36e"]
 [ext_resource type="PackedScene" uid="uid://ctxs6hds4tgqv" path="res://interactable/door.tscn" id="23_l01ui"]
-[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall.tscn" id="24_4ph4p"]
+[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="24_4ph4p"]
 [ext_resource type="PackedScene" uid="uid://cn46wukpklx24" path="res://assets/environment/pressure_tile.tscn" id="26_d27vx"]
 [ext_resource type="PackedScene" uid="uid://qxt8gh0jjaw5" path="res://src/actors/guard/guard.tscn" id="26_hfgta"]
 [ext_resource type="Script" uid="uid://bmhnud26sb0hs" path="res://src/actors/guard/thought.gd" id="28_3wteo"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4u2fb"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_127ug"]
-sky_material = SubResource("ProceduralSkyMaterial_4u2fb")
-
-[sub_resource type="Environment" id="Environment_awv4v"]
-background_mode = 1
-sky = SubResource("Sky_127ug")
-ambient_light_source = 2
-ambient_light_color = Color(0.26063833, 0.28769162, 0.54944974, 1)
-adjustment_enabled = true
-adjustment_brightness = 1.32
-adjustment_contrast = 1.04
-adjustment_saturation = 0.82
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_cln75"]
 vertices = PackedVector3Array(-16.75, 1.5, -8.250034, -16.75, 1.5, 26.999966, -15.25, 1.5, 26.999966, -15.25, 1.5, -8.250034, -4.25, 2.5, -4.7500343, -3.5, 2.5, -4.7500343, -3.5, 2.5, -7.5000343, -4.5, 2.5, -7.5000343, 35.5, 2.5, -7.5000343, 36.25, 2.5, -8.250034, -14.25, 2.5, -8.250034, 35.5, 2.5, 24.499966, 35.75, 2.5, 27.249966, 36.25, 2.5, 27.249966, 35.75, 2.5, 23.499966, -14.25, 2.5, -4.7500343, -13.75, 2.5, -4.7500343, -13.5, 2.5, -7.7500343, 16.25, 2.5, 23.749966, 16.25, 2.5, 24.499966, -5.25, 1.5, -2.0000343, -4, 1.5, -2.2500343, -4, 1.5, -3.7500343, -5.25, 1.5, -4.0000343, -12.5, 1.5, -4.0000343, -10, 1.5, 0.74996567, -8, 1.5, 0.74996567, -5.25, 1.5, -6.5000343, -12.5, 1.5, -6.5000343, -9.75, 1.5, 2.2499657, -8.25, 1.5, 2.2499657, -5.25, 1.5, 0.74996567, -13, 1.5, -3.7500343, -12.5, 1.5, 0.74996567, -2.5, 1.5, -2.0000343, -2.5, 1.5, -4.0000343, 7, 1.5, 0.74996567, 7.25, 1.5, -6.5000343, -2.5, 1.5, 0.74996567, -2.5, 1.5, -6.5000343, 18, 1.5, 0.74996567, 19.5, 1.5, 0.74996567, 19.25, 1.5, -6.5000343, 8.5, 1.5, 0.74996567, 8.75, 1.5, 1.2499657, 17.75, 1.5, 1.2499657, 26.75, 1.5, 0.74996567, 27, 1.5, -6.5000343, 28, 1.5, 0.74996567, 34.75, 1.5, 0.49996567, 34.75, 1.5, -6.5000343, -13.75, 2.5, 1.4999657, -13.75, 2.5, -1.2500343, -14.25, 2.5, -1.2500343, 36.25, 2.5, 30.749966, 35.75, 2.5, 30.749966, 35.5, 2.5, 33.749966, 36.25, 2.5, 34.249966, -13.5, 2.5, 33.749966, -14.5, 2.5, 34.249966, -13.75, 2.5, 2.7499657, -10.75, 2.5, 2.4999657, -10.75, 2.5, 1.7499657, -14.5, 2.5, 32.249966, -4.5, 2.5, 1.7499657, -7.25, 2.5, 1.7499657, -7.25, 2.5, 2.4999657, -3.5, 2.5, 1.7499657, -3.5, 2.5, -1.2500343, -4.25, 2.5, -1.2500343, 7.75, 2.5, 2.4999657, 7.75, 2.5, 1.7499657, 28.5, 1.5, 5.9999657, 27.25, 1.5, 6.2499657, 27.25, 1.5, 7.7499657, 28.5, 1.5, 7.9999657, 34.75, 1.5, 13.749966, 28.5, 1.5, 13.249966, 28, 1.5, 13.499966, 28.5, 1.5, 0.99996567, 7.5, 1.5, 3.4999657, 7.5, 1.5, 5.4999657, 9, 1.5, 5.4999657, 8.75, 1.5, 3.2499657, 17.75, 1.5, 5.2499657, 26.75, 2.5, 5.2499657, 27.25, 2.5, 5.2499657, 27.5, 2.5, 3.9999657, 27.5, 2.5, 1.7499657, 26.5, 2.5, 2.4999657, 18.5, 2.5, 12.499966, 27.25, 2.5, 12.499966, 26.5, 2.5, 11.749966, 19.25, 2.5, 11.499966, 19.25, 2.5, 2.4999657, 18.75, 2.5, 1.7499657, 18.5, 2.5, 10.249966, 27.25, 2.5, 8.749966, 26.75, 2.5, 8.749966, -5.25, 1.5, 18.499966, -4, 1.5, 18.249966, -4, 1.5, 16.749966, -5.25, 1.5, 16.499966, -5.5, 1.5, 21.999966, -8, 1.5, 3.4999657, -10, 1.5, 3.4999657, -5.5, 1.5, 5.7499657, -5.5, 1.5, 8.249966, -4, 1.5, 5.4999657, -4, 1.5, 3.4999657, -5.25, 1.5, 11.499966, -3.5, 1.5, 11.249966, -3.75, 1.5, 8.499966, -12.5, 1.5, 3.4999657, -12.5, 1.5, 21.999966, 6.5, 1.5, 5.7499657, -2.5, 1.5, 5.7499657, 6.5, 1.5, 8.249966, -2.5, 1.5, 8.249966, 7.75, 1.5, 11.249966, 7.75, 1.5, 8.499966, 25.75, 1.5, 7.9999657, 25.75, 1.5, 5.9999657, 22, 1.5, 5.4999657, 22, 1.5, 8.249966, 20.5, 1.5, 8.499966, 20.25, 1.5, 10.749966, 25.75, 1.5, 10.749966, 20.5, 1.5, 3.4999657, 20.5, 1.5, 5.2499657, 25.75, 1.5, 3.4999657, 9.25, 1.5, 11.249966, 9.5, 1.5, 8.249966, 9.5, 1.5, 5.7499657, 9.5, 1.5, 12.499966, 17.5, 1.5, 12.499966, -4.5, 2, 6.4999657, -4.5, 2, 7.4999657, -3.5, 2, 7.4999657, -3.5, 2, 6.4999657, 7.5, 2, 6.4999657, 7.5, 2, 7.4999657, 8.5, 2, 7.4999657, 8.5, 2, 6.4999657, -3.5, 2.5, 22.249966, -3.5, 2.5, 19.249966, -4.25, 2.5, 19.249966, -4.5, 2.5, 20.749966, -4.5, 2.5, 22.999966, -4.25, 2.5, 12.249966, -3.5, 2.5, 12.749966, 7.5, 2.5, 12.999966, 8.5, 2.5, 12.249966, 7.75, 2.5, 21.999966, 8.25, 2.5, 22.999966, 8.5, 2.5, 14.249966, -4.25, 2.5, 15.749966, -3.5, 2.5, 15.749966, 9.5, 1.5, 23.249966, 15.25, 1.5, 23.499966, 15.5, 1.5, 22.749966, 17.5, 1.5, 12.999966, 17.25, 1.5, 22.749966, 17.75, 1.5, 13.499966, 34.75, 1.5, 22.749966, -2.5, 1.5, 18.499966, -2.5, 1.5, 16.499966, 6.75, 1.5, 21.249966, 6.75, 1.5, 13.999966, -2.5, 1.5, 13.999966, -2.75, 1.5, 21.249966, -4, 1.5, 32.749966, -4, 1.5, 30.499966, -5.5, 1.5, 30.249966, -12.75, 1.5, 32.749966, -5.5, 1.5, 27.749966, -4, 1.5, 27.499966, -4, 1.5, 23.999966, -5.5, 1.5, 23.749966, 9.25, 1.5, 23.999966, 8, 1.5, 23.999966, 8, 1.5, 27.499966, 9.5, 1.5, 27.749966, 15.25, 1.5, 25.249966, 15.75, 1.5, 25.499966, 6.5, 1.5, 30.249966, -2.5, 1.5, 30.249966, 8, 1.5, 32.749966, 8, 1.5, 30.499966, -2.5, 1.5, 27.749966, 6.5, 1.5, 27.749966, 9.5, 1.5, 30.249966, 18.25, 1.5, 32.749966, 18.25, 1.5, 25.499966, -4.5, 2, 28.499966, -4.5, 2, 29.499966, -3.5, 2, 29.499966, -3.5, 2, 28.499966, 7.5, 2, 28.499966, 7.5, 2, 29.499966, 8.5, 2, 29.499966, 8.5, 2, 28.499966)
@@ -72,7 +56,7 @@ trap = NodePath("NavigationRegion3D/Floor/TrapFloor")
 checkpoint_player_marker = NodePath("CheckpointPlayerMarker3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1505161459]
-environment = SubResource("Environment_awv4v")
+environment = ExtResource("2_riius")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1478223155]
 transform = Transform3D(-0.94653, -0.30446136, 0.106697194, 0.3139637, -0.79322964, 0.52174085, -0.07421457, 0.52734244, 0.8464054, 12, 15, 0)
@@ -123,13 +107,13 @@ navigation_region = NodePath("../..")
 [node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor" unique_id=140091081 instance=ExtResource("19_7pmeb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor/floor_tile_big_spikes2" index="0" unique_id=550836998]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor/floor_tile_big_spikes2" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
 
 [node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor" unique_id=961473235 instance=ExtResource("19_7pmeb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor/floor_tile_big_spikes3" index="0" unique_id=550836998]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor/floor_tile_big_spikes3" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
 [node name="TileBrickLarge" parent="NavigationRegion3D/Floor/TrapFloor" unique_id=1480762600 instance=ExtResource("7_q0622")]

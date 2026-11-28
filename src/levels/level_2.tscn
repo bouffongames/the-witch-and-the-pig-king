@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqxer1m0xjl6p" path="res://src/levels/level_2.gd" id="1_3lq0j"]
 [ext_resource type="Script" uid="uid://vyc2re6lskqy" path="res://src/actors/player/follow_target.gd" id="2_7ffci"]
+[ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="2_23pdg"]
 [ext_resource type="Script" uid="uid://b75hmodvj1h3" path="res://src/actors/player/player_controller.gd" id="3_0fyod"]
 [ext_resource type="PackedScene" uid="uid://djejd13sihbqb" path="res://src/actors/player/player.tscn" id="4_jbfxm"]
 [ext_resource type="Script" uid="uid://di8ia8eclgux0" path="res://src/levels/hide_all_walls.gd" id="5_kti34"]
@@ -19,26 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://bqe28gf57rcvi" path="res://assets/environment/table_medium.tscn" id="16_w2s1y"]
 [ext_resource type="PackedScene" uid="uid://ctxs6hds4tgqv" path="res://interactable/door.tscn" id="17_shlah"]
 [ext_resource type="PackedScene" uid="uid://spptx3iy7hdi" path="res://interactable/journal.tscn" id="17_w2s1y"]
-[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall.tscn" id="18_7eiy0"]
+[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="18_7eiy0"]
 [ext_resource type="PackedScene" uid="uid://qxt8gh0jjaw5" path="res://src/actors/guard/guard.tscn" id="21_shlah"]
 [ext_resource type="Script" uid="uid://bmhnud26sb0hs" path="res://src/actors/guard/thought.gd" id="22_b7i67"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4u2fb"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_127ug"]
-sky_material = SubResource("ProceduralSkyMaterial_4u2fb")
-
-[sub_resource type="Environment" id="Environment_awv4v"]
-background_mode = 1
-sky = SubResource("Sky_127ug")
-ambient_light_source = 2
-ambient_light_color = Color(0.26063833, 0.28769162, 0.54944974, 1)
-adjustment_enabled = true
-adjustment_brightness = 1.32
-adjustment_contrast = 1.04
-adjustment_saturation = 0.82
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_cln75"]
 vertices = PackedVector3Array(-16.75, 1.5, -8.75, -16.75, 1.5, -3.75, -15.25, 1.5, -3.75, -15.25, 1.5, -8.75, -14.25, 2.5, -4.75, -13.75, 2.5, -4.75, -13.5, 2.5, -7.75, -14.25, 2.5, -8.5, 6.5, 2.5, -7.75, 15.5, 2.5, -7.75, 28.25, 2.5, -8.25, 5.75, 2.5, -4.75, 6.5, 2.5, -4.75, 5.5, 2.5, -7.75, 15.75, 2.5, -4.75, 16.25, 2.5, -4.75, 16.5, 2.5, -7.75, 27.5, 2.5, -7.75, 27.75, 2.5, -4.75, 28.25, 2.5, -4.75, -12.5, 1.5, -4, -13, 1.5, -3.75, -13, 1.5, -2.25, -12.5, 1.5, -2, 4.75, 1.5, -2, 4.75, 1.5, -4, 4.75, 1.5, -6.5, -12.5, 1.5, -6.75, 6, 1.5, -2.25, 6, 1.5, -3.75, -12.75, 1.5, 0.75, 4.75, 1.5, 0.75, 7.5, 1.5, -2, 7.5, 1.5, -4, 10, 1.5, -1.75, 10, 1.5, -4.5, 11.25, 1.5, -4.75, 11.25, 1.5, -6.5, 11.25, 1.5, 0.75, 11.25, 1.5, -1.5, 7.5, 1.5, 0.75, 7.5, 1.5, -6.5, 12.25, 1.5, -4.5, 12.25, 1.5, -1.75, 14.75, 1.5, 0.75, 15, 1.5, -2.25, 14.75, 1.5, -6.5, 15, 1.5, -3.75, 26.75, 1.5, -6.5, 17.5, 1.5, -6.5, 17.5, 1.5, -4, 17.5, 1.5, -2, 26.75, 1.5, 0.75, 17.5, 1.5, 0.75, -13.75, 2.5, -1.25, -14.25, 2.5, -1.25, -14.5, 2.5, 0.25, -14.5, 2.5, 2.25, -13.5, 2.5, 1.75, 28.25, 2.5, 2.25, 27.5, 2.5, 1.75, 16.5, 2.5, 1.75, 15.5, 2.5, 1.75, 28.25, 2.5, -1.25, 27.75, 2.5, -1.25, 6.5, 2.5, 1.75, 16.25, 2.5, -1.25, 15.75, 2.5, -1.25, 5.5, 2.5, 1.75, 6.5, 2.5, -1.25, 5.75, 2.5, -1.25)
@@ -83,7 +67,7 @@ guard_area = NodePath("GuardArea")
 guard_area_2 = NodePath("GuardArea2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1505161459]
-environment = SubResource("Environment_awv4v")
+environment = ExtResource("2_23pdg")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1478223155]
 transform = Transform3D(-0.94653, -0.30446136, 0.106697194, 0.3139637, -0.79322964, 0.5217409, -0.07421457, 0.52734244, 0.8464055, 0, 15, 0)
