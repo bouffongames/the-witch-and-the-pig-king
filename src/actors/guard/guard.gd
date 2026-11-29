@@ -14,6 +14,7 @@ enum States {
 }
 
 signal mind_control_ended
+signal thought_read
 signal player_caught
 
 var _last_step_index: int = 0
@@ -425,6 +426,7 @@ func is_fighting() -> bool:
 
 
 func read_next_thought() -> Thought:
+	thought_read.emit()
 	if thoughts.is_empty():
 		return null
 	var thought: Thought = thoughts[_next_thought_index % thoughts.size()]
