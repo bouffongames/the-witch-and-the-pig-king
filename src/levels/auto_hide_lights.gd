@@ -4,7 +4,7 @@ extends Node
 const GROUP_NAME: String = "light"
 
 @export var player: Player
-@export var distance: float = 20.0
+@export var distance: float = 22.0
 
 var _torches: Array[TorchWall] = []
 
