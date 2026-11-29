@@ -701,46 +701,46 @@ transform = Transform3D(-4.0565748e-08, 0.17492458, 0.9845817, 5.5036967e-08, 0.
 [node name="TableMedium" parent="NavigationRegion3D/Objects" unique_id=1670430340 instance=ExtResource("22_1b36e")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 20.97085, 1, 6.79547)
 
-[node name="torchWall_gltf" parent="NavigationRegion3D/Objects" unique_id=273786331 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall" parent="NavigationRegion3D/Objects" unique_id=273786331 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.027201, 3.3523002, -7.3515997)
 
-[node name="torchWall_gltf2" parent="NavigationRegion3D/Objects" unique_id=957316735 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall2" parent="NavigationRegion3D/Objects" unique_id=957316735 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.972799, 3.3523002, -7.3515997)
 
-[node name="torchWall_gltf3" parent="NavigationRegion3D/Objects" unique_id=857205719 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall3" parent="NavigationRegion3D/Objects" unique_id=857205719 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9728, 3.3523002, -7.3515997)
 
-[node name="torchWall_gltf4" parent="NavigationRegion3D/Objects" unique_id=1283002061 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall4" parent="NavigationRegion3D/Objects" unique_id=1283002061 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9728, 3.3523002, 2.6484003)
 
-[node name="torchWall_gltf5" parent="NavigationRegion3D/Objects" unique_id=959934131 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall5" parent="NavigationRegion3D/Objects" unique_id=959934131 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9728, 3.3523002, 24.8484)
 
-[node name="torchWall_gltf6" parent="NavigationRegion3D/Objects" unique_id=1568484210 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall6" parent="NavigationRegion3D/Objects" unique_id=1568484210 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9727993, 3.3523002, 23.2484)
 
-[node name="torchWall_gltf7" parent="NavigationRegion3D/Objects" unique_id=2047595408 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall7" parent="NavigationRegion3D/Objects" unique_id=2047595408 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.387914, 3.3523002, 25.738228)
 
-[node name="torchWall_gltf8" parent="NavigationRegion3D/Objects" unique_id=2087058270 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall8" parent="NavigationRegion3D/Objects" unique_id=2087058270 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.387914, 3.3523002, 11.738228)
 
-[node name="torchWall_gltf9" parent="NavigationRegion3D/Objects" unique_id=428158576 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall9" parent="NavigationRegion3D/Objects" unique_id=428158576 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0775242, 3.352304, 2.744224)
 
-[node name="torchWall_gltf10" parent="NavigationRegion3D/Objects" unique_id=607213521 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall10" parent="NavigationRegion3D/Objects" unique_id=607213521 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.077524, 3.352304, 12.744225)
 
-[node name="torchWall_gltf12" parent="NavigationRegion3D/Objects" unique_id=2103215906 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall11" parent="NavigationRegion3D/Objects" unique_id=2103215906 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.277523, 3.352304, -3.2557755)
 
-[node name="torchWall_gltf14" parent="NavigationRegion3D/Objects" unique_id=499828107 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall12" parent="NavigationRegion3D/Objects" unique_id=499828107 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.277523, 3.352304, 7.7442245)
 
-[node name="torchWall_gltf13" parent="NavigationRegion3D/Objects" unique_id=464435646 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall13" parent="NavigationRegion3D/Objects" unique_id=464435646 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.277523, 3.352304, 17.744225)
 
-[node name="torchWall_gltf11" parent="NavigationRegion3D/Objects" unique_id=1874373293 instance=ExtResource("24_4ph4p")]
+[node name="TorchWall14" parent="NavigationRegion3D/Objects" unique_id=1874373293 instance=ExtResource("24_4ph4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0775242, 3.352304, 13.244225)
 
 [node name="PressureTile" parent="NavigationRegion3D" unique_id=38177501 instance=ExtResource("26_d27vx")]
