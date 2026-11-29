@@ -7,3 +7,5 @@ const SCENE_LEVEL_02: String = "uid://bplikc6u1csty"
 const SCENE_LEVEL_03: String = "uid://btnsgvoscovov"
 const SCENE_LEVEL_05: String = "uid://dememh4h0kdqm"
 const SCENE_END: String = "uid://dp46kkon5x0gs"
+
+const SCENE_LIGHT_LEVEL_01: String = "uid://ycfvttfef5xs"

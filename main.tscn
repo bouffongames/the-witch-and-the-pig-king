@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://dlnvnhmdq57n8" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="Theme" uid="uid://cn0rckn5j2dwh" path="res://ui/menu_theme.tres" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cc2wi6cmg5xw1" path="res://ui/credits.tscn" id="2_h2yge"]
+[ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://cnnt08qldu1nf" path="res://ui/options.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://b8xfta1waw3vj" path="res://assets/vectors/the_witch_UI_logo.svg" id="3_lquwl"]
-[ext_resource type="PackedScene" uid="uid://ycfvttfef5xs" path="res://intro.tscn" id="6_7mycd"]
 
-[node name="Main" type="Control" unique_id=295659653 node_paths=PackedStringArray("version_label", "main_menu_container", "play_menu_button", "options_menu_button", "credits_menu_button", "exit_menu_button", "back_button", "options_menu", "credits") groups=["loadable"]]
+[node name="Main" type="Control" unique_id=295659653 node_paths=PackedStringArray("version_label", "background_color", "main_menu_container", "play_menu_button", "options_menu_button", "credits_menu_button", "exit_menu_button", "back_button", "options_menu", "credits") groups=["loadable"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +17,7 @@ grow_vertical = 2
 theme = ExtResource("1_lquwl")
 script = ExtResource("1_ig7tw")
 version_label = NodePath("VersionLabel")
+background_color = NodePath("BackgroundColorRect")
 main_menu_container = NodePath("VBoxContainer/MainMenuContainer")
 play_menu_button = NodePath("VBoxContainer/MainMenuContainer/PlayMenuButton")
 options_menu_button = NodePath("VBoxContainer/MainMenuContainer/OptionsMenuButton")
@@ -25,6 +26,25 @@ exit_menu_button = NodePath("VBoxContainer/MainMenuContainer/ExitMenuButton")
 back_button = NodePath("VBoxContainer/BackButton")
 options_menu = NodePath("VBoxContainer/OptionsMenu")
 credits = NodePath("Credits")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965079884]
+environment = ExtResource("3_272bh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=379246126]
+transform = Transform3D(-0.94653, -0.30446136, 0.10669721, 0.3139637, -0.79322964, 0.5217409, -0.07421457, 0.52734244, 0.84640545, 12, 15, 0)
+light_energy = 0.1
+light_specular = 0.708
+metadata/_edit_lock_ = true
+
+[node name="BackgroundColorRect" type="ColorRect" parent="." unique_id=1213395307]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.007843138, 0.15294118, 1)
 
 [node name="LogoTexture" type="TextureRect" parent="." unique_id=519348441]
 layout_mode = 1
@@ -113,4 +133,5 @@ text = "v.0.0.0"
 visible = false
 layout_mode = 1
 
-[node name="Intro" parent="." unique_id=1863558133 instance=ExtResource("6_7mycd")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=149847627]
+transform = Transform3D(0.6527591, -0.026438823, -0.7571041, 0, 0.99939084, -0.034899715, 0.75756556, 0.022781106, 0.65236145, -9.928875, 2.2790709, 6.6335754)

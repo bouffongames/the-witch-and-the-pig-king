@@ -12,6 +12,7 @@ enum MenuState { NONE, PLAY, OPTIONS, CREDITS, EXIT }
 		return state
 
 @export var version_label: Label
+@export var background_color: ColorRect
 
 @export_group("Root menu")
 @export var main_menu_container: VBoxContainer
@@ -49,6 +50,7 @@ func _ready() -> void:
 		exit_menu_button.pressed.connect(func() -> void: state = MenuState.EXIT)
 		back_button.pressed.connect(func() -> void: state = MenuState.NONE)
 
+		_fade_in_background_async()
 	state = state
 
 
@@ -95,3 +97,20 @@ func _show_credits() -> void:
 
 func _exit() -> void:
 	get_tree().quit.call_deferred()
+
+
+func _fade_in_background_async() -> void:
+	AssetLoader.load_asset_request(Const.SCENE_LIGHT_LEVEL_01, func(_scene_name: String, scene: PackedScene) -> void:
+		add_child(scene.instantiate())
+		var tween: Tween = create_tween()
+		tween.tween_property(
+				background_color,
+				"modulate",
+				Color(Color.BLACK, 0.0),
+				0.743
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_callback(
+			func() -> void:
+				background_color.visible = false
+		)
+	)
