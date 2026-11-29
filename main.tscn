@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cc2wi6cmg5xw1" path="res://ui/credits.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cnnt08qldu1nf" path="res://ui/options.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://b8xfta1waw3vj" path="res://assets/vectors/the_witch_UI_logo.svg" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ycfvttfef5xs" path="res://intro.tscn" id="6_7mycd"]
 
 [node name="Main" type="Control" unique_id=295659653 node_paths=PackedStringArray("version_label", "main_menu_container", "play_menu_button", "options_menu_button", "credits_menu_button", "exit_menu_button", "back_button", "options_menu", "credits") groups=["loadable"]]
 layout_mode = 3
@@ -111,3 +112,5 @@ text = "v.0.0.0"
 [node name="Credits" parent="." unique_id=75008228 instance=ExtResource("2_h2yge")]
 visible = false
 layout_mode = 1
+
+[node name="Intro" parent="." unique_id=1863558133 instance=ExtResource("6_7mycd")]
