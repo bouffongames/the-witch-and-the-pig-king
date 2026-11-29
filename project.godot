@@ -21,6 +21,7 @@ config/icon="uid://b8xfta1waw3vj"
 Global="*uid://ctrvyy3ig3g2p"
 Dialogue="*uid://c3kgblex5wnxt"
 AudioManager="*uid://0iu4i4ldepgt"
+AssetLoader="*uid://dm0dhooivtlig"
 
 [debug]
 
