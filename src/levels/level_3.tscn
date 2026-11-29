@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c2lhe82tcve2t" path="res://src/levels/trap_floor.gd" id="5_q0622"]
 [ext_resource type="Shader" uid="uid://rulpqcp21b0" path="res://src/actors/player/cutoff.gdshader" id="6_hfgta"]
 [ext_resource type="PackedScene" uid="uid://k3lqjh81h8bm" path="res://assets/environment/tile/tile_brick_large.tscn" id="7_q0622"]
+[ext_resource type="Script" uid="uid://ciivqwpxtvuve" path="res://src/levels/auto_hide_lights.gd" id="8_6jmr4"]
 [ext_resource type="PackedScene" uid="uid://eh2y8cbc23jv" path="res://assets/environment/tile/tile_brick_large_cracked_a.tscn" id="9_1b36e"]
 [ext_resource type="PackedScene" uid="uid://cwdedgjg7fm3b" path="res://assets/environment/tile/tile_brick_large_cracked_b.tscn" id="9_q0622"]
 [ext_resource type="PackedScene" uid="uid://c81qqfnuy6yqm" path="res://assets/environment/wall/wall_door.tscn" id="11_1b36e"]
@@ -86,6 +87,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.
 [node name="HideAllWalls" type="Node" parent="." unique_id=1271136473]
 script = ExtResource("5_e0xi3")
 cuttoff_shader = ExtResource("6_hfgta")
+
+[node name="AutoHideLights" type="Node" parent="." unique_id=408385208 node_paths=PackedStringArray("player")]
+script = ExtResource("8_6jmr4")
+player = NodePath("../Player")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2044959098]
 navigation_mesh = SubResource("NavigationMesh_cln75")

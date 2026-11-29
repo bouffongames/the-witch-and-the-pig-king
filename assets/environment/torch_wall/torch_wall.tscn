@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cg8fc5cmg0y30"]
 
 [ext_resource type="PackedScene" uid="uid://b624quu3lu0eo" path="res://assets/kaykit_dungeon/environment/torchWall.gltf.glb" id="1_4nyjp"]
+[ext_resource type="Script" uid="uid://b72o5fggr8yen" path="res://assets/environment/torch_wall/torch_wall.gd" id="2_aew64"]
 [ext_resource type="AudioStream" uid="uid://5wr7l1chr1xa" path="res://assets/sfx/the_witch_sfx_torch.wav" id="2_xoxuo"]
 [ext_resource type="Shader" uid="uid://566sncl6uwbq" path="res://assets/environment/torch_wall/flame.gdshader" id="3_jpl1i"]
 [ext_resource type="Texture2D" uid="uid://djmvcjn4u8ihw" path="res://assets/environment/torch_wall/hole_noise.png" id="4_jpl1i"]
@@ -40,7 +41,10 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_jpl1i"]
 colors = PackedColorArray(0.98039216, 0.8, 0, 1, 1, 0, 0.44705883, 0)
 
-[node name="TorchWall" unique_id=273786331 instance=ExtResource("1_4nyjp")]
+[node name="TorchWall" unique_id=273786331 node_paths=PackedStringArray("light", "particles") groups=["light"] instance=ExtResource("1_4nyjp")]
+script = ExtResource("2_aew64")
+light = NodePath("OmniLight3D")
+particles = NodePath("CPUParticles3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=763897925]
 environment = SubResource("Environment_f6nqf")

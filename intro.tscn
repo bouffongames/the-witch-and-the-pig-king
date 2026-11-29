@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ycfvttfef5xs"]
 
 [ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="1_4tbhb"]
+[ext_resource type="Script" uid="uid://ciivqwpxtvuve" path="res://src/levels/auto_hide_lights.gd" id="2_rs8qg"]
 [ext_resource type="PackedScene" uid="uid://djejd13sihbqb" path="res://src/actors/player/player.tscn" id="4_p1e3i"]
 [ext_resource type="PackedScene" uid="uid://k3lqjh81h8bm" path="res://assets/environment/tile/tile_brick_large.tscn" id="5_q6ydb"]
 [ext_resource type="PackedScene" uid="uid://cwdedgjg7fm3b" path="res://assets/environment/tile/tile_brick_large_cracked_b.tscn" id="6_rgnre"]
@@ -70,6 +71,10 @@ current = true
 size = 13.0
 far = 100.0
 metadata/_edit_lock_ = true
+
+[node name="AutoHideLights" type="Node" parent="." unique_id=46036399 node_paths=PackedStringArray("player")]
+script = ExtResource("2_rs8qg")
+player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=606182360 instance=ExtResource("4_p1e3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -2.6)
