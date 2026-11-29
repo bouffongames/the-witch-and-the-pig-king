@@ -2,14 +2,11 @@ class_name DialogueLine
 extends RefCounted
 
 var id: String
-
 var next: DialogueLine
-
 var text: String
-
 var responses: Array[DialogueLine]
-
 var mutations: Array[Dictionary]
+var tags: Array[String]
 
 
 func _to_string() -> String:

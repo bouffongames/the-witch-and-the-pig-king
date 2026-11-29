@@ -27,6 +27,8 @@ func _parse_file(file_string: String) -> DialogueLine:
 	var first_line: DialogueLine = null
 	var prev_line: DialogueLine = null
 	var prev_depth: int
+	
+	var global_tags: Array[String] = []
 
 	for raw_line: String in raw_lines:
 		var depth: int = _get_line_depth(raw_line)
@@ -43,7 +45,14 @@ func _parse_file(file_string: String) -> DialogueLine:
 			text = text.trim_prefix("- ").trim_prefix("-")
 
 		var mutation_result: Dictionary = _scan_mutations(text)
-		line.text = mutation_result.text
+		@warning_ignore("unsafe_call_argument")
+		var tag_result: Dictionary = _scan_tags(mutation_result.text)
+		line.text = tag_result.text
+		
+		line.tags.append_array(global_tags)
+		for tag: Dictionary in tag_result.tags:
+			global_tags.append(tag.type)
+			line.tags.append(tag.type)
 
 		for mutation: Dictionary in mutation_result.mutations:
 			line.mutations.append(mutation)
@@ -94,6 +103,35 @@ func _generate_unique_id() -> String:
 	var hash_value: Variant = hash(time)
 	return "%s" % hash_value
 
+func _scan_tags(text: String) -> Dictionary:
+	var new_text: String = ""
+	var tags: Array[Dictionary] = []
+
+	var is_block: bool = false
+	var block_text: String = ""
+
+	for character: String in text:
+		if character == "{":
+			is_block = true
+			block_text = ""
+			continue
+
+		if character == "}" and is_block:
+			is_block = false
+			var tag: Dictionary = _parse_block(block_text)
+			if not tag.is_empty():
+				tags.append(tag)
+			continue
+
+		if is_block:
+			block_text += character
+		else:
+			new_text += character
+
+	return {
+		"text": new_text,
+		"tags": tags,
+	}
 
 func _scan_mutations(text: String) -> Dictionary:
 	var new_text: String = ""
@@ -110,7 +148,7 @@ func _scan_mutations(text: String) -> Dictionary:
 
 		if character == "]" and is_block:
 			is_block = false
-			var mutation: Dictionary = _parse_mutation_block(block_text)
+			var mutation: Dictionary = _parse_block(block_text)
 			if not mutation.is_empty():
 				mutations.append(mutation)
 			continue
@@ -125,20 +163,20 @@ func _scan_mutations(text: String) -> Dictionary:
 		"mutations": mutations,
 	}
 
-func _parse_mutation_block(block_text: String) -> Dictionary:
+func _parse_block(block_text: String) -> Dictionary:
 	var clean_block_text: String = block_text.strip_edges()
 
 	if clean_block_text.is_empty():
 		return {}
 
 	var split_block: PackedStringArray = clean_block_text.split(" ", false, 1)
-	var mutation_type: String = split_block[0].strip_edges()
-	var mutation_value: String = ""
+	var value_type: String = split_block[0].strip_edges()
+	var value: String = ""
 
 	if split_block.size() > 1:
-		mutation_value = split_block[1].strip_edges()
+		value = split_block[1].strip_edges()
 
 	return {
-		"type": mutation_type,
-		"value": mutation_value,
+		"type": value_type,
+		"value": value,
 	}
