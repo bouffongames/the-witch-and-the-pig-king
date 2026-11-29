@@ -1,7 +1,7 @@
 @tool
 extends Control
 
-enum MenuState { NONE, PLAY, OPTIONS, CREDITS, EXIT }
+enum MenuState { NONE, PLAY, LEVELS, OPTIONS, CREDITS, EXIT }
 
 @export var state: MenuState:
 	set(value):
@@ -27,6 +27,7 @@ enum MenuState { NONE, PLAY, OPTIONS, CREDITS, EXIT }
 @export var credits: Credits
 
 var _is_ready: bool = false
+var _levels: Levels
 
 
 func _ready() -> void:
@@ -51,6 +52,8 @@ func _ready() -> void:
 		back_button.pressed.connect(func() -> void: state = MenuState.NONE)
 
 		_fade_in_background_async()
+		_load_levels_scene_async()
+
 	state = state
 
 
@@ -60,7 +63,10 @@ func _on_options_menu_state_changed() -> void:
 
 func _refresh() -> void:
 	var is_root_menu: bool = (
-		state == MenuState.NONE or state == MenuState.PLAY or state == MenuState.CREDITS
+		state == MenuState.NONE
+		or state == MenuState.PLAY
+		or state == MenuState.CREDITS
+		or state == MenuState.LEVELS
 	)
 	if is_instance_valid(main_menu_container):
 		main_menu_container.visible = is_root_menu
@@ -79,20 +85,29 @@ func _refresh() -> void:
 		_start_game()
 	elif state == MenuState.CREDITS:
 		_show_credits()
+	elif state == MenuState.LEVELS:
+		_show_levels()
 	elif state == MenuState.EXIT:
 		_exit()
 
 
 func _start_game() -> void:
-	AudioManager.stop_music(1.0)
-	AudioManager.play_ui("start_stinger")
-	Global.game.set_state(Game.GameState.PLAYING)
-	Global.scene.change(Const.SCENE_LEVEL_01)
+	if Global.game.progression > 0:
+		state = MenuState.LEVELS
+	else:
+		AudioManager.stop_music(1.0)
+		AudioManager.play_ui("start_stinger")
+		Global.game.set_state(Game.GameState.PLAYING)
+		Global.scene.change(Const.SCENE_LEVEL_01)
 
 
 func _show_credits() -> void:
 	credits_menu_button.release_focus()
 	credits.enter()
+
+
+func _show_levels() -> void:
+	_levels.show()
 
 
 func _exit() -> void:
@@ -113,4 +128,13 @@ func _fade_in_background_async() -> void:
 			func() -> void:
 				background_color.visible = false
 		)
+	)
+
+
+func _load_levels_scene_async() -> void:
+	AssetLoader.load_asset_request(Const.SCENE_LEVELS, func(_scene_name: String, scene: PackedScene) -> void:
+		_levels = scene.instantiate()
+		_levels.visible = false
+		_levels.back_button_pressed.connect(func() -> void: state = MenuState.NONE)
+		add_child(_levels)
 	)

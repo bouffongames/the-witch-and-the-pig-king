@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://dkgdxdskyo4m5"]
+
+[ext_resource type="PackedScene" uid="uid://k3lqjh81h8bm" path="res://assets/environment/tile/tile_brick_large.tscn" id="9_twmlw"]
+[ext_resource type="PackedScene" uid="uid://cwdedgjg7fm3b" path="res://assets/environment/tile/tile_brick_large_cracked_b.tscn" id="10_2u4nv"]
+[ext_resource type="PackedScene" uid="uid://eh2y8cbc23jv" path="res://assets/environment/tile/tile_brick_large_cracked_a.tscn" id="11_myx3n"]
+[ext_resource type="PackedScene" uid="uid://cx3bhve048m2j" path="res://assets/environment/tile/tile_brick_small.tscn" id="12_0dcjt"]
+[ext_resource type="PackedScene" uid="uid://b8el63ser76qu" path="res://assets/environment/wall/wall_end.tscn" id="13_33eeg"]
+[ext_resource type="PackedScene" uid="uid://c81qqfnuy6yqm" path="res://assets/environment/wall/wall_door.tscn" id="14_fakbr"]
+[ext_resource type="PackedScene" uid="uid://byy0xgeatdkby" path="res://assets/environment/wall/wall.tscn" id="15_jkyd6"]
+[ext_resource type="PackedScene" uid="uid://buvxepsslw7h1" path="res://assets/environment/wall/wall_corner.tscn" id="16_jhaea"]
+[ext_resource type="PackedScene" uid="uid://brlb4jasfatec" path="res://assets/environment/wall/wall_split.tscn" id="17_hpefw"]
+[ext_resource type="PackedScene" uid="uid://s6b4c2rqi0eg" path="res://assets/environment/wall/wall_window_gate_front.tscn" id="18_fe0cu"]
+[ext_resource type="PackedScene" uid="uid://spptx3iy7hdi" path="res://interactable/journal.tscn" id="19_sm25k"]
+[ext_resource type="PackedScene" uid="uid://ctxs6hds4tgqv" path="res://interactable/door.tscn" id="20_1hcw6"]
+[ext_resource type="PackedScene" uid="uid://bqe28gf57rcvi" path="res://assets/environment/table_medium.tscn" id="21_nc1ns"]
+[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="22_r1dl2"]
+
+[node name="Level2Light" type="Node3D" unique_id=673513718]
+
+[node name="Floor" type="Node3D" parent="." unique_id=187990930]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="TileBrickLarge3" parent="Floor" unique_id=2135060635 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -0.25000018)
+
+[node name="TileBrickLarge4" parent="Floor" unique_id=518361943 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -6.25)
+
+[node name="TileBrickLarge6" parent="Floor" unique_id=652557641 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -6.25)
+
+[node name="TileBrickLarge7" parent="Floor" unique_id=1381721203 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -0.25)
+
+[node name="TileBrickLarge8" parent="Floor" unique_id=1147216669 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, -0.25)
+
+[node name="TileBrickLarge9" parent="Floor" unique_id=355402811 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, -6.25)
+
+[node name="TileBrickLarge10" parent="Floor" unique_id=1814635026 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -0.25000018)
+
+[node name="TileBrickLarge11" parent="Floor" unique_id=1999998861 instance=ExtResource("9_twmlw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -6.25)
+
+[node name="TileBrickLargeCrackedB" parent="Floor" unique_id=2138159781 instance=ExtResource("10_2u4nv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -0.25)
+
+[node name="TileBrickLargeCrackedA" parent="Floor" unique_id=2038386856 instance=ExtResource("11_myx3n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -6.25)
+
+[node name="TileBrickLargeCrackedA3" parent="Floor" unique_id=1093499241 instance=ExtResource("11_myx3n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, -6.25)
+
+[node name="TileBrickSmall2" parent="Floor" unique_id=1831290347 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 0, 1.75)
+
+[node name="TileBrickSmall" parent="Floor" unique_id=1280369938 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 0, 1.75)
+
+[node name="TileBrickSmall6" parent="Floor" unique_id=668724616 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, -0.25)
+
+[node name="TileBrickSmall3" parent="Floor" unique_id=1809920258 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 0, -0.25)
+
+[node name="TileBrickSmall4" parent="Floor" unique_id=2039889090 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 0, -2.25)
+
+[node name="TileBrickSmall5" parent="Floor" unique_id=2140612684 instance=ExtResource("12_0dcjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, -2.25)
+
+[node name="Walls" type="Node3D" parent="." unique_id=1520566797]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="WallEnd" parent="Walls" unique_id=2028805919 groups=["hideable"] instance=ExtResource("13_33eeg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 1, 2)
+
+[node name="WallDoor2" parent="Walls" unique_id=1913718122 groups=["hideable"] instance=ExtResource("14_fakbr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16, 1, -3)
+
+[node name="WallDoor3" parent="Walls" unique_id=1992657683 instance=ExtResource("14_fakbr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 1, -3)
+
+[node name="WallDoor4" parent="Walls" unique_id=1742903461 groups=["hideable"] instance=ExtResource("14_fakbr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 1, -3)
+
+[node name="Wall" parent="Walls" unique_id=204912576 instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -8)
+
+[node name="Wall2" parent="Walls" unique_id=1970363436 instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, -8)
+
+[node name="Wall3" parent="Walls" unique_id=1774294223 instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -8)
+
+[node name="Wall4" parent="Walls" unique_id=761400250 instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -8)
+
+[node name="Wall7" parent="Walls" unique_id=1958740831 groups=["hideable"] instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 2)
+
+[node name="Wall8" parent="Walls" unique_id=102632061 groups=["hideable"] instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 2)
+
+[node name="Wall9" parent="Walls" unique_id=1530028345 groups=["hideable"] instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 2)
+
+[node name="Wall10" parent="Walls" unique_id=1496981957 groups=["hideable"] instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 2)
+
+[node name="Wall11" parent="Walls" unique_id=1829643734 groups=["hideable"] instance=ExtResource("15_jkyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2)
+
+[node name="WallSplit" parent="Walls" unique_id=1225262573 instance=ExtResource("17_hpefw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -8)
+
+[node name="WallCorner" parent="Walls" unique_id=1826914469 instance=ExtResource("16_jhaea")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 1, -8)
+
+[node name="WallSplit2" parent="Walls" unique_id=2007378920 groups=["hideable"] instance=ExtResource("17_hpefw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16, 1, 2)
+
+[node name="WallSplit3" parent="Walls" unique_id=44271116 instance=ExtResource("17_hpefw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -8)
+
+[node name="WallCorner2" parent="Walls" unique_id=1002036632 instance=ExtResource("16_jhaea")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14, 1, 2)
+
+[node name="WallSplit4" parent="Walls" unique_id=1248524182 groups=["hideable"] instance=ExtResource("17_hpefw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 1, 2)
+
+[node name="WallWindowGate" parent="Walls" unique_id=2080178359 instance=ExtResource("18_fe0cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, -8)
+
+[node name="Objects" type="Node3D" parent="." unique_id=1738426078]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Journal" parent="Objects" unique_id=65738769 instance=ExtResource("19_sm25k")]
+transform = Transform3D(1.2135608e-07, -0.17492458, -0.9845817, 5.5036967e-08, 0.98458207, -0.17492452, 0.9999999, -3.2960244e-08, 1.2911228e-07, 10.971, 1.849, -3.205)
+
+[node name="Door" parent="Objects" unique_id=1706388711 instance=ExtResource("20_1hcw6")]
+transform = Transform3D(1.4687026e-07, 0, -1.12, 0, 1.12, 0, 1.12, 0, 1.4687026e-07, -14.01095, 1.000001, -2.8818574)
+disabled = true
+
+[node name="TableMedium" parent="Objects" unique_id=1670430340 instance=ExtResource("21_nc1ns")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.178999, 1, -3.1730003)
+
+[node name="TorchWall" parent="Objects" unique_id=273786331 instance=ExtResource("22_r1dl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7077, 2.9335, -7.3515997)
+
+[node name="TorchWall2" parent="Objects" unique_id=1146658875 instance=ExtResource("22_r1dl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29230022, 2.9335, -7.3515997)
