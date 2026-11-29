@@ -51,15 +51,19 @@ texture_margin_right = 40.0
 texture_margin_bottom = 40.0
 region_rect = Rect2(0, 0, 256, 256)
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1432498365 node_paths=PackedStringArray("_speaker_label", "_text_label", "_response_container", "_continue_container", "_continue_arrow")]
+[node name="Dialogue" type="CanvasLayer" unique_id=1432498365 node_paths=PackedStringArray("_speaker_label", "_text_label", "_text_background_rect", "_response_container", "_continue_container", "_continue_arrow")]
+process_mode = 3
 layer = 9
 script = ExtResource("1_hstrk")
+default_background_color = Color(0.5411765, 0.5019608, 0.8117647, 1)
+thought_background_color = Color(0.48235294, 0.7294118, 0, 1)
 text_speed_multiplier = 3.0
-_speaker_label = NodePath("Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/SpeakerLabel")
-_text_label = NodePath("Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/TextLabel")
+_speaker_label = NodePath("Dialogue/DialoguePanel/TextMarginContainer/VBoxContainer/SpeakerLabel")
+_text_label = NodePath("Dialogue/DialoguePanel/TextMarginContainer/VBoxContainer/TextLabel")
+_text_background_rect = NodePath("Dialogue/DialoguePanel/TextBackgroundMarginContainer/TextBackgroundRect")
 _response_container = NodePath("Dialogue/VBoxContainer/ResponseContainer")
-_continue_container = NodePath("Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/ContinueContainer")
-_continue_arrow = NodePath("Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/ContinueContainer/ContinueArrowContainer")
+_continue_container = NodePath("Dialogue/DialoguePanel/ContinueContainer")
+_continue_arrow = NodePath("Dialogue/DialoguePanel/ContinueContainer/ContinueArrowContainer")
 
 [node name="GuardBlip" type="AudioStreamPlayer2D" parent="." unique_id=1368822954]
 stream = SubResource("AudioStreamRandomizer_4kxuq")
@@ -91,7 +95,7 @@ offset_top = 88.0
 offset_right = 395.0
 offset_bottom = 413.0
 
-[node name="MarginContainer" type="MarginContainer" parent="Dialogue/DialoguePanel" unique_id=1511446080]
+[node name="TextBackgroundMarginContainer" type="MarginContainer" parent="Dialogue/DialoguePanel" unique_id=1511446080]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,10 +107,66 @@ theme_override_constants/margin_top = 13
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="BlurRect" type="ColorRect" parent="Dialogue/DialoguePanel/MarginContainer" unique_id=1833816539]
+[node name="TextBackgroundRect" type="ColorRect" parent="Dialogue/DialoguePanel/TextBackgroundMarginContainer" unique_id=1833816539]
 material = SubResource("ShaderMaterial_tdwrk")
 layout_mode = 2
-color = Color(0.5411765, 0.5019608, 0.8117647, 1)
+
+[node name="TextMarginContainer" type="MarginContainer" parent="Dialogue/DialoguePanel" unique_id=1326656581]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 40.29779
+offset_right = 275.0
+offset_bottom = 285.0
+theme_override_constants/margin_left = -10
+theme_override_constants/margin_top = -10
+theme_override_constants/margin_right = -10
+theme_override_constants/margin_bottom = -20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialogue/DialoguePanel/TextMarginContainer" unique_id=992734869]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="Dialogue/DialoguePanel/TextMarginContainer/VBoxContainer" unique_id=331967853]
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"HeaderLarge"
+text = "Speaker"
+
+[node name="TextLabel" type="Label" parent="Dialogue/DialoguePanel/TextMarginContainer/VBoxContainer" unique_id=380433813]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "asdasd"
+autowrap_mode = 2
+
+[node name="ContinueContainer" type="HBoxContainer" parent="Dialogue/DialoguePanel" unique_id=1168338291]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -39.70221
+offset_right = -30.0
+offset_bottom = -20.70221
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="ContinueLabel" type="Label" parent="Dialogue/DialoguePanel/ContinueContainer" unique_id=1663925635]
+layout_mode = 2
+text = "Press Space / Enter"
+
+[node name="ContinueArrowContainer" type="CenterContainer" parent="Dialogue/DialoguePanel/ContinueContainer" unique_id=1523139843]
+layout_mode = 2
+
+[node name="ContinueArrowRect" type="TextureRect" parent="Dialogue/DialoguePanel/ContinueContainer/ContinueArrowContainer" unique_id=1909982299]
+modulate = Color(0.96862745, 0.96862745, 0.8784314, 1)
+custom_maximum_size = Vector2(12, 12)
+layout_mode = 2
+texture = ExtResource("2_d4idm")
+stretch_mode = 5
 
 [node name="PanelContainer" type="PanelContainer" parent="Dialogue/DialoguePanel" unique_id=299697452]
 custom_minimum_size = Vector2(315, 325)
@@ -117,48 +177,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_xrvps")
-
-[node name="MarginContainer" type="MarginContainer" parent="Dialogue/DialoguePanel/PanelContainer" unique_id=1326656581]
-layout_mode = 2
-theme_override_constants/margin_left = -10
-theme_override_constants/margin_top = -10
-theme_override_constants/margin_right = -10
-theme_override_constants/margin_bottom = -20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer" unique_id=992734869]
-layout_mode = 2
-
-[node name="SpeakerLabel" type="Label" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer" unique_id=331967853]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
-text = "Speaker"
-
-[node name="TextLabel" type="Label" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer" unique_id=380433813]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Dialogue"
-autowrap_mode = 2
-
-[node name="ContinueContainer" type="HBoxContainer" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer" unique_id=1168338291]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-
-[node name="ContinueLabel" type="Label" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/ContinueContainer" unique_id=1663925635]
-layout_mode = 2
-text = "Press Space / Enter"
-
-[node name="ContinueArrowContainer" type="CenterContainer" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/ContinueContainer" unique_id=1523139843]
-layout_mode = 2
-
-[node name="ContinueArrowRect" type="TextureRect" parent="Dialogue/DialoguePanel/PanelContainer/MarginContainer/VBoxContainer/ContinueContainer/ContinueArrowContainer" unique_id=1909982299]
-modulate = Color(0.96862745, 0.96862745, 0.8784314, 1)
-custom_maximum_size = Vector2(12, 12)
-layout_mode = 2
-texture = ExtResource("2_d4idm")
-stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Dialogue" unique_id=2139262146]
 layout_mode = 1

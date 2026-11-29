@@ -18,10 +18,14 @@ var witch_blip_interval: int = 1
 var _current_blip: AudioStreamPlayer2D
 var _current_blip_interval: int = 5
 
+@export var default_background_color: Color = Color(0.541, 0.502, 0.812)
+@export var thought_background_color: Color = Color(0.482, 0.729, 0.0)
+
 @export var text_speed_multiplier: float = 1.0
 
 @export var _speaker_label: Label
 @export var _text_label: Label
+@export var _text_background_rect: ColorRect
 
 @export var _response_container: Control
 
@@ -43,12 +47,12 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if visible:
 		get_viewport().set_input_as_handled()  # disable all input when dialogue is visible
-	
+
 	if event.is_action_pressed("dialogue_next_line"):
 		if _active:
 			_interrupt = true
 			return
-		
+
 		if not _manager.has_responses():
 			_next_line()
 
@@ -84,14 +88,20 @@ func _next_line() -> void:
 	_response_container.visible = false
 	for child: Node in _response_container.get_children():
 		child.queue_free()
-	await _set_text(line.text)
+	await _set_text(line)
 	if not line.responses.is_empty():
 		_show_responses(line.responses)
 	else:
 		_continue_container.visible = true
 
 
-func _set_text(new_text: String) -> void:
+func _set_text(new_line: DialogueLine) -> void:
+	# reset
+	_text_background_rect.color = default_background_color
+	_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+
+	var new_text: String = new_line.text
 	var split: PackedStringArray = new_text.split(":")
 	if split.size() > 1:
 		_speaker_label.visible = true
@@ -100,9 +110,16 @@ func _set_text(new_text: String) -> void:
 	else:
 		_speaker_label.visible = false
 		_speaker_label.text = ""
+
+	if new_line.tags.has("thought"):
+		_speaker_label.visible = false
+		_text_background_rect.color = thought_background_color
+		_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
 	_current_blip = _get_blip_player(_speaker_label.text)
 	await _type_characters(new_text)
-	
+
 
 func _get_blip_player(speaker: String) -> AudioStreamPlayer2D:
 	var s := speaker.strip_edges().to_lower()
@@ -118,6 +135,7 @@ func _get_blip_player(speaker: String) -> AudioStreamPlayer2D:
 		_current_blip_interval = witch_blip_interval
 
 	return narrator_blip
+
 
 func _type_characters(text: String) -> void:
 	if _active:
@@ -135,7 +153,7 @@ func _type_characters(text: String) -> void:
 		_text_label.visible_characters = i + 1
 		if _current_blip and i % _current_blip_interval == 0 and not _current_blip.playing:
 			_current_blip.play()
-		
+
 		var wait_time: float = normal_delay
 		if text[i] in [".", ",", "!", "?", ";", ":", "~", "(", ")", "*"]:
 			wait_time = punctuation_delay
