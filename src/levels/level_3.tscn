@@ -741,7 +741,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.2
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.277523, 3.352304, 17.744225)
 
 [node name="torchWall_gltf11" parent="NavigationRegion3D/Objects" unique_id=1874373293 instance=ExtResource("24_4ph4p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0775242, 3.352304, 14.744225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0775242, 3.352304, 13.244225)
 
 [node name="PressureTile" parent="NavigationRegion3D" unique_id=38177501 instance=ExtResource("26_d27vx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.752, 0, 16.252)
