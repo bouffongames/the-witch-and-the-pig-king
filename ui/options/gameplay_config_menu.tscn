@@ -10,7 +10,19 @@ script = ExtResource("1_5y1rf")
 resource = ExtResource("2_gomqj")
 reset_button = NodePath("ResetAllButton")
 
-[node name="HideHUDControl" parent="." unique_id=723793488 instance=ExtResource("3_pfkaw")]
+[node name="ProgressionControl" parent="." unique_id=723793488 instance=ExtResource("3_pfkaw")]
+layout_mode = 2
+_values = {
+0: "none",
+2: "level 2",
+3: "level 3",
+4: "level 4",
+5: "level 5"
+}
+key = "progression"
+title = "progression"
+
+[node name="HideHUDControl" parent="." unique_id=785998243 instance=ExtResource("3_pfkaw")]
 visible = false
 layout_mode = 2
 _values = {

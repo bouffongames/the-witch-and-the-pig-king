@@ -9,6 +9,7 @@ signal spell_learned
 var _state: GameState = GameState.NONE
 
 # state
+var progression: int
 var intro_completed: bool
 var merge_spell_learned: bool:
 	set(value):
@@ -29,7 +30,7 @@ var anger_spell_learned: bool:
 
 func _ready() -> void:
 	state_changed.connect(
-		func() -> void: 
+		func() -> void:
 			# when returning to main menu, reset state.
 			if _state == GameState.NONE:
 				_reset_state()
@@ -44,6 +45,15 @@ func set_state(state: GameState) -> void:
 
 func get_state() -> GameState:
 	return _state
+
+
+func set_progression(value: int) -> void:
+	if progression < value:
+		progression = value
+		# save progression
+		Global.gameplay_resource.progression = progression
+		Global.gameplay_resource.apply()
+		Global.gameplay_resource.save()
 
 
 func _reset_state() -> void:

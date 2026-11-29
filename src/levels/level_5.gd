@@ -35,6 +35,7 @@ func _on_scene_changed() -> void:
 
 
 func _on_door_interacted() -> void:
+	Global.game.set_progression(5)
 	AudioManager.play_sfx("wood door next level")
 	Global.scene.change(Const.SCENE_END)
 

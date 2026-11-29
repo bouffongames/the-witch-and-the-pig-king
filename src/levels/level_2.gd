@@ -141,6 +141,7 @@ func _on_journal_interacted() -> void:
 
 
 func _on_door_interacted() -> void:
+	Global.game.set_progression(3)
 	AudioManager.play_sfx("wood door next level")
 	AudioManager.stop_music(1.0)
 	Global.scene.change(Const.SCENE_LEVEL_03)

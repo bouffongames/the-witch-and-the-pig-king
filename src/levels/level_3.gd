@@ -59,9 +59,9 @@ func _on_journal_interacted() -> void:
 
 
 func _on_door_interacted() -> void:
-	# TODO end level or new level?
+	Global.game.set_progression(4)
 	AudioManager.play_sfx("wood door next level")
-	Global.scene.change(Const.SCENE_MAIN)
+	Global.scene.change(Const.SCENE_LEVEL_04)
 
 
 func _on_pressure_tile_state_changed(pressed: bool) -> void:
