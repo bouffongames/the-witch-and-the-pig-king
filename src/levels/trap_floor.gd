@@ -26,6 +26,8 @@ func enable(bake: bool = true) -> void:
 			spike.visible = true
 
 	if is_instance_valid(navigation_region) and bake:
+		if navigation_region.is_baking():
+			await navigation_region.bake_finished
 		navigation_region.bake_navigation_mesh(true)
 
 
@@ -43,4 +45,6 @@ func disable() -> void:
 			spike.visible = false
 
 	if is_instance_valid(navigation_region):
+		if navigation_region.is_baking():
+			await navigation_region.bake_finished
 		navigation_region.bake_navigation_mesh(true)
