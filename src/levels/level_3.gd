@@ -54,7 +54,7 @@ func _on_journal_interacted() -> void:
 	Dialogue.play_from_string("""
 	You have learned the Mind Control spell!
 	You can now control a guard's movement.
-	Press 'Q' to control a guard!
+	Press 'E' to control a guard!
 	""")
 
 
