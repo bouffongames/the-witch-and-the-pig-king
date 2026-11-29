@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cn46wukpklx24" path="res://assets/environment/pressure_tile.tscn" id="22_x6d2f"]
 [ext_resource type="PackedScene" uid="uid://qxt8gh0jjaw5" path="res://src/actors/guard/guard.tscn" id="23_86176"]
 
-[node name="Level5Light" type="Node3D" unique_id=673513718 groups=["loadable"]]
+[node name="Level5Light" type="Node3D" unique_id=673513718]
 
 [node name="Floor" type="Node3D" parent="." unique_id=187990930]
 metadata/_edit_group_ = true
