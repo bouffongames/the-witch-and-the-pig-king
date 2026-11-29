@@ -71,4 +71,5 @@ func _on_pressure_tile_state_changed(pressed: bool) -> void:
 
 
 func _reset_level() -> void:
+	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_03)

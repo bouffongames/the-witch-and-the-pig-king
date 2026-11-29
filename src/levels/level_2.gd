@@ -163,4 +163,5 @@ func _alert_guards() -> void:
 
 
 func _reset_level() -> void:
+	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_02)

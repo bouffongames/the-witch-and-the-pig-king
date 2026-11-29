@@ -85,4 +85,5 @@ func _on_door_interacted() -> void:
 
 
 func _reset_level() -> void:
+	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_01)
