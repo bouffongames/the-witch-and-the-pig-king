@@ -54,6 +54,7 @@ folder_colors={
 loadable=""
 Player=""
 hideable=""
+light=""
 
 [gui]
 
