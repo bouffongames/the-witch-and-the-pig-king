@@ -1,0 +1,1489 @@
+[gd_scene format=3 uid="uid://dememh4h0kdqm"]
+
+[ext_resource type="Script" uid="uid://dvga8ripjbvtd" path="res://src/levels/level_5.gd" id="1_42kpd"]
+[ext_resource type="Script" uid="uid://vyc2re6lskqy" path="res://src/actors/player/follow_target.gd" id="2_6ixvl"]
+[ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="2_42kpd"]
+[ext_resource type="Script" uid="uid://b75hmodvj1h3" path="res://src/actors/player/player_controller.gd" id="3_veaq4"]
+[ext_resource type="PackedScene" uid="uid://djejd13sihbqb" path="res://src/actors/player/player.tscn" id="4_5amoy"]
+[ext_resource type="Script" uid="uid://di8ia8eclgux0" path="res://src/levels/hide_all_walls.gd" id="5_qvk6p"]
+[ext_resource type="Shader" uid="uid://rulpqcp21b0" path="res://src/actors/player/cutoff.gdshader" id="6_ne0sm"]
+[ext_resource type="Script" uid="uid://c2lhe82tcve2t" path="res://src/levels/trap_floor.gd" id="8_wo2fk"]
+[ext_resource type="Script" uid="uid://ciivqwpxtvuve" path="res://src/levels/auto_hide_lights.gd" id="8_yefhq"]
+[ext_resource type="PackedScene" uid="uid://k3lqjh81h8bm" path="res://assets/environment/tile/tile_brick_large.tscn" id="9_1jxmw"]
+[ext_resource type="PackedScene" uid="uid://c7fqd3jgaakcn" path="res://assets/kaykit_dungeon/environment2/floor_tile_big_spikes.gltf" id="9_q4r5b"]
+[ext_resource type="PackedScene" uid="uid://cx3bhve048m2j" path="res://assets/environment/tile/tile_brick_small.tscn" id="11_6f0yr"]
+[ext_resource type="PackedScene" uid="uid://b8el63ser76qu" path="res://assets/environment/wall/wall_end.tscn" id="12_42kpd"]
+[ext_resource type="PackedScene" uid="uid://brlb4jasfatec" path="res://assets/environment/wall/wall_split.tscn" id="13_b1ahr"]
+[ext_resource type="PackedScene" uid="uid://c81qqfnuy6yqm" path="res://assets/environment/wall/wall_door.tscn" id="13_gv6qe"]
+[ext_resource type="PackedScene" uid="uid://byy0xgeatdkby" path="res://assets/environment/wall/wall.tscn" id="14_7hw3a"]
+[ext_resource type="PackedScene" uid="uid://rj75e3anda7l" path="res://assets/environment/wall/wall_intersection.tscn" id="14_qlp6q"]
+[ext_resource type="PackedScene" uid="uid://buvxepsslw7h1" path="res://assets/environment/wall/wall_corner.tscn" id="15_efo8n"]
+[ext_resource type="PackedScene" uid="uid://cn46wukpklx24" path="res://assets/environment/pressure_tile.tscn" id="16_7eqcg"]
+[ext_resource type="PackedScene" uid="uid://b7ioadap5nnwe" path="res://assets/environment/pillar.tscn" id="17_q4r5b"]
+[ext_resource type="PackedScene" uid="uid://qxt8gh0jjaw5" path="res://src/actors/guard/guard.tscn" id="20_4a7x0"]
+[ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="20_oallj"]
+[ext_resource type="PackedScene" uid="uid://ctxs6hds4tgqv" path="res://interactable/door.tscn" id="22_3yuda"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cln75"]
+vertices = PackedVector3Array(-16.75, 1.5, -8.250034, -16.75, 1.5, 32.999966, -15.25, 1.5, 32.999966, -15.25, 1.5, -8.250034, 14.75, 2.5, 16.499966, 17.5, 2.5, 16.499966, 17.5, 2.5, 15.749966, 14.5, 2.5, 15.499966, 14.75, 2.5, -7.5000343, 33.5, 2.5, -7.5000343, 44.25, 2.5, -8.250034, -14.25, 2.5, -8.250034, 43.5, 2.5, -7.5000343, 43.75, 2.5, -4.7500343, 44.25, 2.5, -4.7500343, 23.5, 2.5, 8.499966, 24.5, 2.5, 7.7499657, 14.75, 2.5, 7.7499657, 14.5, 2.5, 8.749966, -14.25, 2.5, -4.7500343, -13.5, 2.5, -4.7500343, -13.25, 2.5, -7.7500343, 5.5, 2.5, -7.5000343, -4.25, 2.5, -7.2500343, -3.5, 2.5, -7.2500343, 23.75, 2.5, 15.499966, 20.75, 2.5, 15.749966, 20.75, 2.5, 16.499966, 23.75, 2.5, 16.749966, 33.75, 2.5, 15.749966, 34.5, 2.5, 15.749966, 34.5, 2.5, -7.2500343, 14.5, 2.5, 4.7499657, 13.75, 2.5, 4.7499657, 13.5, 2.5, 7.7499657, -4.25, 2.5, 7.2499657, -3.5, 2.5, 7.2499657, 13.75, 2.5, 19.749966, 14.5, 2.5, 19.749966, 13.75, 2.5, 8.749966, 5.75, 2.5, 19.749966, 6.5, 2.5, 19.749966, 6.75, 2.5, 8.499966, 6.75, 2.5, 7.7499657, 6.5, 2.5, -7.2500343, 23.75, 2.5, 23.749966, 24.5, 2.5, 23.749966, 13.75, 2.5, -7.2500343, 13.75, 2.5, 1.2499657, 14.5, 2.5, 1.2499657, -12.5, 1.5, -4.0000343, -13, 1.5, -3.7500343, -13, 1.5, -2.2500343, -12.5, 1.5, -2.0000343, -5.25, 1.5, -6.5000343, -12.5, 1.5, -6.5000343, -5.25, 1.5, 9.999966, -3.75, 1.5, 9.749966, -3.75, 1.5, 8.249966, -5.25, 1.5, 7.9999657, -12.5, 1.5, 25.999966, -10.5, 1.5, 25.999966, -10.25, 1.5, 24.499966, -7.5, 1.5, 24.999966, -4.75, 1.5, 22.749966, -5.25, 1.5, 22.499966, -7.75, 1.5, 24.499966, 10, 1.5, 24.749966, 10, 1.5, 23.499966, 8.5, 1.5, 23.249966, -2.5, 1.5, 9.999966, -2.5, 1.5, 7.9999657, 4.75, 1.5, 20.499966, 8.5, 1.5, 20.999966, 7.5, 1.5, 20.499966, -2.5, 1.5, 22.499966, -3, 1.5, 22.749966, 0.25, 1.5, 25.249966, 0.5, 1.5, 24.749966, 4.75, 1.5, -6.5000343, -2.5, 1.5, -6.5000343, 14.25, 1.5, 3.7499657, 14.25, 1.5, 2.2499657, 12.75, 1.5, 1.9999657, 12.75, 1.5, 3.9999657, 12.75, 1.5, -6.5000343, 7.5, 1.5, -6.5000343, 7.5, 1.5, 6.7499657, 12.75, 1.5, 6.7499657, 15.5, 1.5, -2.0000343, 18.5, 1.5, -2.0000343, 18.75, 1.5, -3.5000343, 15.5, 1.5, -6.5000343, 26.5, 1.5, -3.2500343, 28, 1.5, -3.5000343, 28, 1.5, -6.5000343, 21.25, 1.5, -3.5000343, 21.5, 1.5, -1.0000343, 26.5, 1.5, -1.0000343, 29.5, 1.5, -0.75003433, 29, 1.5, -0.50003433, 32.75, 1.5, -0.25003433, 29.5, 1.5, -3.2500343, 32.75, 1.5, -6.5000343, 19.5, 2, -2.5000343, 19.5, 2, -1.5000343, 20.5, 2, -1.5000343, 20.5, 2, -2.5000343, 27.5, 2, -2.5000343, 27.5, 2, -1.5000343, 28.5, 2, -1.5000343, 28.5, 2, -2.5000343, 15.5, 1.5, 3.9999657, 15.5, 1.5, 1.9999657, 19.75, 1.5, -0.50003433, 18.5, 1.5, -0.75003433, 20, 1.5, 6.7499657, 15.5, 1.5, 6.7499657, 31.75, 2.5, 29.249966, 32.5, 2.5, 29.249966, 32.75, 2.5, 26.249966, 31.75, 2.5, 25.749966, 44.25, 2.5, 36.249966, 43.5, 2.5, 35.749966, 32.75, 2.5, 35.749966, 32.5, 2.5, 32.749966, 31.75, 2.5, 32.749966, 31.5, 2.5, 35.749966, 43.75, 2.5, 25.499966, 43.5, 2.5, 26.499966, -13.25, 2.5, 35.749966, -13.5, 2.5, -1.2500343, -14.25, 2.5, -1.2500343, -14.25, 2.5, 36.249966, 44.25, 2.5, -1.2500343, 43.75, 2.5, -1.2500343, 26.75, 1.5, -0.50003433, 21.25, 1.5, -0.50003433, 25.25, 1.5, 6.7499657, 25.5, 1.5, 8.499966, 32.75, 1.5, 8.249966, 25.5, 1.5, 15.249966, 32.75, 1.5, 14.999966, 8.75, 1.5, 20.499966, 7.5, 1.5, 9.499966, 11.25, 1.5, 20.499966, 11.5, 1.5, 20.999966, 13, 1.5, 20.749966, 12.75, 1.5, 9.499966, 18.5, 1.5, 16.249966, 19.75, 1.5, 16.249966, 20, 1.5, 14.749966, 18.25, 1.5, 14.749966, 22.75, 1.5, 9.499966, 15.5, 1.5, 9.499966, 22.75, 1.5, 14.749966, 15.5, 1.5, 14.749966, -4.25, 2.5, 10.749966, -4.25, 2.5, 21.749966, -3.5, 2.5, 21.749966, -3.5, 2.5, 10.749966, 25.5, 1.5, 24.249966, 30.75, 1.5, 25.249966, 31, 1.5, 24.749966, 32.75, 1.5, 16.499966, 34, 1.5, 24.749966, 34, 1.5, 16.749966, 42.75, 1.5, 15.749966, 35.5, 1.5, 15.749966, 35.25, 1.5, 16.749966, 42.75, 1.5, 24.749966, 20, 1.5, 17.499966, 18.25, 1.5, 17.499966, 21, 1.5, 29.499966, 23.25, 1.5, 24.749966, 22.75, 1.5, 24.499966, 18.75, 1.5, 29.499966, 11.5, 1.5, 23.249966, 13.5, 1.5, 24.749966, 15.25, 1.5, 20.749966, 22.75, 1.5, 17.499966, 13.75, 1.5, 26.999966, 15.5, 1.5, 17.499966, 9.5, 2, 21.499966, 9.5, 2, 22.499966, 10.5, 2, 22.499966, 10.5, 2, 21.499966, -10.25, 1.5, 27.499966, -12.5, 1.5, 34.749966, -7.75, 1.5, 27.499966, 0.25, 1.5, 26.999966, 0, 1.5, 34.749966, 30.75, 1.5, 31.999966, 32, 1.5, 31.749966, 32, 1.5, 30.249966, 30.75, 1.5, 29.999966, 25.25, 1.5, 24.749966, 21.5, 1.5, 29.749966, 21.5, 1.5, 32.249966, 20, 1.5, 32.499966, 20, 1.5, 34.749966, 30.75, 1.5, 34.749966, -9.5, 2, 25.499966, -9.5, 2, 26.499966, -8.5, 2, 26.499966, -8.5, 2, 25.499966, 1.25, 2.5, 25.749966, 1.25, 2.5, 26.499966, 12.75, 2.5, 26.499966, 12.75, 2.5, 25.749966, 18.5, 1.5, 32.249966, 13.5, 1.5, 27.499966, 0.5, 1.5, 27.499966, 33.5, 1.5, 31.999966, 33.5, 1.5, 29.999966, 42.75, 1.5, 34.749966, 42.75, 1.5, 27.499966, 33.5, 1.5, 27.499966, 33.5, 1.5, 34.749966, 19.5, 2, 30.499966, 19.5, 2, 31.499966, 20.5, 2, 31.499966, 20.5, 2, 30.499966)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 10), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 17, 16), PackedInt32Array(20, 19, 21), PackedInt32Array(21, 19, 11), PackedInt32Array(24, 23, 22), PackedInt32Array(22, 23, 21), PackedInt32Array(22, 21, 11), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 9), PackedInt32Array(18, 34, 17), PackedInt32Array(17, 34, 33), PackedInt32Array(17, 33, 32), PackedInt32Array(24, 36, 23), PackedInt32Array(23, 36, 35), PackedInt32Array(38, 37, 4), PackedInt32Array(4, 37, 7), PackedInt32Array(12, 31, 10), PackedInt32Array(10, 31, 9), PackedInt32Array(18, 7, 39), PackedInt32Array(39, 7, 37), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(43, 40, 44), PackedInt32Array(44, 40, 22), PackedInt32Array(46, 45, 28), PackedInt32Array(18, 39, 34), PackedInt32Array(34, 39, 42), PackedInt32Array(34, 42, 43), PackedInt32Array(28, 25, 46), PackedInt32Array(46, 25, 16), PackedInt32Array(47, 44, 8), PackedInt32Array(8, 44, 22), PackedInt32Array(16, 25, 15), PackedInt32Array(48, 47, 49), PackedInt32Array(49, 47, 8), PackedInt32Array(8, 22, 11), PackedInt32Array(51, 50, 52), PackedInt32Array(52, 50, 53), PackedInt32Array(50, 55, 54), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 59), PackedInt32Array(50, 54, 53), PackedInt32Array(53, 54, 59), PackedInt32Array(62, 61, 60), PackedInt32Array(66, 65, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(59, 56, 53), PackedInt32Array(53, 56, 62), PackedInt32Array(53, 62, 60), PackedInt32Array(66, 62, 65), PackedInt32Array(65, 62, 56), PackedInt32Array(69, 68, 67), PackedInt32Array(58, 71, 57), PackedInt32Array(57, 71, 70), PackedInt32Array(72, 70, 71), PackedInt32Array(73, 69, 74), PackedInt32Array(74, 69, 72), PackedInt32Array(78, 77, 75), PackedInt32Array(75, 77, 76), PackedInt32Array(80, 79, 71), PackedInt32Array(71, 79, 72), PackedInt32Array(78, 75, 72), PackedInt32Array(72, 75, 70), PackedInt32Array(69, 67, 72), PackedInt32Array(72, 67, 78), PackedInt32Array(81, 84, 82), PackedInt32Array(82, 84, 83), PackedInt32Array(85, 83, 86), PackedInt32Array(86, 83, 87), PackedInt32Array(84, 88, 87), PackedInt32Array(83, 84, 87), PackedInt32Array(90, 89, 91), PackedInt32Array(91, 89, 92), PackedInt32Array(94, 93, 95), PackedInt32Array(95, 93, 96), PackedInt32Array(95, 96, 92), PackedInt32Array(92, 96, 91), PackedInt32Array(98, 97, 93), PackedInt32Array(93, 97, 96), PackedInt32Array(99, 101, 100), PackedInt32Array(102, 94, 95), PackedInt32Array(101, 99, 102), PackedInt32Array(95, 103, 102), PackedInt32Array(102, 103, 101), PackedInt32Array(107, 106, 104), PackedInt32Array(104, 106, 105), PackedInt32Array(111, 110, 108), PackedInt32Array(108, 110, 109), PackedInt32Array(82, 113, 81), PackedInt32Array(81, 113, 112), PackedInt32Array(115, 114, 113), PackedInt32Array(113, 114, 112), PackedInt32Array(112, 114, 116), PackedInt32Array(90, 115, 89), PackedInt32Array(89, 115, 113), PackedInt32Array(116, 117, 112), PackedInt32Array(119, 118, 120), PackedInt32Array(120, 118, 121), PackedInt32Array(124, 123, 122), PackedInt32Array(125, 124, 126), PackedInt32Array(126, 124, 127), PackedInt32Array(127, 124, 122), PackedInt32Array(129, 120, 128), PackedInt32Array(128, 120, 121), PackedInt32Array(131, 130, 132), PackedInt32Array(132, 130, 133), PackedInt32Array(123, 129, 122), PackedInt32Array(122, 129, 128), PackedInt32Array(135, 134, 128), PackedInt32Array(128, 134, 122), PackedInt32Array(130, 127, 133), PackedInt32Array(133, 127, 122), PackedInt32Array(98, 136, 97), PackedInt32Array(97, 136, 137), PackedInt32Array(137, 136, 138), PackedInt32Array(137, 138, 116), PackedInt32Array(116, 114, 137), PackedInt32Array(100, 101, 136), PackedInt32Array(136, 101, 138), PackedInt32Array(138, 101, 139), PackedInt32Array(139, 101, 140), PackedInt32Array(140, 142, 139), PackedInt32Array(139, 142, 141), PackedInt32Array(73, 74, 143), PackedInt32Array(143, 74, 144), PackedInt32Array(146, 145, 147), PackedInt32Array(147, 145, 148), PackedInt32Array(143, 144, 145), PackedInt32Array(145, 144, 148), PackedInt32Array(149, 152, 150), PackedInt32Array(150, 152, 151), PackedInt32Array(152, 154, 151), PackedInt32Array(151, 154, 153), PackedInt32Array(153, 155, 151), PackedInt32Array(152, 156, 154), PackedInt32Array(160, 159, 157), PackedInt32Array(157, 159, 158), PackedInt32Array(163, 162, 161), PackedInt32Array(141, 142, 164), PackedInt32Array(163, 161, 165), PackedInt32Array(165, 161, 166), PackedInt32Array(166, 161, 164), PackedInt32Array(164, 161, 141), PackedInt32Array(168, 167, 169), PackedInt32Array(169, 167, 170), PackedInt32Array(169, 170, 165), PackedInt32Array(165, 166, 169), PackedInt32Array(150, 171, 149), PackedInt32Array(149, 171, 172), PackedInt32Array(174, 173, 175), PackedInt32Array(175, 173, 176), PackedInt32Array(68, 177, 67), PackedInt32Array(67, 177, 178), PackedInt32Array(179, 172, 171), PackedInt32Array(146, 147, 177), PackedInt32Array(177, 147, 178), PackedInt32Array(178, 147, 179), PackedInt32Array(171, 180, 179), PackedInt32Array(179, 180, 175), PackedInt32Array(179, 175, 181), PackedInt32Array(181, 175, 176), PackedInt32Array(181, 178, 179), PackedInt32Array(179, 182, 172), PackedInt32Array(186, 185, 183), PackedInt32Array(183, 185, 184), PackedInt32Array(61, 187, 60), PackedInt32Array(60, 187, 188), PackedInt32Array(64, 76, 63), PackedInt32Array(63, 76, 189), PackedInt32Array(77, 190, 76), PackedInt32Array(76, 190, 189), PackedInt32Array(189, 190, 191), PackedInt32Array(189, 191, 188), PackedInt32Array(188, 187, 189), PackedInt32Array(193, 192, 194), PackedInt32Array(194, 192, 195), PackedInt32Array(174, 196, 197), PackedInt32Array(197, 196, 198), PackedInt32Array(198, 196, 195), PackedInt32Array(198, 195, 192), PackedInt32Array(199, 198, 200), PackedInt32Array(200, 198, 201), PackedInt32Array(201, 198, 192), PackedInt32Array(197, 173, 174), PackedInt32Array(161, 162, 196), PackedInt32Array(196, 162, 195), PackedInt32Array(205, 204, 202), PackedInt32Array(202, 204, 203), PackedInt32Array(209, 208, 206), PackedInt32Array(206, 208, 207), PackedInt32Array(210, 199, 200), PackedInt32Array(181, 176, 211), PackedInt32Array(211, 176, 210), PackedInt32Array(210, 200, 211), PackedInt32Array(211, 200, 212), PackedInt32Array(212, 200, 191), PackedInt32Array(191, 190, 212), PackedInt32Array(194, 214, 193), PackedInt32Array(193, 214, 213), PackedInt32Array(214, 216, 213), PackedInt32Array(213, 216, 215), PackedInt32Array(214, 217, 216), PackedInt32Array(215, 218, 213), PackedInt32Array(222, 221, 219), PackedInt32Array(219, 221, 220)]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+
+[node name="Level5" type="Node3D" unique_id=673513718 node_paths=PackedStringArray("player", "door", "pressure_tile_1", "pressure_tile_3", "pressure_tile_2", "trap_floor_1", "trap_floor_2", "trap_floor_3") groups=["loadable"]]
+script = ExtResource("1_42kpd")
+player = NodePath("Player")
+door = NodePath("NavigationRegion3D/Objects/Door2")
+pressure_tile_1 = NodePath("NavigationRegion3D/PressureTile1")
+pressure_tile_3 = NodePath("NavigationRegion3D/PressureTile3")
+pressure_tile_2 = NodePath("NavigationRegion3D/PressureTile2")
+trap_floor_1 = NodePath("NavigationRegion3D/Floor/TrapFloor1")
+trap_floor_2 = NodePath("NavigationRegion3D/Floor/TrapFloor2")
+trap_floor_3 = NodePath("NavigationRegion3D/Floor/TrapFloor3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1505161459]
+environment = ExtResource("2_42kpd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1478223155]
+transform = Transform3D(-0.94653, -0.30446136, 0.106697194, 0.3139637, -0.79322964, 0.52174085, -0.07421457, 0.52734244, 0.8464054, 12, 15, 0)
+light_energy = 0.1
+light_specular = 0.708
+metadata/_edit_lock_ = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1168704597 node_paths=PackedStringArray("target")]
+transform = Transform3D(0.7071068, -0.3535534, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.3535534, 0.61237246, -0.8109131, 10.4313965, 7.5125732)
+projection = 1
+current = true
+size = 13.0
+far = 100.0
+script = ExtResource("2_6ixvl")
+target = NodePath("../Player")
+follow_speed = 2.0
+offset = Vector3(13.5, 12, 13.5)
+metadata/_edit_lock_ = true
+
+[node name="PlayerController" type="Node3D" parent="." unique_id=1081735943 node_paths=PackedStringArray("player")]
+script = ExtResource("3_veaq4")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1597008775 instance=ExtResource("4_5amoy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.036402, 1.0196929, -3.0000005)
+
+[node name="HideAllWalls" type="Node" parent="." unique_id=1271136473]
+script = ExtResource("5_qvk6p")
+cuttoff_shader = ExtResource("6_ne0sm")
+
+[node name="AutoHideLights" type="Node" parent="." unique_id=846536616 node_paths=PackedStringArray("player")]
+script = ExtResource("8_yefhq")
+player = NodePath("../Player")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2044959098]
+navigation_mesh = SubResource("NavigationMesh_cln75")
+metadata/_edit_lock_ = true
+
+[node name="Floor" type="Node3D" parent="NavigationRegion3D" unique_id=187990930]
+
+[node name="TrapFloor1" type="Node3D" parent="NavigationRegion3D/Floor" unique_id=1230687948 node_paths=PackedStringArray("floor_tiles", "spike_tiles", "navigation_region")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 39.15, 0, 13.25)
+script = ExtResource("8_wo2fk")
+ground_layer = 1
+floor_tiles = [NodePath("TileBrickSmall120/StaticBody3D"), NodePath("TileBrickSmall121/StaticBody3D"), NodePath("TileBrickSmall122/StaticBody3D"), NodePath("TileBrickSmall123/StaticBody3D"), NodePath("TileBrickSmall132/StaticBody3D"), NodePath("TileBrickSmall133/StaticBody3D"), NodePath("TileBrickSmall134/StaticBody3D"), NodePath("TileBrickSmall135/StaticBody3D"), NodePath("TileBrickSmall108/StaticBody3D"), NodePath("TileBrickSmall109/StaticBody3D")]
+spike_tiles = [NodePath("floor_tile_big_spikes2/floor_tile_big_spikes/spikes"), NodePath("floor_tile_big_spikes3/floor_tile_big_spikes/spikes")]
+navigation_region = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1407863215 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
+metadata/_edit_group_ = true
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
+
+[node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=774827319 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
+metadata/_edit_group_ = true
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes3" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="TileBrickSmall120" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=2105418469 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall120" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall121" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1384729076 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall121" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall122" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=435803226 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall122" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall123" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=2127472300 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall123" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall132" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=114153725 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall132" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall133" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1978431524 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall133" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall134" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=265774825 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall134" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall135" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1925967252 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall135" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall108" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=715985727 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall108" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall109" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=280721470 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall109" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TrapFloor2" type="Node3D" parent="NavigationRegion3D/Floor" unique_id=614234265 node_paths=PackedStringArray("floor_tiles", "spike_tiles", "navigation_region")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 39.15, 0, 8.25)
+script = ExtResource("8_wo2fk")
+ground_layer = 1
+floor_tiles = [NodePath("TileBrickSmall138/StaticBody3D"), NodePath("TileBrickSmall139/StaticBody3D"), NodePath("TileBrickSmall140/StaticBody3D"), NodePath("TileBrickSmall141/StaticBody3D"), NodePath("TileBrickSmall144/StaticBody3D"), NodePath("TileBrickSmall145/StaticBody3D"), NodePath("TileBrickSmall146/StaticBody3D"), NodePath("TileBrickSmall147/StaticBody3D"), NodePath("TileBrickSmall150/StaticBody3D"), NodePath("TileBrickSmall151/StaticBody3D"), NodePath("TileBrickSmall152/StaticBody3D"), NodePath("TileBrickSmall153/StaticBody3D"), NodePath("TileBrickSmall110/StaticBody3D"), NodePath("TileBrickSmall111/StaticBody3D"), NodePath("TileBrickSmall112/StaticBody3D")]
+spike_tiles = [NodePath("floor_tile_big_spikes2/floor_tile_big_spikes/spikes"), NodePath("floor_tile_big_spikes3/floor_tile_big_spikes/spikes")]
+navigation_region = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1471282187 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes2" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
+
+[node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1403730663 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes3" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="TileBrickSmall138" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1018905464 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall138" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall139" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1651147584 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall139" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall140" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1763547980 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall140" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall141" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=744293286 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall141" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall144" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=862931243 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall144" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall145" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1791511107 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall145" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall146" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=29822264 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall146" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall147" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1391510276 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall147" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall150" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1590564590 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.000001, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall150" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall151" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=188219546 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall151" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall152" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1177028564 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall152" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall153" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1769626082 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.000001, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall153" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall110" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=672339543 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 4.5999985)
+
+[node name="TileBrickSmall111" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=2012448912 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 4.5999985)
+
+[node name="TileBrickSmall112" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1166044768 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 4.5999985)
+
+[node name="TrapFloor3" type="Node3D" parent="NavigationRegion3D/Floor" unique_id=1379419110 node_paths=PackedStringArray("door", "floor_tiles", "spike_tiles", "navigation_region")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 39.15, 0, 3.25)
+script = ExtResource("8_wo2fk")
+ground_layer = 1
+door = NodePath("../../Objects/Door2")
+floor_tiles = [NodePath("TileBrickSmall156/StaticBody3D"), NodePath("TileBrickSmall157/StaticBody3D"), NodePath("TileBrickSmall158/StaticBody3D"), NodePath("TileBrickSmall159/StaticBody3D"), NodePath("TileBrickSmall162/StaticBody3D"), NodePath("TileBrickSmall163/StaticBody3D"), NodePath("TileBrickSmall164/StaticBody3D"), NodePath("TileBrickSmall165/StaticBody3D"), NodePath("TileBrickSmall168/StaticBody3D"), NodePath("TileBrickSmall169/StaticBody3D"), NodePath("TileBrickSmall170/StaticBody3D"), NodePath("TileBrickSmall171/StaticBody3D"), NodePath("TileBrickSmall174/StaticBody3D"), NodePath("TileBrickSmall175/StaticBody3D"), NodePath("TileBrickSmall176/StaticBody3D"), NodePath("TileBrickSmall177/StaticBody3D"), NodePath("TileBrickSmall180/StaticBody3D"), NodePath("TileBrickSmall181/StaticBody3D"), NodePath("TileBrickSmall183/StaticBody3D"), NodePath("TileBrickSmall186/StaticBody3D"), NodePath("TileBrickSmall187/StaticBody3D"), NodePath("TileBrickSmall188/StaticBody3D"), NodePath("TileBrickSmall189/StaticBody3D"), NodePath("TileBrickSmall192/StaticBody3D"), NodePath("TileBrickSmall193/StaticBody3D"), NodePath("TileBrickSmall194/StaticBody3D"), NodePath("TileBrickSmall195/StaticBody3D"), NodePath("TileBrickSmall113/StaticBody3D"), NodePath("TileBrickSmall114/StaticBody3D"), NodePath("TileBrickSmall115/StaticBody3D"), NodePath("TileBrickSmall116/StaticBody3D"), NodePath("TileBrickSmall117/StaticBody3D"), NodePath("TileBrickSmall118/StaticBody3D"), NodePath("TileBrickSmall119/StaticBody3D")]
+spike_tiles = [NodePath("floor_tile_big_spikes2/floor_tile_big_spikes/spikes"), NodePath("floor_tile_big_spikes3/floor_tile_big_spikes/spikes")]
+navigation_region = NodePath("../..")
+
+[node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=2043977765 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes2" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
+
+[node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1418245323 instance=ExtResource("9_q4r5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
+
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes3" index="0" unique_id=671996688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="TileBrickSmall156" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1728599519 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.9999993, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall156" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall157" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=626956948 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0000002, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall157" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall158" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=552101066 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0000002, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall158" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall159" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=584430408 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.9999993, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall159" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall162" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1082352165 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall162" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall163" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=908956305 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.99999976, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall163" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall164" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1605258163 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall164" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall165" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1977916962 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall165" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall168" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=707210332 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall168" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall169" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1859142942 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.9999998, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall169" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall170" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=459793515 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall170" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall171" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1923143095 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall171" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall174" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1919860317 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall174" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall175" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1412273257 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall175" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall176" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1474309917 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall176" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall177" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=40485971 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall177" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall180" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=294188941 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall180" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall181" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1937353733 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall181" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall182" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1156937570 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall182" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall183" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=131889554 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall183" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall186" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=895899404 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall186" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall187" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1864336042 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall187" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall188" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=2086221894 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall188" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall189" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=271926882 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall189" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall192" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1774566618 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, -1.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall192" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall193" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=219774437 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, 2.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall193" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall194" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=382268370 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, 0.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall194" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall195" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=460421687 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, -3.4000015)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall195" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall113" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1301350974 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0000002, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall113" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall114" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=246041751 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.99999976, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall114" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall115" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1647381982 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.9999998, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall115" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall116" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1102905892 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall116" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall117" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=723833928 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall117" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall118" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=928655246 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall118" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickSmall119" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=537455914 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, 4.5999985)
+
+[node name="StaticBody3D" parent="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall119" index="1" unique_id=1397353552]
+collision_layer = 0
+
+[node name="TileBrickLarge6" parent="NavigationRegion3D/Floor" unique_id=143103469 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 6.25)
+
+[node name="TileBrickLarge7" parent="NavigationRegion3D/Floor" unique_id=862721012 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 6.25)
+
+[node name="TileBrickLarge8" parent="NavigationRegion3D/Floor" unique_id=1480762600 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 12.25)
+
+[node name="TileBrickLarge9" parent="NavigationRegion3D/Floor" unique_id=1584767995 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 12.25)
+
+[node name="TileBrickLarge10" parent="NavigationRegion3D/Floor" unique_id=2020309380 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 12.25)
+
+[node name="TileBrickLarge11" parent="NavigationRegion3D/Floor" unique_id=1353301283 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 12.25)
+
+[node name="TileBrickLarge28" parent="NavigationRegion3D/Floor" unique_id=576848540 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 0.25)
+
+[node name="TileBrickLarge29" parent="NavigationRegion3D/Floor" unique_id=1250447262 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 0.25)
+
+[node name="TileBrickLarge38" parent="NavigationRegion3D/Floor" unique_id=1847341441 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0.24999982)
+
+[node name="TileBrickLarge39" parent="NavigationRegion3D/Floor" unique_id=801055474 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 6.25)
+
+[node name="TileBrickLarge40" parent="NavigationRegion3D/Floor" unique_id=1857927293 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 0.25)
+
+[node name="TileBrickLarge41" parent="NavigationRegion3D/Floor" unique_id=1114392340 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, -5.75)
+
+[node name="TileBrickLarge12" parent="NavigationRegion3D/Floor" unique_id=658215270 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 6.25)
+
+[node name="TileBrickLarge13" parent="NavigationRegion3D/Floor" unique_id=1519260963 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 6.25)
+
+[node name="TileBrickLarge14" parent="NavigationRegion3D/Floor" unique_id=692812689 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 12.25)
+
+[node name="TileBrickLarge15" parent="NavigationRegion3D/Floor" unique_id=1827622317 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 12.25)
+
+[node name="TileBrickLarge16" parent="NavigationRegion3D/Floor" unique_id=1541190751 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 12.25)
+
+[node name="TileBrickLarge30" parent="NavigationRegion3D/Floor" unique_id=1778898204 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 0.25)
+
+[node name="TileBrickLarge31" parent="NavigationRegion3D/Floor" unique_id=1233251175 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 0.25)
+
+[node name="TileBrickLarge42" parent="NavigationRegion3D/Floor" unique_id=1796461017 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 0.24999982)
+
+[node name="TileBrickLarge150" parent="NavigationRegion3D/Floor" unique_id=442422973 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 6.25)
+
+[node name="TileBrickLarge153" parent="NavigationRegion3D/Floor" unique_id=311825737 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 6.25)
+
+[node name="TileBrickLarge154" parent="NavigationRegion3D/Floor" unique_id=887619654 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 30.25)
+
+[node name="TileBrickLarge157" parent="NavigationRegion3D/Floor" unique_id=1549192678 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 30.25)
+
+[node name="TileBrickLarge158" parent="NavigationRegion3D/Floor" unique_id=1423828867 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 30.25)
+
+[node name="TileBrickLarge17" parent="NavigationRegion3D/Floor" unique_id=2005306789 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 6.25)
+
+[node name="TileBrickLarge19" parent="NavigationRegion3D/Floor" unique_id=1056734122 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 12.25)
+
+[node name="TileBrickLarge32" parent="NavigationRegion3D/Floor" unique_id=608559655 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 0.25)
+
+[node name="TileBrickLarge138" parent="NavigationRegion3D/Floor" unique_id=677405978 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -5.75)
+
+[node name="TileBrickLarge139" parent="NavigationRegion3D/Floor" unique_id=938439588 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -5.75)
+
+[node name="TileBrickLarge148" parent="NavigationRegion3D/Floor" unique_id=1195750960 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, -5.75)
+
+[node name="TileBrickLarge149" parent="NavigationRegion3D/Floor" unique_id=114279647 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -5.75)
+
+[node name="TileBrickLarge140" parent="NavigationRegion3D/Floor" unique_id=1200654098 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, -5.75)
+
+[node name="TileBrickLarge141" parent="NavigationRegion3D/Floor" unique_id=926003338 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -5.75)
+
+[node name="TileBrickLarge142" parent="NavigationRegion3D/Floor" unique_id=1998478433 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, -5.75)
+
+[node name="TileBrickLarge27" parent="NavigationRegion3D/Floor" unique_id=234709415 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 30.25)
+
+[node name="TileBrickLarge36" parent="NavigationRegion3D/Floor" unique_id=1597459304 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 30.25)
+
+[node name="TileBrickLarge47" parent="NavigationRegion3D/Floor" unique_id=56636248 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 24.25)
+
+[node name="TileBrickLarge48" parent="NavigationRegion3D/Floor" unique_id=847626412 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 24.25)
+
+[node name="TileBrickLarge49" parent="NavigationRegion3D/Floor" unique_id=514215180 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 24.25)
+
+[node name="TileBrickLarge50" parent="NavigationRegion3D/Floor" unique_id=222466893 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 30.25)
+
+[node name="TileBrickLarge51" parent="NavigationRegion3D/Floor" unique_id=977982003 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 30.25)
+
+[node name="TileBrickLarge55" parent="NavigationRegion3D/Floor" unique_id=902812973 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 24.25)
+
+[node name="TileBrickLarge56" parent="NavigationRegion3D/Floor" unique_id=1671713046 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 24.25)
+
+[node name="TileBrickLarge57" parent="NavigationRegion3D/Floor" unique_id=390325774 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 24.25)
+
+[node name="TileBrickLarge108" parent="NavigationRegion3D/Floor" unique_id=1940043476 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 24.25)
+
+[node name="TileBrickLarge109" parent="NavigationRegion3D/Floor" unique_id=786061337 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 24.25)
+
+[node name="TileBrickLarge110" parent="NavigationRegion3D/Floor" unique_id=884778803 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 24.25)
+
+[node name="TileBrickLarge111" parent="NavigationRegion3D/Floor" unique_id=391482782 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 24.25)
+
+[node name="TileBrickLarge112" parent="NavigationRegion3D/Floor" unique_id=131154183 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 18.25)
+
+[node name="TileBrickLarge113" parent="NavigationRegion3D/Floor" unique_id=507573112 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 18.25)
+
+[node name="TileBrickLarge114" parent="NavigationRegion3D/Floor" unique_id=16709708 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 18.25)
+
+[node name="TileBrickLarge115" parent="NavigationRegion3D/Floor" unique_id=512314018 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 18.25)
+
+[node name="TileBrickLarge116" parent="NavigationRegion3D/Floor" unique_id=215764495 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 18.25)
+
+[node name="TileBrickLarge117" parent="NavigationRegion3D/Floor" unique_id=565629208 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 18.25)
+
+[node name="TileBrickLarge121" parent="NavigationRegion3D/Floor" unique_id=72139720 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 18.25)
+
+[node name="TileBrickLarge122" parent="NavigationRegion3D/Floor" unique_id=1232737393 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 18.25)
+
+[node name="TileBrickLarge123" parent="NavigationRegion3D/Floor" unique_id=1973141329 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 18.25)
+
+[node name="TileBrickLarge124" parent="NavigationRegion3D/Floor" unique_id=1508264728 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 18.25)
+
+[node name="TileBrickSmall35" parent="NavigationRegion3D/Floor" unique_id=475340191 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.691303, 0, 34.25)
+
+[node name="TileBrickSmall36" parent="NavigationRegion3D/Floor" unique_id=1779532120 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.691303, 0, 35.75)
+
+[node name="TileBrickSmall37" parent="NavigationRegion3D/Floor" unique_id=1691396538 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 0, 35.75)
+
+[node name="TileBrickSmall38" parent="NavigationRegion3D/Floor" unique_id=210976390 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 0, 34.25)
+
+[node name="TileBrickSmall39" parent="NavigationRegion3D/Floor" unique_id=590628926 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 0, 35.75)
+
+[node name="TileBrickSmall40" parent="NavigationRegion3D/Floor" unique_id=1763948916 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 0, 34.25)
+
+[node name="TileBrickSmall41" parent="NavigationRegion3D/Floor" unique_id=1454838063 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 35.75)
+
+[node name="TileBrickSmall42" parent="NavigationRegion3D/Floor" unique_id=858092693 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 34.25)
+
+[node name="TileBrickSmall43" parent="NavigationRegion3D/Floor" unique_id=2004257698 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 35.75)
+
+[node name="TileBrickSmall44" parent="NavigationRegion3D/Floor" unique_id=1041558978 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 34.25)
+
+[node name="TileBrickSmall45" parent="NavigationRegion3D/Floor" unique_id=33709845 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 35.75)
+
+[node name="TileBrickSmall46" parent="NavigationRegion3D/Floor" unique_id=1352679817 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 34.25)
+
+[node name="TileBrickSmall47" parent="NavigationRegion3D/Floor" unique_id=2098737890 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 35.75)
+
+[node name="TileBrickSmall48" parent="NavigationRegion3D/Floor" unique_id=1249322830 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 34.25)
+
+[node name="TileBrickSmall49" parent="NavigationRegion3D/Floor" unique_id=1044410680 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 35.75)
+
+[node name="TileBrickSmall50" parent="NavigationRegion3D/Floor" unique_id=1763061370 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 34.25)
+
+[node name="TileBrickSmall51" parent="NavigationRegion3D/Floor" unique_id=1096301740 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 35.75)
+
+[node name="TileBrickSmall52" parent="NavigationRegion3D/Floor" unique_id=1775342993 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 34.25)
+
+[node name="TileBrickSmall53" parent="NavigationRegion3D/Floor" unique_id=1394450800 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 35.75)
+
+[node name="TileBrickSmall54" parent="NavigationRegion3D/Floor" unique_id=1302908583 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 34.25)
+
+[node name="TileBrickSmall55" parent="NavigationRegion3D/Floor" unique_id=2067135215 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, 35.75)
+
+[node name="TileBrickSmall56" parent="NavigationRegion3D/Floor" unique_id=572942978 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, 34.25)
+
+[node name="TileBrickSmall57" parent="NavigationRegion3D/Floor" unique_id=905581169 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, 35.75)
+
+[node name="TileBrickSmall58" parent="NavigationRegion3D/Floor" unique_id=96391020 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, 34.25)
+
+[node name="TileBrickSmall59" parent="NavigationRegion3D/Floor" unique_id=1850717357 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 35.75)
+
+[node name="TileBrickSmall60" parent="NavigationRegion3D/Floor" unique_id=104689326 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 34.25)
+
+[node name="TileBrickSmall61" parent="NavigationRegion3D/Floor" unique_id=1896783648 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0, 35.75)
+
+[node name="TileBrickSmall62" parent="NavigationRegion3D/Floor" unique_id=900564797 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0, 34.25)
+
+[node name="TileBrickSmall63" parent="NavigationRegion3D/Floor" unique_id=1999224759 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 0, 35.75)
+
+[node name="TileBrickSmall64" parent="NavigationRegion3D/Floor" unique_id=1799417580 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 0, 34.25)
+
+[node name="TileBrickSmall65" parent="NavigationRegion3D/Floor" unique_id=1822601942 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 35.75)
+
+[node name="TileBrickSmall66" parent="NavigationRegion3D/Floor" unique_id=102299737 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 34.25)
+
+[node name="TileBrickSmall67" parent="NavigationRegion3D/Floor" unique_id=1965459587 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 35.75)
+
+[node name="TileBrickSmall68" parent="NavigationRegion3D/Floor" unique_id=591853458 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 34.25)
+
+[node name="TileBrickSmall69" parent="NavigationRegion3D/Floor" unique_id=1127594352 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0, 35.75)
+
+[node name="TileBrickSmall70" parent="NavigationRegion3D/Floor" unique_id=735137499 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0, 34.25)
+
+[node name="TileBrickSmall71" parent="NavigationRegion3D/Floor" unique_id=2037627938 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 35.75)
+
+[node name="TileBrickSmall72" parent="NavigationRegion3D/Floor" unique_id=1958808587 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 34.25)
+
+[node name="TileBrickSmall73" parent="NavigationRegion3D/Floor" unique_id=500827889 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, 0, 35.75)
+
+[node name="TileBrickSmall74" parent="NavigationRegion3D/Floor" unique_id=223939915 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, 0, 34.25)
+
+[node name="TileBrickSmall75" parent="NavigationRegion3D/Floor" unique_id=1359396853 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 0, 35.75)
+
+[node name="TileBrickSmall76" parent="NavigationRegion3D/Floor" unique_id=1327327953 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 0, 34.25)
+
+[node name="TileBrickSmall77" parent="NavigationRegion3D/Floor" unique_id=1868412395 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 35.75)
+
+[node name="TileBrickSmall78" parent="NavigationRegion3D/Floor" unique_id=833130419 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 34.25)
+
+[node name="TileBrickSmall79" parent="NavigationRegion3D/Floor" unique_id=35563655 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.75, 0, 35.75)
+
+[node name="TileBrickSmall80" parent="NavigationRegion3D/Floor" unique_id=247299801 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.75, 0, 34.25)
+
+[node name="TileBrickSmall81" parent="NavigationRegion3D/Floor" unique_id=1712799027 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 35.75)
+
+[node name="TileBrickSmall82" parent="NavigationRegion3D/Floor" unique_id=1827558520 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 34.25)
+
+[node name="TileBrickSmall83" parent="NavigationRegion3D/Floor" unique_id=731470320 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 35.75)
+
+[node name="TileBrickSmall84" parent="NavigationRegion3D/Floor" unique_id=191857264 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 34.25)
+
+[node name="TileBrickSmall85" parent="NavigationRegion3D/Floor" unique_id=1099353751 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.75, 0, 35.75)
+
+[node name="TileBrickSmall86" parent="NavigationRegion3D/Floor" unique_id=1397326740 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.75, 0, 34.25)
+
+[node name="TileBrickSmall87" parent="NavigationRegion3D/Floor" unique_id=1982383939 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.75, 0, 35.75)
+
+[node name="TileBrickSmall88" parent="NavigationRegion3D/Floor" unique_id=1392395540 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.75, 0, 34.25)
+
+[node name="TileBrickSmall89" parent="NavigationRegion3D/Floor" unique_id=1424481682 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 35.75)
+
+[node name="TileBrickSmall90" parent="NavigationRegion3D/Floor" unique_id=1408715032 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 34.25)
+
+[node name="TileBrickSmall91" parent="NavigationRegion3D/Floor" unique_id=367757608 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.75, 0, 35.75)
+
+[node name="TileBrickSmall92" parent="NavigationRegion3D/Floor" unique_id=1088194191 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.75, 0, 34.25)
+
+[node name="TileBrickSmall93" parent="NavigationRegion3D/Floor" unique_id=2108293106 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 35.75)
+
+[node name="TileBrickSmall94" parent="NavigationRegion3D/Floor" unique_id=339666397 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 34.25)
+
+[node name="TileBrickSmall95" parent="NavigationRegion3D/Floor" unique_id=252074943 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 32.25)
+
+[node name="TileBrickSmall96" parent="NavigationRegion3D/Floor" unique_id=1559308124 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 30.25)
+
+[node name="TileBrickSmall97" parent="NavigationRegion3D/Floor" unique_id=687178882 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 28.25)
+
+[node name="TileBrickSmall98" parent="NavigationRegion3D/Floor" unique_id=897852306 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 26.25)
+
+[node name="TileBrickSmall100" parent="NavigationRegion3D/Floor" unique_id=1077214235 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 30.25)
+
+[node name="TileBrickSmall101" parent="NavigationRegion3D/Floor" unique_id=737475788 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 28.25)
+
+[node name="TileBrickSmall102" parent="NavigationRegion3D/Floor" unique_id=687577783 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 26.25)
+
+[node name="TileBrickSmall103" parent="NavigationRegion3D/Floor" unique_id=909875915 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 24.25)
+
+[node name="TileBrickSmall104" parent="NavigationRegion3D/Floor" unique_id=1405990632 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 22.25)
+
+[node name="TileBrickSmall105" parent="NavigationRegion3D/Floor" unique_id=518865736 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 20.25)
+
+[node name="TileBrickSmall106" parent="NavigationRegion3D/Floor" unique_id=1425115895 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 18.25)
+
+[node name="TileBrickSmall107" parent="NavigationRegion3D/Floor" unique_id=724840721 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.75, 0, 16.25)
+
+[node name="TileBrickSmall124" parent="NavigationRegion3D/Floor" unique_id=1143520499 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 14.25)
+
+[node name="TileBrickSmall125" parent="NavigationRegion3D/Floor" unique_id=242858720 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 14.25)
+
+[node name="TileBrickSmall131" parent="NavigationRegion3D/Floor" unique_id=179397520 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 14.25)
+
+[node name="TileBrickSmall136" parent="NavigationRegion3D/Floor" unique_id=1172701399 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 12.25)
+
+[node name="TileBrickSmall137" parent="NavigationRegion3D/Floor" unique_id=931117877 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 12.25)
+
+[node name="TileBrickSmall142" parent="NavigationRegion3D/Floor" unique_id=1463317363 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 10.25)
+
+[node name="TileBrickSmall143" parent="NavigationRegion3D/Floor" unique_id=1724324810 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 10.25)
+
+[node name="TileBrickSmall148" parent="NavigationRegion3D/Floor" unique_id=106767096 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 8.25)
+
+[node name="TileBrickSmall149" parent="NavigationRegion3D/Floor" unique_id=97484925 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 8.25)
+
+[node name="TileBrickSmall154" parent="NavigationRegion3D/Floor" unique_id=1679430695 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 6.25)
+
+[node name="TileBrickSmall155" parent="NavigationRegion3D/Floor" unique_id=215870402 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 6.25)
+
+[node name="TileBrickSmall160" parent="NavigationRegion3D/Floor" unique_id=536108650 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 4.25)
+
+[node name="TileBrickSmall161" parent="NavigationRegion3D/Floor" unique_id=264958345 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 4.25)
+
+[node name="TileBrickSmall166" parent="NavigationRegion3D/Floor" unique_id=348601693 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 2.25)
+
+[node name="TileBrickSmall167" parent="NavigationRegion3D/Floor" unique_id=1497172106 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 2.25)
+
+[node name="TileBrickSmall172" parent="NavigationRegion3D/Floor" unique_id=911751705 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 0.25)
+
+[node name="TileBrickSmall173" parent="NavigationRegion3D/Floor" unique_id=1616250782 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 0.25)
+
+[node name="TileBrickSmall178" parent="NavigationRegion3D/Floor" unique_id=1942052464 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, -1.75)
+
+[node name="TileBrickSmall179" parent="NavigationRegion3D/Floor" unique_id=1760615680 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, -1.75)
+
+[node name="TileBrickSmall184" parent="NavigationRegion3D/Floor" unique_id=1424785650 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, -3.75)
+
+[node name="TileBrickSmall185" parent="NavigationRegion3D/Floor" unique_id=1500897081 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, -3.75)
+
+[node name="TileBrickSmall190" parent="NavigationRegion3D/Floor" unique_id=816996512 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, -5.75)
+
+[node name="TileBrickSmall191" parent="NavigationRegion3D/Floor" unique_id=1912729230 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, -5.75)
+
+[node name="TileBrickSmall196" parent="NavigationRegion3D/Floor" unique_id=1110497096 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, -7.75)
+
+[node name="TileBrickSmall197" parent="NavigationRegion3D/Floor" unique_id=1033292795 instance=ExtResource("11_6f0yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, -7.75)
+
+[node name="TileBrickLarge90" parent="NavigationRegion3D/Floor" unique_id=89394113 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 0, 30.25)
+
+[node name="TileBrickLarge92" parent="NavigationRegion3D/Floor" unique_id=2093010950 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0, 30.25)
+
+[node name="TileBrickLarge93" parent="NavigationRegion3D/Floor" unique_id=2035684068 instance=ExtResource("9_1jxmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 30.25)
+
+[node name="Walls" type="Node3D" parent="NavigationRegion3D" unique_id=1520566797]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="WallDoor5" parent="NavigationRegion3D/Walls" unique_id=456279947 instance=ExtResource("13_gv6qe")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.936401, 1, -3)
+
+[node name="WallDoor6" parent="NavigationRegion3D/Walls" unique_id=498083095 groups=["hideable"] instance=ExtResource("13_gv6qe")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 44.0636, 1, -3)
+
+[node name="Wall2" parent="NavigationRegion3D/Walls" unique_id=1823383038 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.936401, 1, -8)
+
+[node name="Wall8" parent="NavigationRegion3D/Walls" unique_id=204912576 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06359863, 1, -8)
+
+[node name="Wall10" parent="NavigationRegion3D/Walls" unique_id=1651240737 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063599, 1, 8)
+
+[node name="Wall12" parent="NavigationRegion3D/Walls" unique_id=250417065 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.063599, 1, 8)
+
+[node name="Wall11" parent="NavigationRegion3D/Walls" unique_id=717904491 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063599, 1, -8)
+
+[node name="Wall73" parent="NavigationRegion3D/Walls" unique_id=160973066 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.063599, 1, -8)
+
+[node name="Wall75" parent="NavigationRegion3D/Walls" unique_id=895319254 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.063599, 1, -8)
+
+[node name="Wall78" parent="NavigationRegion3D/Walls" unique_id=770878398 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.063599, 1, -2)
+
+[node name="Wall74" parent="NavigationRegion3D/Walls" unique_id=875466869 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.063599, 1, -8)
+
+[node name="Wall76" parent="NavigationRegion3D/Walls" unique_id=1603106237 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.063599, 1, -8)
+
+[node name="Wall7" parent="NavigationRegion3D/Walls" unique_id=994093629 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.0636, 1, 12)
+
+[node name="WallCorner7" parent="NavigationRegion3D/Walls" unique_id=1826914469 instance=ExtResource("15_efo8n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, -8)
+
+[node name="WallCorner10" parent="NavigationRegion3D/Walls" unique_id=1226175328 instance=ExtResource("15_efo8n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.0636, 1, -8)
+
+[node name="WallCorner11" parent="NavigationRegion3D/Walls" unique_id=863448949 groups=["hideable"] instance=ExtResource("15_efo8n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 44.0636, 1, 36)
+
+[node name="WallCorner8" parent="NavigationRegion3D/Walls" unique_id=864701840 instance=ExtResource("15_efo8n")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.936401, 1, 36)
+
+[node name="WallCorner9" parent="NavigationRegion3D/Walls" unique_id=861538399 groups=["hideable"] instance=ExtResource("15_efo8n")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 24.063599, 1, 8)
+
+[node name="WallCorner12" parent="NavigationRegion3D/Walls" unique_id=969498658 groups=["hideable"] instance=ExtResource("15_efo8n")]
+transform = Transform3D(-2.1855695e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855695e-07, 32.0636, 1, 26)
+
+[node name="Wall16" parent="NavigationRegion3D/Walls" unique_id=135018087 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 6)
+
+[node name="Wall20" parent="NavigationRegion3D/Walls" unique_id=559240781 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 10)
+
+[node name="Wall21" parent="NavigationRegion3D/Walls" unique_id=1393924441 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 14)
+
+[node name="Wall22" parent="NavigationRegion3D/Walls" unique_id=1078839967 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 18)
+
+[node name="Wall23" parent="NavigationRegion3D/Walls" unique_id=1258063764 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 22)
+
+[node name="Wall25" parent="NavigationRegion3D/Walls" unique_id=47652395 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 26)
+
+[node name="Wall64" parent="NavigationRegion3D/Walls" unique_id=1994735681 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 26)
+
+[node name="Wall26" parent="NavigationRegion3D/Walls" unique_id=1537509379 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 30)
+
+[node name="Wall34" parent="NavigationRegion3D/Walls" unique_id=1465953795 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 5.0635986, 1, 26)
+
+[node name="Wall41" parent="NavigationRegion3D/Walls" unique_id=1261318787 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 9.063599, 1, 26)
+
+[node name="Wall35" parent="NavigationRegion3D/Walls" unique_id=2031599871 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -9.936401, 1, 36)
+
+[node name="Wall36" parent="NavigationRegion3D/Walls" unique_id=1483428873 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -5.9364014, 1, 36)
+
+[node name="Wall37" parent="NavigationRegion3D/Walls" unique_id=243592686 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.9364014, 1, 36)
+
+[node name="Wall38" parent="NavigationRegion3D/Walls" unique_id=642095039 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 2.0635986, 1, 36)
+
+[node name="Wall50" parent="NavigationRegion3D/Walls" unique_id=496797382 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 6.0635986, 1, 36)
+
+[node name="Wall51" parent="NavigationRegion3D/Walls" unique_id=977920462 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 10.063599, 1, 36)
+
+[node name="Wall52" parent="NavigationRegion3D/Walls" unique_id=2064243736 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 14.063599, 1, 36)
+
+[node name="Wall53" parent="NavigationRegion3D/Walls" unique_id=37251840 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 18.063599, 1, 36)
+
+[node name="Wall54" parent="NavigationRegion3D/Walls" unique_id=434027384 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 22.063599, 1, 36)
+
+[node name="Wall55" parent="NavigationRegion3D/Walls" unique_id=1998661779 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 26.063599, 1, 36)
+
+[node name="Wall62" parent="NavigationRegion3D/Walls" unique_id=1368580133 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 36.0636, 1, 36)
+
+[node name="Wall71" parent="NavigationRegion3D/Walls" unique_id=1957761514 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 40.0636, 1, 36)
+
+[node name="Wall17" parent="NavigationRegion3D/Walls" unique_id=1916587736 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 22)
+
+[node name="Wall57" parent="NavigationRegion3D/Walls" unique_id=995322696 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 18)
+
+[node name="Wall59" parent="NavigationRegion3D/Walls" unique_id=2052578251 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 14)
+
+[node name="Wall60" parent="NavigationRegion3D/Walls" unique_id=862803905 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 10)
+
+[node name="Wall61" parent="NavigationRegion3D/Walls" unique_id=1198622256 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 6)
+
+[node name="Wall70" parent="NavigationRegion3D/Walls" unique_id=273123796 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 2)
+
+[node name="Wall65" parent="NavigationRegion3D/Walls" unique_id=912738681 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.0636, 1, 30)
+
+[node name="Wall67" parent="NavigationRegion3D/Walls" unique_id=1482879025 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.0636, 1, 26)
+
+[node name="Wall77" parent="NavigationRegion3D/Walls" unique_id=1096707024 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.0636, 1, 26)
+
+[node name="Wall18" parent="NavigationRegion3D/Walls" unique_id=1083322841 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.936401, 1, 2)
+
+[node name="Wall27" parent="NavigationRegion3D/Walls" unique_id=405462058 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, -4)
+
+[node name="Wall28" parent="NavigationRegion3D/Walls" unique_id=114986600 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, 0)
+
+[node name="Wall33" parent="NavigationRegion3D/Walls" unique_id=19008737 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, -4)
+
+[node name="Wall39" parent="NavigationRegion3D/Walls" unique_id=1075019337 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, 0)
+
+[node name="Wall48" parent="NavigationRegion3D/Walls" unique_id=1341567948 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, 4)
+
+[node name="Wall43" parent="NavigationRegion3D/Walls" unique_id=1894254093 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, 12)
+
+[node name="Wall44" parent="NavigationRegion3D/Walls" unique_id=1479227838 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, 12)
+
+[node name="Wall47" parent="NavigationRegion3D/Walls" unique_id=182879045 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.063599, 1, 12)
+
+[node name="Wall49" parent="NavigationRegion3D/Walls" unique_id=376496290 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.063599, 1, 12)
+
+[node name="Wall63" parent="NavigationRegion3D/Walls" unique_id=1513066619 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.063599, 1, 20)
+
+[node name="Wall9" parent="NavigationRegion3D/Walls" unique_id=554993123 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.0636, 1, 4)
+
+[node name="Wall68" parent="NavigationRegion3D/Walls" unique_id=308592028 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.0636, 1, 8)
+
+[node name="Wall14" parent="NavigationRegion3D/Walls" unique_id=1144710149 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.0636, 1, -4)
+
+[node name="Wall69" parent="NavigationRegion3D/Walls" unique_id=41668294 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.0636, 1, 0)
+
+[node name="Wall45" parent="NavigationRegion3D/Walls" unique_id=1040193762 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 1, 16)
+
+[node name="WallDoor3" parent="NavigationRegion3D/Walls" unique_id=1066091914 groups=["hideable"] instance=ExtResource("13_gv6qe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, 9)
+
+[node name="WallDoor4" parent="NavigationRegion3D/Walls" unique_id=1876139705 groups=["hideable"] instance=ExtResource("13_gv6qe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.063599, 1, 16)
+
+[node name="WallDoor8" parent="NavigationRegion3D/Walls" unique_id=1681700343 groups=["hideable"] instance=ExtResource("13_gv6qe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.063599, 1, 3)
+
+[node name="WallDoor7" parent="NavigationRegion3D/Walls" unique_id=1893592649 groups=["hideable"] instance=ExtResource("13_gv6qe")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 32.0636, 1, 31)
+
+[node name="Wall30" parent="NavigationRegion3D/Walls" unique_id=280192771 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, 4)
+
+[node name="Wall31" parent="NavigationRegion3D/Walls" unique_id=252884628 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, 14)
+
+[node name="Wall32" parent="NavigationRegion3D/Walls" unique_id=514734650 groups=["hideable"] instance=ExtResource("14_7hw3a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9364014, 1, 18)
+
+[node name="WallEnd3" parent="NavigationRegion3D/Walls" unique_id=2028805919 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -3.9364014, 1, 20)
+
+[node name="WallEnd5" parent="NavigationRegion3D/Walls" unique_id=1574440007 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 6.0635986, 1, 18)
+
+[node name="WallEnd6" parent="NavigationRegion3D/Walls" unique_id=628877363 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 14.063599, 1, 18)
+
+[node name="WallEnd8" parent="NavigationRegion3D/Walls" unique_id=1603616761 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 24.063599, 1, 22)
+
+[node name="WallEnd11" parent="NavigationRegion3D/Walls" unique_id=1438198279 instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -13.936401, 1, 32)
+
+[node name="WallEnd13" parent="NavigationRegion3D/Walls" unique_id=1892586885 instance=ExtResource("12_42kpd")]
+transform = Transform3D(-9.934766e-08, 0, -1, 0, 1, 0, 1, 0, -9.934766e-08, 4.0635986, 1, -8)
+
+[node name="WallEnd12" parent="NavigationRegion3D/Walls" unique_id=22813562 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 44.0636, 1, 32)
+
+[node name="WallEnd14" parent="NavigationRegion3D/Walls" unique_id=1721935007 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(-9.934766e-08, 0, -1, 0, 1, 0, 1, 0, -9.934766e-08, 30.063599, 1, 36)
+
+[node name="WallEnd18" parent="NavigationRegion3D/Walls" unique_id=840416133 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 34.0636, 1, 14)
+
+[node name="WallEnd16" parent="NavigationRegion3D/Walls" unique_id=258896700 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(-9.934766e-08, 0, -1, 0, 1, 0, 1, 0, -9.934766e-08, 22.063599, 1, 8)
+
+[node name="WallEnd17" parent="NavigationRegion3D/Walls" unique_id=527450420 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 14.063599, 1, -6)
+
+[node name="WallEnd4" parent="NavigationRegion3D/Walls" unique_id=1441539743 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(-9.934766e-08, 0, -1, 0, 1, 0, 1, 0, -9.934766e-08, 3.0635986, 1, 26)
+
+[node name="WallEnd9" parent="NavigationRegion3D/Walls" unique_id=987340652 groups=["hideable"] instance=ExtResource("12_42kpd")]
+transform = Transform3D(1.8677044e-07, 0, 1, 0, 1, 0, -1, 0, 1.8677044e-07, 10.872499, 1, 26)
+
+[node name="WallEnd10" parent="NavigationRegion3D/Walls" unique_id=1727486504 instance=ExtResource("12_42kpd")]
+transform = Transform3D(1.8677044e-07, 0, 1, 0, 1, 0, -1, 0, 1.8677044e-07, -8.127495, 1, -8.000008)
+
+[node name="Wall3" parent="NavigationRegion3D/Walls" unique_id=763911942 instance=ExtResource("14_7hw3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.0636, 1, -8)
+
+[node name="WallEnd15" parent="NavigationRegion3D/Walls" unique_id=675522159 instance=ExtResource("12_42kpd")]
+transform = Transform3D(1.8677044e-07, 0, 1, 0, 1, 0, -1, 0, 1.8677044e-07, 39.872505, 1, -8.000008)
+
+[node name="WallSplit" parent="NavigationRegion3D/Walls" unique_id=1225262573 instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9364014, 0.9999981, -8)
+
+[node name="WallSplit2" parent="NavigationRegion3D/Walls" unique_id=1489710242 instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0635986, 0.9999981, -8)
+
+[node name="WallSplit9" parent="NavigationRegion3D/Walls" unique_id=190204173 instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.063599, 0.9999981, -8)
+
+[node name="WallSplit8" parent="NavigationRegion3D/Walls" unique_id=958176429 instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.0636, 0.9999981, -8)
+
+[node name="WallSplit3" parent="NavigationRegion3D/Walls" unique_id=707194907 groups=["hideable"] instance=ExtResource("13_b1ahr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0635986, 0.9999981, 8)
+
+[node name="WallSplit4" parent="NavigationRegion3D/Walls" unique_id=884790261 groups=["hideable"] instance=ExtResource("13_b1ahr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.063599, 0.9999981, 16)
+
+[node name="WallSplit6" parent="NavigationRegion3D/Walls" unique_id=965728177 groups=["hideable"] instance=ExtResource("13_b1ahr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32.0636, 0.9999981, 36)
+
+[node name="WallSplit7" parent="NavigationRegion3D/Walls" unique_id=63596627 groups=["hideable"] instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 44.0636, 0.9999981, 26)
+
+[node name="WallSplit5" parent="NavigationRegion3D/Walls" unique_id=871918774 groups=["hideable"] instance=ExtResource("13_b1ahr")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 24.063599, 0.9999981, 16)
+
+[node name="WallIntersection" parent="NavigationRegion3D/Walls" unique_id=992291836 groups=["hideable"] instance=ExtResource("14_qlp6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.063599, 1, 8)
+
+[node name="Pillar3" parent="NavigationRegion3D/Walls" unique_id=259543017 instance=ExtResource("17_q4r5b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 1, -2)
+
+[node name="Pillar4" parent="NavigationRegion3D/Walls" unique_id=1580659786 instance=ExtResource("17_q4r5b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 1, 22)
+
+[node name="Pillar6" parent="NavigationRegion3D/Walls" unique_id=190604020 instance=ExtResource("17_q4r5b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9, 1, 26)
+
+[node name="Pillar8" parent="NavigationRegion3D/Walls" unique_id=399646744 instance=ExtResource("17_q4r5b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 1, 31)
+
+[node name="Pillar5" parent="NavigationRegion3D/Walls" unique_id=1991261755 instance=ExtResource("17_q4r5b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28, 1, -2)
+
+[node name="Objects" type="Node3D" parent="NavigationRegion3D" unique_id=1738426078]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Door" parent="NavigationRegion3D/Objects" unique_id=1400406277 instance=ExtResource("22_3yuda")]
+transform = Transform3D(1.4687026e-07, 0, -1.12, 0, 1.12, 0, 1.12, 0, 1.4687026e-07, -13.947351, 1.000001, -2.9818573)
+disabled = true
+
+[node name="Door2" parent="NavigationRegion3D/Objects" unique_id=758827351 instance=ExtResource("22_3yuda")]
+transform = Transform3D(1.4687026e-07, 0, -1.12, 0, 1.12, 0, 1.12, 0, 1.4687026e-07, 44.05265, 1.000001, -2.9818573)
+disabled = true
+
+[node name="TorchWall" parent="NavigationRegion3D/Objects" unique_id=273786331 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87752306, 3.352304, -7.2557755)
+
+[node name="TorchWall2" parent="NavigationRegion3D/Objects" unique_id=976656691 instance=ExtResource("20_oallj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33.305367, 3.352304, 5.653529)
+
+[node name="TorchWall3" parent="NavigationRegion3D/Objects" unique_id=1008655265 instance=ExtResource("20_oallj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33.305367, 3.352304, 14.653529)
+
+[node name="TorchWall4" parent="NavigationRegion3D/Objects" unique_id=580308375 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.305367, 3.352304, 26.65353)
+
+[node name="TorchWall5" parent="NavigationRegion3D/Objects" unique_id=1955460086 instance=ExtResource("20_oallj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.715214, 3.352304, -3.3464699)
+
+[node name="TorchWall6" parent="NavigationRegion3D/Objects" unique_id=121209875 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.022476, 3.352304, 26.944225)
+
+[node name="TorchWall7" parent="NavigationRegion3D/Objects" unique_id=2042567262 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.977524, 3.352304, 26.744225)
+
+[node name="TorchWall8" parent="NavigationRegion3D/Objects" unique_id=407334967 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.099577, 3.352304, 16.755701)
+
+[node name="TorchWall9" parent="NavigationRegion3D/Objects" unique_id=939330705 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.499577, 3.352304, 16.755701)
+
+[node name="TorchWall10" parent="NavigationRegion3D/Objects" unique_id=1094060610 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.099577, 3.352304, 31.9557)
+
+[node name="TorchWall11" parent="NavigationRegion3D/Objects" unique_id=1546208092 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.999577, 3.352304, -1.1442997)
+
+[node name="TorchWall12" parent="NavigationRegion3D/Objects" unique_id=2139473960 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.999577, 3.352304, -1.1442997)
+
+[node name="TorchWall13" parent="NavigationRegion3D/Objects" unique_id=958009548 instance=ExtResource("20_oallj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.999577, 3.352304, -7.2442994)
+
+[node name="TorchWall14" parent="NavigationRegion3D/Objects" unique_id=672194582 instance=ExtResource("20_oallj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.999577, 3.352304, 7.2557006)
+
+[node name="TorchWall15" parent="NavigationRegion3D/Objects" unique_id=1100040086 instance=ExtResource("20_oallj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.348702, 3.352304, 1.7442245)
+
+[node name="TorchWall16" parent="NavigationRegion3D/Objects" unique_id=790412309 instance=ExtResource("20_oallj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.348702, 3.352304, 14.744225)
+
+[node name="PressureTile1" parent="NavigationRegion3D" unique_id=1910717443 instance=ExtResource("16_7eqcg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 0, 10.25)
+metadata/_edit_lock_ = true
+
+[node name="PressureTile3" parent="NavigationRegion3D" unique_id=1405123588 instance=ExtResource("16_7eqcg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 0, -5.75)
+metadata/_edit_lock_ = true
+
+[node name="PressureTile2" parent="NavigationRegion3D" unique_id=1411884567 instance=ExtResource("16_7eqcg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.75, 0, 30.25)
+metadata/_edit_lock_ = true
+
+[node name="Guard" parent="." unique_id=1592633665 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99999905, 1, 0)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D3"), NodePath("../PatrolMarker3D4")])
+
+[node name="PatrolMarker3D3" type="Marker3D" parent="." unique_id=966459770]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 1, 0)
+
+[node name="PatrolMarker3D4" type="Marker3D" parent="." unique_id=1086950970]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.1, 1, 18.8)
+
+[node name="Guard2" parent="." unique_id=2125816098 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 1, 31)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D"), NodePath("../PatrolMarker3D2")])
+
+[node name="PatrolMarker3D" type="Marker3D" parent="." unique_id=1345403705]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.9000006, 1, 31)
+
+[node name="PatrolMarker3D2" type="Marker3D" parent="." unique_id=474122948]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.099999, 1, 31)
+
+[node name="Guard3" parent="." unique_id=380129842 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23, 1, 31)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D5"), NodePath("../PatrolMarker3D6"), NodePath("../PatrolMarker3D7"), NodePath("../PatrolMarker3D11")])
+
+[node name="PatrolMarker3D5" type="Marker3D" parent="." unique_id=998229360]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 23.099998, 1, 31)
+
+[node name="PatrolMarker3D6" type="Marker3D" parent="." unique_id=16012799]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.3, 1, 31)
+
+[node name="PatrolMarker3D7" type="Marker3D" parent="." unique_id=884188430]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.3, 1, 4)
+
+[node name="PatrolMarker3D11" type="Marker3D" parent="." unique_id=566066456]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.3, 1, 31)
+
+[node name="Guard4" parent="." unique_id=729825389 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.35892, 1, 19)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D9")])
+
+[node name="PatrolMarker3D9" type="Marker3D" parent="." unique_id=1873325253]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.399998, 1, 19.1)
+
+[node name="Guard5" parent="." unique_id=1383167067 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.512018, 1, 19)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D8")])
+
+[node name="PatrolMarker3D8" type="Marker3D" parent="." unique_id=693001881]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.510002, 1, 19.071695)
+
+[node name="Guard6" parent="." unique_id=1346580619 instance=ExtResource("20_4a7x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D10")])
+
+[node name="PatrolMarker3D10" type="Marker3D" parent="." unique_id=360303653]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.010002, 1, 0.07169533)
+
+[editable path="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes3"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall120"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall121"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall122"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall123"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall132"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall133"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall134"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall135"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall108"]
+[editable path="NavigationRegion3D/Floor/TrapFloor1/TileBrickSmall109"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes2"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes3"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall138"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall139"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall140"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall141"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall144"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall145"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall146"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall147"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall150"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall151"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall152"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall153"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall110"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall111"]
+[editable path="NavigationRegion3D/Floor/TrapFloor2/TileBrickSmall112"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes2"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes3"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall156"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall157"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall158"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall159"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall162"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall163"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall164"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall165"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall168"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall169"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall170"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall171"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall174"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall175"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall176"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall177"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall180"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall181"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall182"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall183"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall186"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall187"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall188"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall189"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall192"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall193"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall194"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall195"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall113"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall114"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall115"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall116"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall117"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall118"]
+[editable path="NavigationRegion3D/Floor/TrapFloor3/TileBrickSmall119"]

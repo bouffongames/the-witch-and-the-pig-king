@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://rj75e3anda7l"]
+
+[ext_resource type="PackedScene" uid="uid://d4e18hdoxpfqx" path="res://assets/kaykit_dungeon/environment/wallIntersection.gltf.glb" id="1_t7ayv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7ayv"]
+size = Vector3(1.5, 1.1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_be0ug"]
+size = Vector3(4, 1.1, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfyqi"]
+size = Vector3(1.5, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dms6c"]
+size = Vector3(4, 4, 1.5)
+
+[node name="WallIntersection" unique_id=992291836 instance=ExtResource("1_t7ayv")]
+
+[node name="NavigationStaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=417853778]
+collision_mask = 0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="NavigationStaticBody3D" index="0" unique_id=1284066261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54999995, 0)
+shape = SubResource("BoxShape3D_t7ayv")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="NavigationStaticBody3D" index="1" unique_id=510803823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54999995, 0)
+shape = SubResource("BoxShape3D_be0ug")
+
+[node name="ObstacleStaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1582413193]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ObstacleStaticBody3D" index="0" unique_id=1546370063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_dfyqi")
+debug_color = Color(0.8352941, 0, 0, 0.41960785)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="ObstacleStaticBody3D" index="1" unique_id=836105734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_dms6c")
+debug_color = Color(0.8352941, 0, 0, 0.41960785)
