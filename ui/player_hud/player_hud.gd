@@ -61,7 +61,13 @@ func _ready() -> void:
 	_player.mind_control_ended.connect(_update_spells_blocked.unbind(1))
 	_player.merge_started.connect(_update_spells_blocked.unbind(1))
 	_player.merge_ended.connect(_update_spells_blocked)
-	_player.thought_read.connect(_read_mind_hud.show_thought)
+	_player.thought_read.connect(
+		func(text: String, _duration: float) -> void:
+			get_tree().paused = true
+			Dialogue.play_from_string("{thought} %s" % text)
+			await Dialogue.dialogue_ended
+			get_tree().paused = false
+	)
 	for button: SpellButton in _spell_buttons:
 		if button.spell != null:
 			button.pressed.connect(_on_spell_button_pressed.bind(button.spell))
