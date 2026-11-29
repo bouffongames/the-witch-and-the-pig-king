@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cgyyu120wl1do" path="res://assets/vectors/spells/paranoia_spell.svg" id="13_uqc4p"]
 [ext_resource type="Texture2D" uid="uid://c6yntiba6sjxl" path="res://assets/vectors/spells/inverted_spell_background.svg" id="15_666g4"]
 [ext_resource type="PackedScene" uid="uid://8gaovlmy1ly" path="res://ui/player_hud/guard_detection_hud.tscn" id="19_aoar4"]
-[ext_resource type="Texture2D" uid="uid://c7tmvr36egq4x" path="res://assets/vectors/spells/polymorph_spell.svg" id="20_7m4f0"]
+[ext_resource type="Texture2D" uid="uid://c7tmvr36egq4x" path="res://assets/vectors/spells/paralyze_spell.svg" id="20_7m4f0"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_q"]
 keycode = 81
@@ -179,7 +179,7 @@ background_color = Color(1, 0.32941177, 0, 1)
 background_fills_downward = true
 cooldown_label_settings = ExtResource("12_666g4")
 
-[node name="PolymorphButton" type="TextureButton" parent="Control/HBoxContainer" unique_id=63448519]
+[node name="ParalyzeButton" type="TextureButton" parent="Control/HBoxContainer" unique_id=63448519]
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
