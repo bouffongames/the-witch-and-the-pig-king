@@ -92,6 +92,7 @@ key = "max_fps"
 title = "max fps"
 
 [node name="BrightnessSliderControl" parent="." unique_id=607555833 instance=ExtResource("4_t7ssb")]
+visible = false
 layout_mode = 2
 max_value = 200.0
 step = 1.0
