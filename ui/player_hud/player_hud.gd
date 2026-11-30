@@ -42,6 +42,7 @@ var _spell_target: Guard
 var _spell_spread_targets: Array[Guard] = []
 var _casting_spell: Spell
 var _spread_arrows: Array[MeshInstance3D] = []
+var _chased: bool = false
 
 @onready var _control: Control = %Control
 @onready var _active_spell_hud: ActiveSpellHUD = %ActiveSpellHUD
@@ -77,6 +78,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_chased()
 	if _aiming_spell == null:
 		return
 
@@ -110,13 +112,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if mouse_event.button_index == MOUSE_BUTTON_LEFT:
 		var guard: Guard = _get_hovered_guard()
-		if _can_target(_aiming_spell, guard) and _aiming_spell.can_cast_on(guard):
+		if not _is_spell_blocked(_aiming_spell) and _can_target(_aiming_spell, guard) and _aiming_spell.can_cast_on(guard):
 			_start_minigame(_aiming_spell, guard)
 	_stop_aiming()
 
 
 func _on_spell_button_pressed(spell: Spell) -> void:
-	if _are_spells_blocked():
+	if _is_spell_blocked(spell):
 		return
 	if _get_spell_button(spell).is_on_cooldown():
 		return
@@ -141,15 +143,6 @@ func _on_merge_started(spell: MergeSpell) -> void:
 	_active_spell_hud.start(spell.display_name, spell.duration, _player.get_merge_time_left)
 
 
-func disable_spells() -> void:
-	# guard is blocking the spells
-	for button: SpellButton in _spell_buttons:
-		var spell_name: String = button.spell.display_name.to_lower()
-		button.set_disable(true)
-		if spell_name == "merge":
-			button.set_disable(false)
-
-
 func enable_spells(except_spell_name: String = "") -> void:
 	for button: SpellButton in _spell_buttons:
 		var spell_name: String = button.spell.display_name.to_lower()
@@ -170,10 +163,30 @@ func _are_spells_blocked() -> bool:
 	return _minigame != null or _player.get_mind_controlled_guard() != null or _player.is_merged()
 
 
+func _is_spell_blocked(spell: Spell) -> bool:
+	return _are_spells_blocked() or (_is_player_chased() and spell is not MergeSpell)
+
+
+func _is_player_chased() -> bool:
+	for guard: Guard in get_tree().get_nodes_in_group("Guard"):
+		if guard.is_chasing():
+			return true
+	return false
+
+
+func _update_chased() -> void:
+	var chased: bool = _is_player_chased()
+	if chased == _chased:
+		return
+	_chased = chased
+	_update_spells_blocked()
+	if _chased and _aiming_spell != null:
+		_stop_aiming()
+
+
 func _update_spells_blocked() -> void:
-	var blocked: bool = _are_spells_blocked()
 	for button: SpellButton in _spell_buttons:
-		button.set_blocked(blocked)
+		button.set_blocked(_is_spell_blocked(button.spell))
 
 
 func _get_spell_button(spell: Spell) -> SpellButton:

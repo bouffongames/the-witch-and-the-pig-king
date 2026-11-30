@@ -478,6 +478,10 @@ func is_alerted() -> bool:
 	return false
 
 
+func is_chasing() -> bool:
+	return _current_state == States.INVESTIGATE
+
+
 func has_caught_player() -> bool:
 	return _current_state == States.CAUGHT
 
