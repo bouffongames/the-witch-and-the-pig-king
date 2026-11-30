@@ -312,6 +312,7 @@ func _think(sense_result) -> void:
 
 		States.CAUGHT:
 			player_caught.emit()
+			AudioManager.play_sfx("witch caught", 0.0, 0.0, -6.0)
 			sleep = true
 			#get_tree().reload_current_scene()
 			return

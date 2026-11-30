@@ -13,6 +13,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioManager.play_music("level5")
 	for g: Guard in get_tree().get_nodes_in_group("Guard"):
 		g.player = player
 		g.player_caught.connect(_reset_level)  # reset the level if the player is caught
@@ -37,6 +38,7 @@ func _on_scene_changed() -> void:
 func _on_door_interacted() -> void:
 	Global.game.set_progression(6)
 	AudioManager.play_sfx("wood door next level")
+	AudioManager.stop_music(1.0)
 	Global.scene.change(Const.SCENE_END)
 
 

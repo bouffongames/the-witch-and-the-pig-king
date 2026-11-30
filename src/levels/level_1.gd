@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func start_music_later() -> void:
-	await get_tree().create_timer(2.3).timeout
+	await get_tree().create_timer(2.0).timeout
 	AudioManager.play_music("level1")
 	
 	

@@ -137,13 +137,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.0
 script = ExtResource("9_jtll7")
 ground_layer = 1
 floor_tiles = [NodePath("TileBrickSmall15/StaticBody3D"), NodePath("TileBrickSmall21/StaticBody3D"), NodePath("TileBrickSmall22/StaticBody3D"), NodePath("TileBrickSmall23/StaticBody3D"), NodePath("TileBrickSmall24/StaticBody3D"), NodePath("TileBrickSmall25/StaticBody3D"), NodePath("TileBrickSmall26/StaticBody3D"), NodePath("TileBrickSmall16/StaticBody3D"), NodePath("TileBrickSmall17/StaticBody3D"), NodePath("TileBrickSmall18/StaticBody3D"), NodePath("TileBrickSmall19/StaticBody3D"), NodePath("TileBrickSmall20/StaticBody3D")]
-spike_tiles = [NodePath("floor_tile_big_spikes2/floor_tile_big_spikes/spikes"), NodePath("")]
+spike_tiles = [NodePath("floor_tile_big_spikes2/floor_tile_big_spikes/spikes"), null]
 navigation_region = NodePath("../..")
 
 [node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1407863215 instance=ExtResource("10_7nsw7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2" index="0" unique_id=671996688]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2" index="0" unique_id=550836998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
 
 [node name="TileBrickSmall15" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=1237890200 instance=ExtResource("12_0hbcn")]
@@ -739,7 +739,7 @@ script = ExtResource("18_7nsw7")
 _body = NodePath("StaticBody3D")
 _navigation_region = NodePath("../..")
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=1479359491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]

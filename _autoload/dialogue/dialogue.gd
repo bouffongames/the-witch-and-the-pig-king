@@ -130,7 +130,7 @@ func _get_blip_player(speaker: String) -> AudioStreamPlayer2D:
 	if s.begins_with("guard"):
 		return guard_blip
 		_current_blip_interval = guard_blip_interval
-	if s.begins_with("witch"):  # ajuste para o nome que a bruxa usa nos diálogos
+	if s.begins_with("witch"):   
 		return witch_blip
 		_current_blip_interval = witch_blip_interval
 

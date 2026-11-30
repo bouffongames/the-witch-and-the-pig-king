@@ -17,9 +17,12 @@
 [ext_resource type="AudioStream" uid="uid://ca5jyp8x64fp8" path="res://assets/sfx/the_witch_sfx_trap.wav" id="9_2v3q7"]
 [ext_resource type="AudioStream" uid="uid://cbxsf7w7i4qnb" path="res://assets/sfx/the_witch_sfx_minigame_dial_click.wav" id="10_iiia5"]
 [ext_resource type="AudioStream" uid="uid://5hc8sokaigio" path="res://assets/sfx/the_witch_sfx_minigame_circle_step_success.wav" id="11_3gghr"]
+[ext_resource type="AudioStream" uid="uid://b44kkim771mfk" path="res://assets/sfx/the_witch_sfx_caught.wav" id="11_voyxu"]
 [ext_resource type="AudioStream" uid="uid://ddqvqfupy2of0" path="res://assets/music/the_witch_music_level1.ogg" id="12_s2ilq"]
 [ext_resource type="AudioStream" uid="uid://bl8ekbqrndvv6" path="res://assets/music/the_witch_music_level2.ogg" id="13_3erdm"]
 [ext_resource type="AudioStream" uid="uid://c5h57nh0oy0le" path="res://assets/music/the_witch_music_level3.ogg" id="14_voyxu"]
+[ext_resource type="AudioStream" uid="uid://buejdqr352w16" path="res://assets/music/the_witch_music_level4.ogg" id="15_3erdm"]
+[ext_resource type="AudioStream" uid="uid://ny648cj4etuf" path="res://assets/music/the_witch_music_level5.ogg" id="17_mpxbx"]
 
 [node name="AudioManager" type="Node2D" unique_id=1475408820]
 script = ExtResource("1_ttvpj")
@@ -32,12 +35,15 @@ sfx_library = Dictionary[String, AudioStream]({
 "spell failed": ExtResource("3_3gghr"),
 "spell success": ExtResource("2_aboh3"),
 "trap": ExtResource("9_2v3q7"),
+"witch caught": ExtResource("11_voyxu"),
 "wood door next level": ExtResource("4_3gghr")
 })
 music_library = Dictionary[String, AudioStream]({
 "level1": ExtResource("12_s2ilq"),
 "level2": ExtResource("13_3erdm"),
 "level3": ExtResource("14_voyxu"),
+"level4": ExtResource("15_3erdm"),
+"level5": ExtResource("17_mpxbx"),
 "theme": ExtResource("2_8stsb")
 })
 ui_library = Dictionary[String, AudioStream]({

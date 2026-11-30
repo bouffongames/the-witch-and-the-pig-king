@@ -96,5 +96,5 @@ transform = Transform3D(0.938493, 0, 0.3452982, 0, 1, 0, -0.3452982, 0, 0.938493
 
 [node name="GuardSteps" type="AudioStreamPlayer3D" parent="." unique_id=1889369308]
 stream = SubResource("AudioStreamRandomizer_4kxuq")
-volume_db = -13.0
+volume_db = -15.0
 max_distance = 16.0
