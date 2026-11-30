@@ -1,9 +1,30 @@
 # ATTRIBUTION
 ## COLLABORATORS
 
-### ROLES
-PERSON 1
-PERSON 2
+### GAME DESIGNER
+rob
+Carlos E. Perez (@CharlExMachina)
+bread
+
+### 2D ARTIST
+rob
+
+### 3D ARTIST
+Carlos E. Perez (@CharlExMachina)
+bread
+
+### COMPOSER
+rob
+
+### SOUND DESIGNER
+rob
+
+### AUDIO PROGRAMMER
+ROB
+
+### PROGRAMMER
+Carlos E. Perez (@CharlExMachina)
+bread
 
 
 ## SOURCED / UNAFFILIATED

@@ -71,7 +71,7 @@ func _on_journal_interacted() -> void:
 	Dialogue.play_from_string("""
 	You have learned the Paranoia spell!
 	You can now distract (two) guards when they are standing close to one another.
-	Press 'R' to anger guards!
+	Press 'R' to anger the guards!
 	""")
 
 	door.disabled = false
