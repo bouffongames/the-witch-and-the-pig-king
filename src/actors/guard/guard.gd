@@ -37,6 +37,8 @@ var _last_step_index: int = 0
 @export_range(0.0, 20.0) var max_vision_range := 10.0
 @export_range(0.0, 20.0) var near_vision_range := 4.0
 @export_range(0.5, 3.0) var alert_pause_time := 1.5
+## Radius around the guard where the player is caught no matter which way the guard is facing.
+@export_range(0.0, 5.0) var proximity_catch_radius := 1.5
 @export_flags_3d_physics var vision_obstacle_layer
 
 @export_category("Read Mind")
@@ -66,6 +68,7 @@ var _anger_spell: AngerSpell
 var _fight_focus_point: Vector3
 var _vision_range_scale := 1.0
 var _is_searching := false
+var _post_rotation_y := 0.0
 
 # bob visual
 var bob_time: float = 0.0
@@ -116,6 +119,8 @@ func _ready() -> void:
 		global_position = Vector3(target_position.x, global_position.y, target_position.z)
 		_detection_min_dot_value = cos(deg_to_rad(fov_degrees * 0.5))
 
+	_post_rotation_y = global_rotation.y
+
 
 func _physics_process(delta: float) -> void:
 	if sleep:
@@ -141,6 +146,9 @@ func _act() -> void:
 
 			_move_along_path()
 		States.SURVEY:
+			if _is_holding_post():
+				_update_visual_bob(_turn_toward_post())
+				return
 			# survey rotation happens in tween, need to update bob while surveying.
 			_update_visual_bob(true)
 			return
@@ -233,6 +241,17 @@ func _update_visual_bob(active: bool) -> void:
 	)
 
 
+func _is_holding_post() -> bool:
+	return patrolling_points.size() == 1 and not _is_searching
+
+
+func _turn_toward_post() -> bool:
+	if is_equal_approx(angle_difference(global_rotation.y, _post_rotation_y), 0.0):
+		return false
+	global_rotation.y = rotate_toward(global_rotation.y, _post_rotation_y, torque * get_physics_process_delta_time())
+	return true
+
+
 func _choose_next_position() -> void:
 	var current_target_pos :=\
 		(get_node(patrolling_points[_target_patrolling_point_index]) as Marker3D).global_position
@@ -247,36 +266,37 @@ func _choose_next_position() -> void:
 
 
 func _sense() -> Dictionary:
-	if not is_instance_valid(player):
-		return {
-			"noticed": false,
-			"clear_sight": false
-		}
+	var result := {
+		"noticed": false,
+		"clear_sight": false,
+		"within_reach": false,
+	}
 
-	var can_see_player := not player.is_merged() and _can_see(player.global_position)
-	var distance := 0.0
+	if not is_instance_valid(player) or player.is_merged():
+		return result
 
-	if can_see_player:
-		distance = global_position.distance_to(player.global_position)
+	if _is_within_reach(player.global_position):
+		result["within_reach"] = true
+		return result
+
+	if _can_see(player.global_position):
+		var distance := global_position.distance_to(player.global_position)
 
 		if distance < near_vision_range * _vision_range_scale:
-			return {
-				"noticed": false,
-				"clear_sight": true
-			}
+			result["clear_sight"] = true
 		elif distance < max_vision_range * _vision_range_scale:
-			return {
-				"noticed": true,
-				"clear_sight": false
-			}
+			result["noticed"] = true
 
-	return {
-		"noticed": false,
-		"clear_sight": false
-	}
+	return result
 
 
 func _think(sense_result) -> void:
+	match _current_state:
+		States.PATROL, States.SURVEY, States.INVESTIGATE, States.FIGHTING:
+			if sense_result["within_reach"]:
+				_enter(States.CAUGHT)
+				return
+
 	match _current_state:
 		States.PATROL, States.FIGHTING:
 			if sense_result["clear_sight"]:
@@ -297,7 +317,8 @@ func _think(sense_result) -> void:
 			return
 		States.SURVEY:
 			if sense_result["noticed"]:
-				_survey_tween.kill()
+				if _survey_tween != null:
+					_survey_tween.kill()
 				_enter(States.INVESTIGATE)
 
 
@@ -342,10 +363,11 @@ func _enter(new_state: States) -> void:
 			_survey_tween.kill()
 			_survey_tween = null
 
-		_survey_tween = create_tween().set_parallel(false)
-		_survey_tween.tween_property(self, "global_rotation:y", deg_to_rad(rad_to_deg(self.global_rotation.y) + 40), _survey_timer.wait_time / 2.0)
-		_survey_tween.tween_property(self, "global_rotation:y", deg_to_rad(rad_to_deg(self.global_rotation.y) - 40), _survey_timer.wait_time / 2.0)
-		_survey_tween.play()
+		if not _is_holding_post():
+			_survey_tween = create_tween().set_parallel(false)
+			_survey_tween.tween_property(self, "global_rotation:y", deg_to_rad(rad_to_deg(self.global_rotation.y) + 40), _survey_timer.wait_time / 2.0)
+			_survey_tween.tween_property(self, "global_rotation:y", deg_to_rad(rad_to_deg(self.global_rotation.y) - 40), _survey_timer.wait_time / 2.0)
+			_survey_tween.play()
 	elif new_state == States.INVESTIGATE:
 		var target_position := _spell_cast_position if _current_state == States.STUNNED else player.global_position
 		_current_state = new_state
@@ -357,6 +379,9 @@ func _enter(new_state: States) -> void:
 		set_physics_process(true)
 		if _current_state != States.INVESTIGATE:
 			return
+
+	elif new_state == States.CAUGHT:
+		_freeze()
 
 	elif new_state == States.SPELLBOUND:
 		_spell_cast_position = player.global_position
@@ -472,21 +497,25 @@ func _can_see(target_pos: Vector3) -> bool:
 
 	if distance_to_target <= max_vision_range * _vision_range_scale and dot_product > _detection_min_dot_value:
 		# we only do it if these two are true because the check is expensive
-		var space_state := get_world_3d().direct_space_state
-		var query := PhysicsRayQueryParameters3D.create(
-			_eyes.global_position,
-			target_pos,
-			vision_obstacle_layer
-		)
-
-		var result: Dictionary = space_state.intersect_ray(query)
-
-		if result.is_empty():
-			return true
-		else:
-			return false
+		return _has_line_of_sight(target_pos)
 
 	return false
+
+
+func _is_within_reach(target_pos: Vector3) -> bool:
+	var offset := target_pos - global_position
+	if Vector2(offset.x, offset.z).length() > proximity_catch_radius:
+		return false
+	return _has_line_of_sight(target_pos)
+
+
+func _has_line_of_sight(target_pos: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(
+		_eyes.global_position,
+		target_pos,
+		vision_obstacle_layer
+	)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _make_alert_icon_visible() -> void:
