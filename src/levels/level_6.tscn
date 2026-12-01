@@ -25,6 +25,18 @@
 [ext_resource type="PackedScene" uid="uid://qxt8gh0jjaw5" path="res://src/actors/guard/guard.tscn" id="22_p3tip"]
 [ext_resource type="PackedScene" uid="uid://bypdoe6uutek4" path="res://assets/kaykit_dungeon/environment/banner.gltf.glb" id="23_fkyvu"]
 [ext_resource type="PackedScene" uid="uid://cg8fc5cmg0y30" path="res://assets/environment/torch_wall/torch_wall.tscn" id="23_g4mfv"]
+[ext_resource type="PackedScene" uid="uid://dqr43uo67l1l" path="res://src/actors/npc/cat_npc.tscn" id="26_3x66i"]
+[ext_resource type="Material" uid="uid://hnul8j5at5xf" path="res://src/3d_models/cat_npc/orange_fur.tres" id="27_mafqr"]
+[ext_resource type="Material" uid="uid://bc38r3hxru6wa" path="res://src/3d_models/cat_npc/orange_fur2.tres" id="28_fhs27"]
+[ext_resource type="Material" uid="uid://8l5jddndcmde" path="res://src/3d_models/cat_npc/black_whiskers.tres" id="29_foj27"]
+[ext_resource type="Material" uid="uid://c8je7gve2ik2v" path="res://src/3d_models/cat_npc/silver_fur.tres" id="30_17oap"]
+[ext_resource type="Material" uid="uid://y0ddc0yg57xs" path="res://src/3d_models/cat_npc/gray_fur.tres" id="30_foj27"]
+[ext_resource type="Material" uid="uid://k8fm0deep72w" path="res://src/3d_models/cat_npc/brown_fur.tres" id="30_of5qv"]
+[ext_resource type="Material" uid="uid://d1ey2adr5k6p" path="res://src/3d_models/cat_npc/brown_fur2.tres" id="31_n5xsp"]
+[ext_resource type="Material" uid="uid://cn27mkfkxwq6i" path="res://src/3d_models/cat_npc/silver_fur2.tres" id="31_orliu"]
+[ext_resource type="Material" uid="uid://6ty6safxq8ad" path="res://src/3d_models/cat_npc/gray_fur2.tres" id="31_w41xi"]
+[ext_resource type="Material" uid="uid://dqgacp6fxgp7m" path="res://src/3d_models/cat_npc/cream_fur.tres" id="32_368x5"]
+[ext_resource type="Material" uid="uid://0sqry0v5yw6l" path="res://src/3d_models/cat_npc/cream_fur2.tres" id="33_3x4ys"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_cln75"]
 vertices = PackedVector3Array(-5.7349997, 2.5, -6.496681, -6.4849997, 2.5, -6.496681, -6.7349997, 2.5, -4.496681, -5.7349997, 2.5, -3.7466812, -13.735, 2.5, -27.496681, -13.485, 2.5, -28.496681, -13.735, 2.5, -35.49668, -6.7349997, 2.5, -11.746681, -6.4849997, 2.5, -9.746681, -5.7349997, 2.5, -9.746681, -5.7349997, 2.5, -12.496681, -13.735, 2.5, -19.496681, -13.485, 2.5, -20.496681, -5.7349997, 2.5, -22.496681, -6.4849997, 2.5, -22.496681, -6.7349997, 2.5, -20.496681, -5.7349997, 2.5, -19.746681, -13.735, 2.5, -4.746681, -13.485, 2.5, -11.746681, -13.485, 2.5, -12.496681, -14.485, 2.5, 3.2533188, -6.7349997, 2.5, -27.746681, -6.4849997, 2.5, -25.746681, -5.7349997, 2.5, -25.746681, -5.7349997, 2.5, -28.496681, -14.485, 2.5, -56.49668, -5.7349997, 2.5, -38.49668, -6.4849997, 2.5, -38.49668, -6.7349997, 2.5, -36.49668, -5.7349997, 2.5, -35.74668, -6.7349997, 2.5, -43.74668, -5.7349997, 2.5, -44.49668, -13.735, 2.5, -44.74668, -13.735, 2.5, -43.49668, -6.4849997, 2.5, -41.74668, -5.7349997, 2.5, -41.74668, -13.735, 2.5, -55.49668, -13.485, 2.5, -3.7466812, -0.73499966, 2.5, -55.74668, -0.73499966, 2.5, -56.49668, -13.485, 2.5, -36.49668, -13.735, 2.5, 3.2533188, 8.515, 2.5, -36.49668, 8.265, 2.5, -38.24668, 7.5150003, 2.5, -38.24668, 7.5150003, 2.5, -35.74668, 15.515, 2.5, -19.496681, 15.265, 2.5, -12.496681, 15.515, 2.5, -11.496681, 8.515, 2.5, -20.496681, 8.265, 2.5, -22.246681, 7.5150003, 2.5, -22.246681, 7.5150003, 2.5, -19.746681, 15.515, 2.5, -27.496681, 15.265, 2.5, -20.496681, 8.515, 2.5, -4.496681, 8.265, 2.5, -6.246681, 7.5150003, 2.5, -6.246681, 7.5150003, 2.5, -3.7466812, 15.515, 2.5, -35.49668, 15.265, 2.5, -28.496681, 7.5150003, 2.5, -41.74668, 8.265, 2.5, -41.74668, 8.515, 2.5, -43.74668, 7.5150003, 2.5, -44.49668, 16.265, 2.5, 10.253319, 7.5150003, 2.5, -25.746681, 8.265, 2.5, -25.746681, 8.515, 2.5, -27.746681, 7.5150003, 2.5, -28.496681, 2.7650003, 2.5, -56.49668, 2.7650003, 2.5, -55.74668, 15.515, 2.5, -55.49668, 16.265, 2.5, -56.49668, 7.5150003, 2.5, -9.746681, 8.265, 2.5, -9.746681, 8.515, 2.5, -11.746681, 7.5150003, 2.5, -12.496681, 15.265, 2.5, -4.496681, 15.515, 2.5, -3.4966812, -13.485, 2.5, 9.503319, -13.735, 2.5, 6.753319, -14.485, 2.5, 6.753319, -14.485, 2.5, 10.253319, 15.515, 2.5, -44.74668, 15.515, 2.5, -43.49668, 15.515, 2.5, 9.253319, 15.265, 2.5, -36.49668, -4.2349997, 1.5, -54.74668, -3.9849997, 1.5, -51.49668, 6.0150003, 1.5, -51.49668, 6.2650003, 1.5, -54.74668, -5.2349997, 1.5, -45.49668, -4.9849997, 1.5, -48.74668, -5.7349997, 1.5, -48.99668, -12.735, 1.5, -45.49668, -5.7349997, 1.5, -51.24668, -12.735, 1.5, -54.74668, 7.7650003, 1.5, -48.99668, 7.0150003, 1.5, -48.74668, 7.2650003, 1.5, -45.49668, 14.515, 1.5, -45.49668, 7.7650003, 1.5, -51.24668, 14.515, 1.5, -54.74668, -4.7349997, 2.5, -50.49668, -4.7349997, 2.5, -49.74668, 6.7650003, 2.5, -49.74668, 6.7650003, 2.5, -50.49668, -4.7349997, 1.5, -45.24668, 6.5150003, 1.5, -45.24668, -4.7349997, 1.5, -42.74668, 6.5150003, 1.5, -42.49668, -7.4849997, 1.5, -39.24668, -6.7349997, 1.5, -39.49668, -6.7349997, 1.5, -40.74668, -7.4849997, 1.5, -40.99668, -12.735, 1.5, -42.74668, -12.735, 1.5, -37.49668, -7.4849997, 1.5, -37.49668, -7.4849997, 1.5, -42.74668, 6.5150003, 1.5, -38.99668, 7.2650003, 1.5, -39.24668, 7.2650003, 1.5, -40.49668, 6.5150003, 1.5, -40.74668, -4.7349997, 1.5, -40.99668, -5.2349997, 1.5, -40.74668, -4.7349997, 1.5, -36.99668, 6.5150003, 1.5, -36.99668, 9.265, 1.5, -40.74668, 8.765, 1.5, -40.49668, 9.265, 1.5, -37.49668, 14.515, 1.5, -37.49668, 14.515, 1.5, -42.74668, 9.265, 1.5, -42.74668, -4.7349997, 1.5, -34.99668, -6.7349997, 1.5, -34.74668, -6.7349997, 1.5, -29.496681, -4.7349997, 1.5, -29.246681, 6.5150003, 1.5, -29.246681, 6.5150003, 1.5, -34.99668, 8.515, 1.5, -29.496681, 8.515, 1.5, -34.74668, -4.7349997, 1.5, -27.246681, 6.5150003, 1.5, -26.996681, -12.735, 1.5, -34.74668, -12.735, 1.5, -29.496681, 14.515, 1.5, -29.496681, 14.515, 1.5, -34.74668, 6.5150003, 1.5, -22.996681, 7.2650003, 1.5, -23.246681, 7.2650003, 1.5, -24.496681, 6.5150003, 1.5, -24.746681, -4.7349997, 1.5, -24.996681, -5.2349997, 1.5, -24.746681, -4.7349997, 1.5, -20.996681, 6.5150003, 1.5, -20.996681, -7.4849997, 1.5, -23.246681, -6.7349997, 1.5, -23.496681, -6.7349997, 1.5, -24.746681, -7.4849997, 1.5, -24.996681, -12.735, 1.5, -26.746681, -12.735, 1.5, -21.496681, -7.4849997, 1.5, -21.496681, -7.4849997, 1.5, -26.746681, 9.265, 1.5, -24.746681, 8.765, 1.5, -24.496681, 9.265, 1.5, -21.496681, 14.515, 1.5, -21.496681, 14.515, 1.5, -26.746681, 9.265, 1.5, -26.746681, -4.7349997, 1.5, -18.996681, -6.7349997, 1.5, -18.746681, -6.7349997, 1.5, -13.496681, -4.7349997, 1.5, -13.246681, 6.5150003, 1.5, -13.246681, 6.5150003, 1.5, -18.996681, 8.515, 1.5, -13.496681, 8.515, 1.5, -18.746681, -4.7349997, 1.5, -11.246681, 6.5150003, 1.5, -10.996681, -12.735, 1.5, -18.746681, -12.735, 1.5, -13.496681, 14.515, 1.5, -13.496681, 14.515, 1.5, -18.746681, 6.5150003, 1.5, -6.996681, 7.2650003, 1.5, -7.246681, 7.2650003, 1.5, -8.496681, 6.5150003, 1.5, -8.746681, -4.7349997, 1.5, -8.996681, -5.2349997, 1.5, -8.746681, -4.7349997, 1.5, -5.496681, 6.5150003, 1.5, -5.246681, -7.4849997, 1.5, -7.246681, -6.7349997, 1.5, -7.496681, -6.7349997, 1.5, -8.746681, -7.4849997, 1.5, -8.996681, -12.735, 1.5, -10.746681, -12.735, 1.5, -5.496681, -7.4849997, 1.5, -5.496681, -7.4849997, 1.5, -10.746681, 9.265, 1.5, -8.746681, 8.765, 1.5, -8.496681, 9.265, 1.5, -5.496681, 14.515, 1.5, -5.496681, 14.515, 1.5, -10.746681, 9.265, 1.5, -10.746681, 5.5150003, 1.5, 1.0033188, 5.7650003, 1.5, 1.5033188, 7.0150003, 1.5, -2.7466812, 6.5150003, 1.5, -2.9966812, -4.9849997, 1.5, -2.7466812, -3.2349997, 1.5, 1.0033188, -3.7349997, 1.5, 1.2533188, -2.2349997, 1.5, 8.503319, -1.9849997, 1.5, 3.7533188, -3.7349997, 1.5, 3.5033188, -12.735, 1.5, 8.503319, -12.735, 1.5, -2.7466812, 5.7650003, 1.5, 3.5033188, 4.0150003, 1.5, 3.7533188, 4.2650003, 1.5, 8.503319, 14.515, 1.5, 8.503319, 14.515, 1.5, -2.7466812, -2.7349997, 2.5, 2.0033188, -2.7349997, 2.5, 2.7533188, 4.7650003, 2.5, 2.7533188, 4.7650003, 2.5, 2.0033188)
@@ -688,7 +700,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]
@@ -701,7 +713,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate2" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate2" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate2" index="1" unique_id=1215096006]
@@ -714,7 +726,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate3" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate3" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate3" index="1" unique_id=1215096006]
@@ -727,7 +739,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate4" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate4" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate4" index="1" unique_id=1215096006]
@@ -740,7 +752,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate5" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate5" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate5" index="1" unique_id=1215096006]
@@ -753,7 +765,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate6" index="0" unique_id=1479359491]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate6" index="0" unique_id=643566056]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate6" index="1" unique_id=1215096006]
@@ -826,6 +838,36 @@ transform = Transform3D(-0.57357645, 0, 0.81915194, 0, 1, 0, -0.81915194, 0, -0.
 
 [node name="PatrolMarker3D4" type="Marker3D" parent="." unique_id=366578969]
 transform = Transform3D(-0.57357645, 0, 0.81915194, 0, 1, 0, -0.81915194, 0, -0.57357645, 1, 1, -25.4)
+
+[node name="CatNPC" parent="." unique_id=1976108085 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 1, -8)
+
+[node name="CatNPC2" parent="." unique_id=1830440217 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 1, -24)
+fur_material = ExtResource("27_mafqr")
+fur2_material = ExtResource("28_fhs27")
+whiskers_material = ExtResource("29_foj27")
+
+[node name="CatNPC3" parent="." unique_id=1046902450 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 1, -40)
+fur_material = ExtResource("30_17oap")
+fur2_material = ExtResource("31_orliu")
+
+[node name="CatNPC4" parent="." unique_id=29478060 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 1, -40)
+fur_material = ExtResource("32_368x5")
+fur2_material = ExtResource("33_3x4ys")
+
+[node name="CatNPC5" parent="." unique_id=2101222110 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 1, -24)
+fur_material = ExtResource("30_of5qv")
+fur2_material = ExtResource("31_n5xsp")
+whiskers_material = ExtResource("29_foj27")
+
+[node name="CatNPC6" parent="." unique_id=424965286 instance=ExtResource("26_3x66i")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 1, -8)
+fur_material = ExtResource("30_foj27")
+fur2_material = ExtResource("31_w41xi")
 
 [editable path="NavigationRegion3D/Objects/DoorGate"]
 [editable path="NavigationRegion3D/Objects/DoorGate2"]

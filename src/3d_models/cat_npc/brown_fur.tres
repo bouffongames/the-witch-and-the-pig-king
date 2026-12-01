@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://k8fm0deep72w"]
+
+[resource]
+resource_name = "fur"
+cull_mode = 2
+albedo_color = Color(0.74724394, 0.5981964, 0.4432041, 1)
+roughness = 0.5

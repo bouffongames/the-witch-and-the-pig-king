@@ -58,6 +58,10 @@ func _on_key_interacted() -> void:
 	for door_gate: DoorGate in door_gates:
 		door_gate.open_door(false)
 	door.disabled = false
+	
+	# make prisoners disappear
+	for npc: CatNPC in get_tree().get_nodes_in_group("npc"):
+		npc.fade()
 
 
 func _reset_level() -> void:
