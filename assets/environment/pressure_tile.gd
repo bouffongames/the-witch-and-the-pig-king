@@ -4,7 +4,8 @@ extends Area3D
 signal state_changed(pressed: bool)
 
 @export var togglable: bool
-@export var _animation_player: AnimationPlayer
+
+@onready var button_step: Node3D = %button_step
 
 var _is_pressed: bool
 var _occupants: Array[Node3D]
@@ -42,9 +43,9 @@ func _update() -> void:
 	if _is_pressed != pressed:
 		if _is_pressed and not togglable:
 			return
+
 		if pressed:
-			_animation_player.play("pressed")
-		else:
-			_animation_player.play_backwards("pressed")
+			button_step.position.y = -0.1
+
 		_is_pressed = pressed
 		state_changed.emit(_is_pressed)
