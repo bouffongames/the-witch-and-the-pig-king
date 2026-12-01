@@ -13,12 +13,14 @@ signal back_button_pressed
 @export var level_3_button: TextureButton
 @export var level_4_button: TextureButton
 @export var level_5_button: TextureButton
+@export var level_6_button: TextureButton
 
 @export var level_1_sub_viewport: SubViewport
 @export var level_2_sub_viewport: SubViewport
 @export var level_3_sub_viewport: SubViewport
 @export var level_4_sub_viewport: SubViewport
 @export var level_5_sub_viewport: SubViewport
+@export var level_6_sub_viewport: SubViewport
 
 @export var back_button: Button
 
@@ -36,6 +38,7 @@ func _ready() -> void:
 		level_3_button,
 		level_4_button,
 		level_5_button,
+		level_6_button,
 	]
 	for button: BaseButton in _buttons:
 		button.mouse_entered.connect(_update.bind(button))
@@ -49,10 +52,11 @@ func _ready() -> void:
 	level_3_button.pressed.connect(_change_level.bind(Const.SCENE_LEVEL_03))
 	level_4_button.pressed.connect(_change_level.bind(Const.SCENE_LEVEL_04))
 	level_5_button.pressed.connect(_change_level.bind(Const.SCENE_LEVEL_05))
+	level_6_button.pressed.connect(_change_level.bind(Const.SCENE_LEVEL_06))
 
 	visibility_changed.connect(_on_visibility_changed)
 	back_button.pressed.connect(_on_back_button_pressed)
-	
+
 
 	_create_textures()
 
@@ -78,7 +82,7 @@ func _change_level(scene_path: String) -> void:
 		Const.SCENE_LEVEL_04:
 			Global.game.merge_spell_learned = true
 			Global.game.mind_control_spell_learned = true
-		Const.SCENE_LEVEL_05:
+		Const.SCENE_LEVEL_05, Const.SCENE_LEVEL_06:
 			Global.game.merge_spell_learned = true
 			Global.game.mind_control_spell_learned = true
 			Global.game.anger_spell_learned = true
@@ -123,3 +127,7 @@ func _create_textures() -> void:
 	var level_5_image: Image = level_5_sub_viewport.get_texture().get_image()
 	level_5_button.texture_normal = ImageTexture.create_from_image(level_5_image)
 	level_5_sub_viewport.queue_free()
+
+	var level_6_image: Image = level_6_sub_viewport.get_texture().get_image()
+	level_6_button.texture_normal = ImageTexture.create_from_image(level_6_image)
+	level_6_sub_viewport.queue_free()

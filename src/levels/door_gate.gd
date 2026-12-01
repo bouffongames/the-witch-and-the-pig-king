@@ -6,8 +6,9 @@ extends Node3D
 @export var _navigation_region: NavigationRegion3D
 
 
-func open_door() -> void:
-	AudioManager.play_sfx("open metal door", 1.0, 1.0,-3.0)
+func open_door(play_sfx: bool = true) -> void:
+	if play_sfx:
+		AudioManager.play_sfx("open metal door", 1.0, 1.0,-3.0)
 	if is_instance_valid(_body):
 		_body.collision_layer = 0
 	if is_instance_valid(_navigation_region):

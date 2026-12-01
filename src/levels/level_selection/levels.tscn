@@ -8,13 +8,14 @@
 [ext_resource type="Environment" uid="uid://cbmur1f72pfrw" path="res://default_environment.tres" id="5_i4qao"]
 [ext_resource type="PackedScene" uid="uid://kp48fiddmhw" path="res://src/levels/level_selection/level_5_light.tscn" id="7_bepf2"]
 [ext_resource type="PackedScene" uid="uid://bme6ssqbnw5jb" path="res://src/levels/level_selection/level_4_light.tscn" id="7_qfhg2"]
+[ext_resource type="PackedScene" uid="uid://c1r05iyqsnu4u" path="res://src/levels/level_selection/level_6_light.tscn" id="9_ayo4i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n2gld"]
 shader = ExtResource("3_j2r1r")
 shader_parameter/blur_amount = 2.0
 shader_parameter/mix_amount = 0.5
 
-[node name="Levels" type="Control" unique_id=315886602 node_paths=PackedStringArray("level_1_button", "level_2_button", "level_3_button", "level_4_button", "level_5_button", "level_1_sub_viewport", "level_2_sub_viewport", "level_3_sub_viewport", "level_4_sub_viewport", "level_5_sub_viewport", "back_button")]
+[node name="Levels" type="Control" unique_id=315886602 node_paths=PackedStringArray("level_1_button", "level_2_button", "level_3_button", "level_4_button", "level_5_button", "level_6_button", "level_1_sub_viewport", "level_2_sub_viewport", "level_3_sub_viewport", "level_4_sub_viewport", "level_5_sub_viewport", "level_6_sub_viewport", "back_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,11 +28,13 @@ level_2_button = NodePath("HBoxContainer/VBoxContainer2/Button")
 level_3_button = NodePath("HBoxContainer/VBoxContainer3/Button")
 level_4_button = NodePath("HBoxContainer/VBoxContainer4/Button")
 level_5_button = NodePath("HBoxContainer/VBoxContainer5/Button")
+level_6_button = NodePath("HBoxContainer/VBoxContainer6/Button")
 level_1_sub_viewport = NodePath("Level1SubViewport")
 level_2_sub_viewport = NodePath("Level2SubViewport")
 level_3_sub_viewport = NodePath("Level3SubViewport")
 level_4_sub_viewport = NodePath("Level4SubViewport")
 level_5_sub_viewport = NodePath("Level5SubViewport")
+level_6_sub_viewport = NodePath("Level6SubViewport")
 back_button = NodePath("MarginContainer/BackButton")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=542626999]
@@ -72,7 +75,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer" unique_id=294874969]
-custom_minimum_size = Vector2(213.36, 327.06)
+custom_minimum_size = Vector2(179.74, 269)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -80,10 +83,15 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Button" unique_id=101864927]
-layout_mode = 0
-offset_top = 332.0
-offset_right = 214.0
-offset_bottom = 354.33334
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
 text = "Level 1"
 horizontal_alignment = 1
 
@@ -92,7 +100,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer2" unique_id=113247686]
-custom_minimum_size = Vector2(213.36, 327.06)
+custom_minimum_size = Vector2(179.74, 269)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -100,10 +108,15 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/Button" unique_id=286578910]
-layout_mode = 0
-offset_top = 332.0
-offset_right = 214.0
-offset_bottom = 354.33334
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
 text = "Level 2"
 horizontal_alignment = 1
 
@@ -112,7 +125,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer3" unique_id=699146270]
-custom_minimum_size = Vector2(213.36, 327.06)
+custom_minimum_size = Vector2(179.74, 269)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -120,10 +133,15 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer3/Button" unique_id=929731582]
-layout_mode = 0
-offset_top = 332.0
-offset_right = 214.0
-offset_bottom = 354.33334
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
 text = "Level 3"
 horizontal_alignment = 1
 
@@ -132,7 +150,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer4" unique_id=1112374336]
-custom_minimum_size = Vector2(213.36, 327.06)
+custom_minimum_size = Vector2(179.74, 269)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -140,10 +158,15 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer4/Button" unique_id=803352445]
-layout_mode = 0
-offset_top = 332.0
-offset_right = 214.0
-offset_bottom = 354.33334
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
 text = "Level 4"
 horizontal_alignment = 1
 
@@ -152,7 +175,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer5" unique_id=1201571494]
-custom_minimum_size = Vector2(213.36, 327.06)
+custom_minimum_size = Vector2(179.74, 269)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -160,11 +183,41 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer5/Button" unique_id=1931531763]
-layout_mode = 0
-offset_top = 332.0
-offset_right = 214.0
-offset_bottom = 354.33334
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
 text = "Level 5"
+horizontal_alignment = 1
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="HBoxContainer" unique_id=477191800]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="TextureButton" parent="HBoxContainer/VBoxContainer6" unique_id=600759812]
+custom_minimum_size = Vector2(179.74, 269)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer6/Button" unique_id=390635923]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 159.0
+offset_bottom = 181.33334
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level 6"
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=999345557]
@@ -233,3 +286,14 @@ transform = Transform3D(0.87249535, -0.059547845, 0.48498031, 0, 0.9925462, 0.12
 
 [node name="Level5Light" parent="Level5SubViewport" unique_id=181242617 instance=ExtResource("7_bepf2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 0, 37)
+
+[node name="Level6SubViewport" type="SubViewport" parent="." unique_id=256709171]
+size = Vector2i(256, 382)
+render_target_update_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="Level6SubViewport" unique_id=962341796]
+transform = Transform3D(0.8503518, -0.14062452, 0.50707644, 0, 0.96363056, 0.26723796, -0.5262146, -0.22724628, 0.819425, -77.67006, 3.5907316, 141.49644)
+
+[node name="Level6Light" parent="Level6SubViewport" unique_id=255251692 node_paths=PackedStringArray("door_gates") instance=ExtResource("9_ayo4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 143)
+door_gates = [NodePath("Objects/DoorGate"), NodePath("Objects/DoorGate2"), NodePath("Objects/DoorGate3"), null, null, null]

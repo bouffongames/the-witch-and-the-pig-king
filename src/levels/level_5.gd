@@ -45,7 +45,7 @@ func _on_door_interacted() -> void:
 	Global.game.set_progression(6)
 	AudioManager.play_sfx("wood door next level")
 	AudioManager.stop_music(1.0)
-	Global.scene.change(Const.SCENE_END)
+	Global.scene.change(Const.SCENE_LEVEL_06)
 
 
 func _on_pressure_tile_state_changed(pressed: bool, trap: TrapFloor) -> void:
