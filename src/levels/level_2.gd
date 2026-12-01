@@ -12,6 +12,7 @@ extends Node3D
 @export var guard_area: Area3D
 @export var guard_area_2: Area3D
 
+
 func _ready() -> void:
 	AudioManager.play_music("level2")
 	player.hud.enable_spells("merge")  # exclude merge spell in case we loaded a checkpoint
@@ -163,6 +164,6 @@ func _alert_guards() -> void:
 
 
 func _reset_level() -> void:
-	get_tree().paused = true  # HACK player can get stuck in a minigame if caught
+	get_tree().paused = false  # HACK player can get stuck in a minigame if caught
 	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_02)

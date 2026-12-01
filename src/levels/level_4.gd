@@ -96,6 +96,6 @@ func _on_key_interacted() -> void:
 
 
 func _reset_level() -> void:
-	get_tree().paused = true  # HACK player can get stuck in a minigame if caught
+	get_tree().paused = false  # HACK player can get stuck in a minigame if caught
 	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_04)
