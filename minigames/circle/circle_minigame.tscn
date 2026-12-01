@@ -19,6 +19,7 @@ stage_scale_ranges = Array[Vector2]([Vector2(1, 1.2), Vector2(0.75, 0.85), Vecto
 _inner_texture = NodePath("InnerTexture")
 _outer_texture = NodePath("OuterTexture")
 _progress_bar = NodePath("TextureProgressBar")
+accent_color = Color(0.47843137, 0.7294118, 0.003921569, 1)
 
 [node name="Background" type="ColorRect" parent="." unique_id=585465452]
 layout_mode = 0
