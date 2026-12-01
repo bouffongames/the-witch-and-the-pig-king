@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c8bxmw5nkngxs"]
+
+[ext_resource type="PackedScene" uid="uid://cw1m16smiuju4" path="res://assets/environment/props/rat.glb" id="1_icgup"]
+[ext_resource type="Script" uid="uid://dru0q73hdx3ld" path="res://src/levels/props/rat/rat.gd" id="1_ysrld"]
+
+[node name="Rat" type="Node3D" unique_id=785339157]
+script = ExtResource("1_ysrld")
+
+[node name="rat" parent="." unique_id=1091023119 instance=ExtResource("1_icgup")]
+transform = Transform3D(0.31654838, 0, 0, 0, 0.31654838, 0, 0, 0, 0.31654838, 0, 0, 0.21058613)

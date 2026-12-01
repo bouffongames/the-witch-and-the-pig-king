@@ -197,7 +197,7 @@ func _get_spell_button(spell: Spell) -> SpellButton:
 
 
 func _start_aiming(spell: GuardSpell) -> void:
-	
+
 	_aiming_spell = spell
 	_get_spell_button(spell).set_selected(true)
 	_set_indicator_radius(_range_indicator, _range_fill, spell.cast_range)

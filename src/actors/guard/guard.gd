@@ -277,7 +277,7 @@ func _sense() -> Dictionary:
 	if not is_instance_valid(player) or player.is_merged():
 		return result
 
-	if _is_within_reach(player.global_position):
+	if _current_state != States.FIGHTING and _is_within_reach(player.global_position):
 		result["within_reach"] = true
 		return result
 
@@ -294,7 +294,7 @@ func _sense() -> Dictionary:
 
 func _think(sense_result) -> void:
 	match _current_state:
-		States.PATROL, States.SURVEY, States.INVESTIGATE, States.FIGHTING:
+		States.PATROL, States.SURVEY, States.INVESTIGATE:
 			if sense_result["within_reach"]:
 				_enter(States.CAUGHT)
 				return

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+vision_reduction = 1.0
 cast_range = 6.0
 requires_line_of_sight = false
 display_name = "Anger"

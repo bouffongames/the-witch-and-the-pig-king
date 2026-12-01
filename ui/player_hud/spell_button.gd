@@ -86,7 +86,7 @@ func _ready() -> void:
 	add_child(_cooldown_label)
 	_cooldown_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	# skip the cooldown update if the spell was disabled within the editor
-	if not disabled:  
+	if not disabled:
 		_update_cooldown()
 
 	#text = spell.display_name
