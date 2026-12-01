@@ -664,7 +664,7 @@ transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -8, 
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26, 1, 8)
 
 [node name="WallEnd19" parent="NavigationRegion3D/Walls" unique_id=2001117752 groups=["hideable"] instance=ExtResource("13_sdb36")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24, 1, 2)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 22, 1, 2)
 
 [node name="WallEnd18" parent="NavigationRegion3D/Walls" unique_id=1685667567 groups=["hideable"] instance=ExtResource("13_sdb36")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 1, 0)
