@@ -32,6 +32,10 @@ func _ready() -> void:
 
 
 	if Global.game.get_state() == Game.GameState.NONE:
+		# testing purposes only
+		Global.game.merge_spell_learned = true
+		Global.game.mind_control_spell_learned = true
+		player.hud.enable_spells("anger")
 		Global.game.set_state(Game.GameState.PLAYING)
 		Global.scene._scene_path = Const.SCENE_LEVEL_04
 		_on_scene_changed()

@@ -22,6 +22,9 @@ func _ready() -> void:
 		player.global_rotation = checkpoint_player_marker.global_rotation
 
 	if Global.game.get_state() == Game.GameState.NONE:
+		# testing purposes only
+		Global.game.merge_spell_learned = true
+		player.hud.enable_spells("mind control") 
 		Global.game.set_state(Game.GameState.PLAYING)
 		Global.scene._scene_path = Const.SCENE_LEVEL_03
 		_on_scene_changed()

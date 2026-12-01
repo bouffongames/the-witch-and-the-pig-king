@@ -14,11 +14,17 @@ extends Node3D
 
 func _ready() -> void:
 	AudioManager.play_music("level5")
+	player.hud.enable_spells()
+
 	for g: Guard in get_tree().get_nodes_in_group("Guard"):
 		g.player = player
 		g.player_caught.connect(_reset_level)  # reset the level if the player is caught
 
 	if Global.game.get_state() == Game.GameState.NONE:
+		Global.game.merge_spell_learned = true
+		Global.game.mind_control_spell_learned = true
+		Global.game.anger_spell_learned = true
+		player.hud.enable_spells()
 		Global.game.set_state(Game.GameState.PLAYING)
 		Global.scene._scene_path = Const.SCENE_LEVEL_05
 		_on_scene_changed()
