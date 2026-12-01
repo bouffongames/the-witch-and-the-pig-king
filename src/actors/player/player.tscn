@@ -95,7 +95,6 @@ cast_shadow = 0
 mesh = SubResource("CylinderMesh_spread_fill")
 
 [node name="PlayerHUD" parent="." unique_id=923500982 node_paths=PackedStringArray("_range_indicator", "_range_fill", "_spread_indicator", "_spread_fill") instance=ExtResource("3_u8v1j")]
-visible = false
 _range_indicator = NodePath("../RangeIndicator")
 _range_fill = NodePath("../RangeIndicator/RangeFill")
 _spread_indicator = NodePath("../SpreadIndicator")
