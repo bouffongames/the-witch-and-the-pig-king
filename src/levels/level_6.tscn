@@ -66,7 +66,7 @@ script = ExtResource("2_7mtkm")
 player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1597008775 instance=ExtResource("3_1sfpl")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 1, -54.1)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, 1, 4.9000015)
 
 [node name="HideAllWalls" type="Node" parent="." unique_id=1271136473]
 script = ExtResource("4_pjtqm")
@@ -681,12 +681,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10,
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="DoorGate" parent="NavigationRegion3D/Objects" unique_id=1263987479 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate" parent="NavigationRegion3D/Objects" unique_id=1263987479 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -5.8, 2.082, -7)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
@@ -695,12 +694,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
-[node name="DoorGate2" parent="NavigationRegion3D/Objects" unique_id=979364559 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate2" parent="NavigationRegion3D/Objects" unique_id=979364559 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -5.8, 2.082, -23)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate2" index="0" unique_id=643566056]
@@ -709,12 +707,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate2" index="1" unique_id=1215096006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
-[node name="DoorGate3" parent="NavigationRegion3D/Objects" unique_id=716936672 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate3" parent="NavigationRegion3D/Objects" unique_id=716936672 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.371138e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.371138e-08, -5.7999997, 2.082, -39)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate3" index="0" unique_id=643566056]
@@ -723,12 +720,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate3" index="1" unique_id=1215096006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
-[node name="DoorGate4" parent="NavigationRegion3D/Objects" unique_id=1723431029 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate4" parent="NavigationRegion3D/Objects" unique_id=1723431029 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 7.8999996, 2.082, -9)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate4" index="0" unique_id=643566056]
@@ -737,12 +733,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate4" index="1" unique_id=1215096006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
-[node name="DoorGate5" parent="NavigationRegion3D/Objects" unique_id=1442925395 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate5" parent="NavigationRegion3D/Objects" unique_id=1442925395 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 7.8999996, 2.082, -25)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate5" index="0" unique_id=643566056]
@@ -751,12 +746,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate5" index="1" unique_id=1215096006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
-[node name="DoorGate6" parent="NavigationRegion3D/Objects" unique_id=1073596279 node_paths=PackedStringArray("_body", "_navigation_region") instance=ExtResource("19_fgwxb")]
+[node name="DoorGate6" parent="NavigationRegion3D/Objects" unique_id=1073596279 node_paths=PackedStringArray("_body") instance=ExtResource("19_fgwxb")]
 transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 7.8999996, 2.082, -41)
 script = ExtResource("20_p3tip")
 _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
-_navigation_region = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate6" index="0" unique_id=643566056]
