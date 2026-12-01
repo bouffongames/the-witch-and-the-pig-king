@@ -21,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_6ocit")
+duration = 7.0
 _parent_container = NodePath("VBoxContainer")
 _container = NodePath("VBoxContainer/HBoxContainer/HBoxContainer")
 _progress_bar = NodePath("VBoxContainer/ProgressBar")
