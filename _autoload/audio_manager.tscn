@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://c5h57nh0oy0le" path="res://assets/music/the_witch_music_level3.ogg" id="14_voyxu"]
 [ext_resource type="AudioStream" uid="uid://buejdqr352w16" path="res://assets/music/the_witch_music_level4.ogg" id="15_3erdm"]
 [ext_resource type="AudioStream" uid="uid://ny648cj4etuf" path="res://assets/music/the_witch_music_level5.ogg" id="17_mpxbx"]
+[ext_resource type="AudioStream" uid="uid://b0g0vjjjoi050" path="res://assets/music/the_witch_music_level6.ogg" id="19_ecs0q"]
 
 [node name="AudioManager" type="Node2D" unique_id=1475408820]
 script = ExtResource("1_ttvpj")
@@ -46,6 +47,7 @@ music_library = Dictionary[String, AudioStream]({
 "level3": ExtResource("14_voyxu"),
 "level4": ExtResource("15_3erdm"),
 "level5": ExtResource("17_mpxbx"),
+"level6": ExtResource("19_ecs0q"),
 "theme": ExtResource("2_8stsb")
 })
 ui_library = Dictionary[String, AudioStream]({

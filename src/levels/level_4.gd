@@ -15,7 +15,7 @@ extends Node3D
 
 
 func _ready() -> void:
-	AudioManager.play_music("level4", -5.0)
+	AudioManager.play_music("level4", -6.0)
 	player.hud.enable_spells("anger")  # exclude anger spell in case we loaded a checkpoint
 
 	for g: Guard in get_tree().get_nodes_in_group("Guard"):

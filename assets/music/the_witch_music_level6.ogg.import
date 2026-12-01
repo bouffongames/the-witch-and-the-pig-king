@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/the_witch_music_level6.ogg-802f0c02d6ced9dccb
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

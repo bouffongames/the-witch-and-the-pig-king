@@ -9,6 +9,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioManager.play_music("level6", -5.0)
 	player.hud.enable_spells()
 
 	key.visible = false  # key should be hidden at the start of the level

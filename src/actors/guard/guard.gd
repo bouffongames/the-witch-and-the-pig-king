@@ -88,6 +88,7 @@ var initial_visual_pivot_rotation: Vector3
 
 
 func _ready() -> void:
+	_player_caught = false
 	# it's always zero but if it changes it should continue to work as expected
 	initial_visual_pivot_position = visual_pivot.position
 	initial_visual_pivot_rotation = visual_pivot.rotation

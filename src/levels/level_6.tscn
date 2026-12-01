@@ -688,7 +688,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]
@@ -701,7 +701,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate2" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate2" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate2" index="1" unique_id=1215096006]
@@ -714,7 +714,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -35, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate3" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate3" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate3" index="1" unique_id=1215096006]
@@ -727,7 +727,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate4" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate4" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate4" index="1" unique_id=1215096006]
@@ -740,7 +740,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate5" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate5" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate5" index="1" unique_id=1215096006]
@@ -753,7 +753,7 @@ _body = NodePath("StaticBody3D")
 _open_rotation_degrees = Vector3(0, -215, 0)
 metadata/_edit_group_ = true
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate6" index="0" unique_id=643566056]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate6" index="0" unique_id=1479359491]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate6" index="1" unique_id=1215096006]
