@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://byjwq0nrrwuq" path="res://assets/vectors/spells/merge_spell.svg" id="6_hbnkv"]
 [ext_resource type="Resource" uid="uid://cfpn5c6xs22x3" path="res://src/spells/merge.tres" id="6_merge"]
 [ext_resource type="PackedScene" uid="uid://cer01ojs6sc10" path="res://ui/player_hud/active_spell_hud.tscn" id="7_active_hud"]
+[ext_resource type="Texture2D" uid="uid://dtg2vytmqvaa5" path="res://assets/vectors/spells/merge_spell_disabled.svg" id="7_bh0t8"]
 [ext_resource type="PackedScene" uid="uid://egfl2r0qyg1n" path="res://ui/player_hud/read_mind_hud.tscn" id="8_read_hud"]
 [ext_resource type="PackedScene" uid="uid://71ndh3h0cmnd" path="res://src/actors/player/spread_arrow.tscn" id="9_arrow"]
 [ext_resource type="Texture2D" uid="uid://cqnm3voecw7i5" path="res://assets/vectors/spells/mind_read_spell.svg" id="9_ohebb"]
@@ -20,9 +21,13 @@
 [ext_resource type="FontFile" uid="uid://bh0y0ptkg76kr" path="res://assets/fonts/germania_one/germania_one_regular.ttf" id="13_7m4f0"]
 [ext_resource type="Texture2D" uid="uid://bkgrg5ugbwnlx" path="res://assets/vectors/spells/spell_click_mask.svg" id="13_hyt24"]
 [ext_resource type="Texture2D" uid="uid://cgyyu120wl1do" path="res://assets/vectors/spells/paranoia_spell.svg" id="13_uqc4p"]
+[ext_resource type="Texture2D" uid="uid://c3d5d72oesbdc" path="res://assets/vectors/spells/mind_read_spell_disabled.svg" id="14_yt8wk"]
 [ext_resource type="Texture2D" uid="uid://c6yntiba6sjxl" path="res://assets/vectors/spells/inverted_spell_background.svg" id="15_666g4"]
 [ext_resource type="PackedScene" uid="uid://8gaovlmy1ly" path="res://ui/player_hud/guard_detection_hud.tscn" id="19_aoar4"]
 [ext_resource type="Texture2D" uid="uid://c7tmvr36egq4x" path="res://assets/vectors/spells/paralyze_spell.svg" id="20_7m4f0"]
+[ext_resource type="Texture2D" uid="uid://bdb84557nipl" path="res://assets/vectors/spells/paranoia_spell_disabled.svg" id="21_s1ft7"]
+[ext_resource type="Texture2D" uid="uid://rgt2rggcaiq7" path="res://assets/vectors/spells/mind_control_spell_disabled.svg" id="23_y3bvt"]
+[ext_resource type="Texture2D" uid="uid://buren0kdgtks4" path="res://assets/vectors/spells/paralyze_spell_disabled.svg" id="25_qdjkk"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_q"]
 keycode = 81
@@ -41,8 +46,6 @@ keycode = 69
 
 [sub_resource type="Shortcut" id="Shortcut_e"]
 events = [SubResource("InputEventKey_e")]
-
-[sub_resource type="BitMap" id="BitMap_74l5y"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_r"]
 keycode = 82
@@ -129,6 +132,8 @@ shortcut = SubResource("Shortcut_q")
 texture_normal = ExtResource("6_hbnkv")
 script = ExtResource("2_spell")
 spell = ExtResource("6_merge")
+normal_texture = ExtResource("6_hbnkv")
+disabled_texture = ExtResource("7_bh0t8")
 click_mask = ExtResource("13_hyt24")
 background_texture = ExtResource("11_o6l3t")
 background_color = Color(0.54509807, 0.043137256, 1, 1)
@@ -143,6 +148,8 @@ shortcut = SubResource("Shortcut_w")
 texture_normal = ExtResource("9_ohebb")
 script = ExtResource("2_spell")
 spell = ExtResource("4_read")
+normal_texture = ExtResource("9_ohebb")
+disabled_texture = ExtResource("14_yt8wk")
 click_mask = ExtResource("12_74l5y")
 background_texture = ExtResource("15_666g4")
 background_color = Color(0.47843137, 0.7294118, 0.003921569, 1)
@@ -156,9 +163,10 @@ offset_transform_enabled = true
 focus_mode = 0
 shortcut = SubResource("Shortcut_e")
 texture_normal = ExtResource("11_vd2g3")
-texture_click_mask = SubResource("BitMap_74l5y")
 script = ExtResource("2_spell")
 spell = ExtResource("3_mind")
+normal_texture = ExtResource("11_vd2g3")
+disabled_texture = ExtResource("23_y3bvt")
 click_mask = ExtResource("13_hyt24")
 background_texture = ExtResource("11_o6l3t")
 background_color = Color(1, 0.19607843, 1, 1)
@@ -170,9 +178,10 @@ layout_mode = 2
 offset_transform_enabled = true
 focus_mode = 0
 shortcut = SubResource("Shortcut_r")
-texture_normal = ExtResource("13_uqc4p")
 script = ExtResource("2_spell")
 spell = ExtResource("5_anger")
+normal_texture = ExtResource("13_uqc4p")
+disabled_texture = ExtResource("21_s1ft7")
 click_mask = ExtResource("12_74l5y")
 background_texture = ExtResource("15_666g4")
 background_color = Color(1, 0.32941177, 0, 1)
@@ -186,10 +195,11 @@ offset_transform_enabled = true
 focus_mode = 0
 disabled = true
 shortcut = SubResource("Shortcut_e")
-texture_normal = ExtResource("20_7m4f0")
-texture_click_mask = SubResource("BitMap_74l5y")
+texture_disabled = ExtResource("25_qdjkk")
 script = ExtResource("2_spell")
 spell = ExtResource("3_mind")
+normal_texture = ExtResource("20_7m4f0")
+disabled_texture = ExtResource("25_qdjkk")
 click_mask = ExtResource("13_hyt24")
 background_texture = ExtResource("11_o6l3t")
 background_color = Color(1, 0.19607843, 1, 1)

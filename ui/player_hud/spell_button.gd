@@ -8,6 +8,8 @@ const DISABLED_COLOR: Color = Color(0.45, 0.45, 0.45)
 
 @export var spell: Spell
 
+@export var normal_texture: DPITexture
+@export var disabled_texture: DPITexture
 @export var click_mask: DPITexture
 ## Background for the spell
 @export var background_texture: Texture2D
@@ -171,6 +173,10 @@ func _update_cooldown() -> void:
 
 func _update() -> void:
 	mouse_default_cursor_shape = CURSOR_ARROW if disabled else CURSOR_POINTING_HAND
+	if _locked:
+		texture_normal = disabled_texture
+	else:
+		texture_normal = normal_texture
 	if disabled:
 		self_modulate = DISABLED_COLOR
 	elif is_pressed():
