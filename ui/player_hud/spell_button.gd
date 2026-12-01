@@ -48,7 +48,6 @@ func _ready() -> void:
 	mouse_exited.connect(_update)
 	button_down.connect(_update)
 	button_up.connect(_update)
-	_update()
 
 	# https://forum.godotengine.org/t/emit-on-mouse-enter-only-when-its-over-non-empty-pixels-in-control/78271/6
 	if is_instance_valid(click_mask):
@@ -94,6 +93,7 @@ func _ready() -> void:
 	#if shortcut != null and not shortcut.get_as_text().is_empty():
 		#text += " (%s)" % shortcut.get_as_text()
 
+	_update()
 
 func set_selected(selected: bool) -> void:
 	if _selected_tween != null and _selected_tween.is_valid():
@@ -175,8 +175,10 @@ func _update() -> void:
 	mouse_default_cursor_shape = CURSOR_ARROW if disabled else CURSOR_POINTING_HAND
 	if _locked:
 		texture_normal = disabled_texture
+		_background.tint_progress = Color.TRANSPARENT
 	else:
 		texture_normal = normal_texture
+		_background.tint_progress = background_color
 	if disabled:
 		self_modulate = DISABLED_COLOR
 	elif is_pressed():
