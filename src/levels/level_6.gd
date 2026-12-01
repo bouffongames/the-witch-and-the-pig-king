@@ -38,6 +38,7 @@ func _on_scene_changed() -> void:
 
 	Dialogue.play_from_string("""
 	Witch: Before I leave I should unlock all these cells and free my friends!
+	Witch: One of these guards should know where the key is.
 	""")
 
 	await guard.thought_read
