@@ -49,5 +49,6 @@ func _on_pressure_tile_state_changed(pressed: bool, trap: TrapFloor) -> void:
 
 
 func _reset_level() -> void:
+	get_tree().paused = true  # HACK player can get stuck in a minigame if caught
 	Dialogue.forcibly_end_dialogue()
 	Global.scene.change(Const.SCENE_LEVEL_05)
