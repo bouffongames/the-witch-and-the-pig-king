@@ -18,6 +18,7 @@ signal thought_read
 signal player_caught
 
 var _last_step_index: int = 0
+static var _player_caught: bool = false
 
 @onready var guard_steps: AudioStreamPlayer3D = $GuardSteps
 
@@ -312,7 +313,11 @@ func _think(sense_result) -> void:
 
 		States.CAUGHT:
 			player_caught.emit()
-			AudioManager.play_sfx("witch caught", 0.0, 0.0, -6.0)
+			if not _player_caught:
+				_player_caught = true
+				player_caught.emit()
+				AudioManager.stop_music()
+				AudioManager.play_sfx("witch caught", 0.0, 0.0, -6.0)
 			sleep = true
 			#get_tree().reload_current_scene()
 			return

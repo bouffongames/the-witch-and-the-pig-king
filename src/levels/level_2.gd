@@ -12,7 +12,6 @@ extends Node3D
 @export var guard_area: Area3D
 @export var guard_area_2: Area3D
 
-
 func _ready() -> void:
 	AudioManager.play_music("level2")
 	player.hud.enable_spells("merge")  # exclude merge spell in case we loaded a checkpoint

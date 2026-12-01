@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://5hc8sokaigio" path="res://assets/sfx/the_witch_sfx_minigame_circle_step_success.wav" id="11_3gghr"]
 [ext_resource type="AudioStream" uid="uid://b44kkim771mfk" path="res://assets/sfx/the_witch_sfx_caught.wav" id="11_voyxu"]
 [ext_resource type="AudioStream" uid="uid://ddqvqfupy2of0" path="res://assets/music/the_witch_music_level1.ogg" id="12_s2ilq"]
+[ext_resource type="AudioStream" uid="uid://dsaumxh53a35k" path="res://assets/sfx/the_witch_sfx_minigame_evade.wav" id="12_uo38c"]
 [ext_resource type="AudioStream" uid="uid://bl8ekbqrndvv6" path="res://assets/music/the_witch_music_level2.ogg" id="13_3erdm"]
 [ext_resource type="AudioStream" uid="uid://c5h57nh0oy0le" path="res://assets/music/the_witch_music_level3.ogg" id="14_voyxu"]
 [ext_resource type="AudioStream" uid="uid://buejdqr352w16" path="res://assets/music/the_witch_music_level4.ogg" id="15_3erdm"]
@@ -29,6 +30,7 @@ script = ExtResource("1_ttvpj")
 sfx_library = Dictionary[String, AudioStream]({
 "active spell": ExtResource("6_buyb6"),
 "dial click": ExtResource("10_iiia5"),
+"evade": ExtResource("12_uo38c"),
 "journal discovered": ExtResource("7_k2rf7"),
 "open metal door": ExtResource("5_vm143"),
 "plate pressed": ExtResource("8_vvu61"),

@@ -76,6 +76,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("ui_accept"):
+		AudioManager.play_sfx("evade", 1.0, 1.3, -3.0)
 		_player_lane = wrapi(_player_lane + 1, 0, 2)
 		queue_redraw()
 
