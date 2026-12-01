@@ -74,6 +74,7 @@ func _on_journal_interacted() -> void:
 	Dialogue.play_from_string("""
 	You have learned the Merge spell!
 	You can now quickly evade guards by merging with the floor.
+	The Merge spell is the only spell you can use when you are being chased by guards.
 	Press 'Q' to quickly hide and evade chasing guards!
 	""")
 
