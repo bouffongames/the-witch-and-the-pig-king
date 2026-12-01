@@ -38,7 +38,7 @@ func _on_scene_changed() -> void:
 		Global.scene.changed.disconnect(_on_scene_changed)
 
 	Dialogue.play_from_string("""
-	Witch: Before I leave I should unlock all these cells and free my friends!
+	Witch: Before I leave, I should unlock all these prison cells and free my friends!
 	Witch: One of these guards should know where the key is.
 	""")
 

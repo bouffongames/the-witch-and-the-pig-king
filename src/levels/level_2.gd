@@ -106,7 +106,7 @@ func _on_journal_interacted() -> void:
 
 	# play alerted guard dialogue
 	Dialogue.play_from_string("""
-	Guard: Stop, you've violated the law!
+	Guard: Stop, you have violated the law!
 	""")
 	await Dialogue.dialogue_ended
 
