@@ -67,7 +67,7 @@ script = ExtResource("3_veaq4")
 player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1597008775 instance=ExtResource("4_5amoy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.036402, 1.0196929, -3.0000005)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.088095, 1.0196929, 13.257416)
 
 [node name="HideAllWalls" type="Node" parent="." unique_id=1271136473]
 script = ExtResource("5_qvk6p")
@@ -96,14 +96,14 @@ metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
 metadata/_edit_group_ = true
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
 
 [node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=774827319 instance=ExtResource("9_q4r5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
 metadata/_edit_group_ = true
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes3" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes3" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
 [node name="TileBrickSmall120" parent="NavigationRegion3D/Floor/TrapFloor1" unique_id=2105418469 instance=ExtResource("11_6f0yr")]
@@ -178,13 +178,13 @@ metadata/_edit_group_ = true
 [node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1471282187 instance=ExtResource("9_q4r5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes2" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes2" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
 
 [node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1403730663 instance=ExtResource("9_q4r5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes3" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor2/floor_tile_big_spikes3" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
 [node name="TileBrickSmall138" parent="NavigationRegion3D/Floor/TrapFloor2" unique_id=1018905464 instance=ExtResource("11_6f0yr")]
@@ -280,13 +280,13 @@ navigation_region = NodePath("../..")
 [node name="floor_tile_big_spikes2" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=2043977765 instance=ExtResource("9_q4r5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.964196, 0.962142, -2)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes2" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes2" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0)
 
 [node name="floor_tile_big_spikes3" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1418245323 instance=ExtResource("9_q4r5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.164196, 0.962142, 1.6000004)
 
-[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes3" index="0" unique_id=1021957231]
+[node name="floor_tile_big_spikes" parent="NavigationRegion3D/Floor/TrapFloor3/floor_tile_big_spikes3" index="0" unique_id=671996688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
 [node name="TileBrickSmall156" parent="NavigationRegion3D/Floor/TrapFloor3" unique_id=1728599519 instance=ExtResource("11_6f0yr")]
@@ -1353,16 +1353,31 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.34
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.348702, 3.352304, 14.744225)
 
 [node name="PressureTile1" parent="NavigationRegion3D" unique_id=1910717443 instance=ExtResource("16_7eqcg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.02, 10.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1, 10.25)
 metadata/_edit_lock_ = true
+
+[node name="AreaLight3D" type="OmniLight3D" parent="NavigationRegion3D/PressureTile1" unique_id=1004256308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.074020386, 1.6726615, 0.89011)
+omni_range = 2.045
+omni_attenuation = -0.726
 
 [node name="PressureTile3" parent="NavigationRegion3D" unique_id=1405123588 instance=ExtResource("16_7eqcg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 1.02, -5.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85879, 1, -5.75)
 metadata/_edit_lock_ = true
 
+[node name="AreaLight3D" type="OmniLight3D" parent="NavigationRegion3D/PressureTile3" unique_id=1515400176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12688637, 1.7412374, 0.9186325)
+omni_range = 2.045
+omni_attenuation = -0.726
+
 [node name="PressureTile2" parent="NavigationRegion3D" unique_id=1411884567 instance=ExtResource("16_7eqcg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.75, 1.02, 30.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.81031, 1, 29.376461)
 metadata/_edit_lock_ = true
+
+[node name="AreaLight3D" type="OmniLight3D" parent="NavigationRegion3D/PressureTile2" unique_id=841272608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06160736, 1.8052464, 0.839674)
+omni_range = 2.045
+omni_attenuation = -0.726
 
 [node name="Guard" parent="." unique_id=1592633665 instance=ExtResource("20_4a7x0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99999905, 1, 0)
@@ -1420,21 +1435,6 @@ patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D10")])
 
 [node name="PatrolMarker3D10" type="Marker3D" parent="." unique_id=360303653]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.010002, 1, 0.07169533)
-
-[node name="AreaLight3D" type="OmniLight3D" parent="." unique_id=1515400176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.623114, 2.7412374, -5.0991974)
-omni_range = 2.045
-omni_attenuation = -0.726
-
-[node name="AreaLight3D" type="OmniLight3D" parent="AreaLight3D" unique_id=1004256308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.052866, -0.06857586, 16.272669)
-omni_range = 2.045
-omni_attenuation = -0.726
-
-[node name="AreaLight3D" type="OmniLight3D" parent="AreaLight3D/AreaLight3D" unique_id=841272608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.013855, 0.13258481, 19.853296)
-omni_range = 2.045
-omni_attenuation = -0.726
 
 [editable path="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes2"]
 [editable path="NavigationRegion3D/Floor/TrapFloor1/floor_tile_big_spikes3"]
