@@ -55,6 +55,10 @@ func _on_scene_changed() -> void:
 	if Global.game.anger_spell_learned:
 		return
 
+	Dialogue.play_from_string("""
+	The Mind Read spell can reveal secrets.
+	""")
+
 	await guard.thought_read
 	key.visible = true
 

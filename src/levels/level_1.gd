@@ -52,6 +52,14 @@ func _on_scene_changed() -> void:
 		player.hud.visible = true  # show spells hud
 
 		await player.thought_read  # wait until the player has read the guard's mind
+		
+		await get_tree().create_timer(0.333).timeout  # small pause in between different dialogues
+		
+		await Dialogue.dialogue_ended
+		
+		Dialogue.play_from_string("""
+		The Mind Read spell can provide you with useful hints to help escape a level and can reveal hidden keys that open locked doors.
+		""")
 
 	player.hud.visible = true
 	Global.game.intro_completed = true
