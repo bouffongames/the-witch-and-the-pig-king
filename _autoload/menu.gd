@@ -82,10 +82,10 @@ func _input(event: InputEvent) -> void:
 	var event_key: InputEventKey = event as InputEventKey
 	if event_key.is_pressed() and event_key.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
-		if visible and not OS.has_feature("web"):
-			_resume_game()
-		else:
+		if not visible:
 			_pause_game()
+		elif not OS.has_feature("web"):
+			_resume_game()
 
 
 func _process(_delta: float) -> void:
@@ -170,6 +170,8 @@ func _restart_level() -> void:
 
 
 func _pause_game() -> void:
+	if visible:
+		return
 	AudioManager.play_ui("esc")
 	state = MenuState.NONE
 	options_menu.state = Options.MenuState.NONE

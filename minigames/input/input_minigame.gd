@@ -83,7 +83,9 @@ func reset() -> void:
 func _complete_stage() -> void:
 	_current_stage += 1
 	_progress_value = _progress_value + bonus_duration
-	await get_tree().create_timer(0.333).timeout
+	var delay: Tween = create_tween()
+	delay.tween_interval(0.333)
+	await delay.finished
 	if _progress_bar.value <= 0.0:
 		return
 	if _is_minigame_finished():

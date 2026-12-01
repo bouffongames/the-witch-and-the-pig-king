@@ -73,6 +73,7 @@ func _ready() -> void:
 		if button.spell != null:
 			button.pressed.connect(_on_spell_button_pressed.bind(button.spell))
 	Global.game.spell_learned.connect(enable_spells)
+	Global.game.state_changed.connect(_on_game_state_changed)
 	Dialogue.visibility_changed.connect(_on_dialogue_visibility_changed)
 	_on_dialogue_visibility_changed()
 
@@ -127,6 +128,13 @@ func _on_spell_button_pressed(spell: Spell) -> void:
 		_start_aiming(spell as GuardSpell)
 	elif spell is SelfSpell:
 		_start_minigame(spell)
+
+
+func _on_game_state_changed() -> void:
+	if Global.game.get_state() == Game.GameState.PAUSED:
+		process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _on_dialogue_visibility_changed() -> void:

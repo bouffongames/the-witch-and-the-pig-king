@@ -75,7 +75,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_animate_success()
 
 			if _current_stage >= stage_scale_ranges.size():
-				await get_tree().create_timer(0.233).timeout
+				var delay: Tween = create_tween()
+				delay.tween_interval(0.233)
+				await delay.finished
 				_animate_hide()
 				succeed.emit()
 		else:
