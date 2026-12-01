@@ -294,6 +294,5 @@ render_target_update_mode = 1
 [node name="Camera3D" type="Camera3D" parent="Level6SubViewport" unique_id=962341796]
 transform = Transform3D(0.8503518, -0.14062452, 0.50707644, 0, 0.96363056, 0.26723796, -0.5262146, -0.22724628, 0.819425, -77.67006, 3.5907316, 141.49644)
 
-[node name="Level6Light" parent="Level6SubViewport" unique_id=255251692 node_paths=PackedStringArray("door_gates") instance=ExtResource("9_ayo4i")]
+[node name="Level6Light" parent="Level6SubViewport" unique_id=2028972544 instance=ExtResource("9_ayo4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 143)
-door_gates = [NodePath("Objects/DoorGate"), NodePath("Objects/DoorGate2"), NodePath("Objects/DoorGate3"), null, null, null]
