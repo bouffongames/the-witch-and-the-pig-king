@@ -651,7 +651,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 6)
 [node name="WallEnd12" parent="NavigationRegion3D/Walls" unique_id=745404750 groups=["hideable"] instance=ExtResource("13_sdb36")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2, 1, 0)
 
-[node name="WallEnd15" parent="NavigationRegion3D/Walls" unique_id=247746578 groups=["hideable"] instance=ExtResource("13_sdb36")]
+[node name="WallEnd15" parent="NavigationRegion3D/Walls" unique_id=247746578 instance=ExtResource("13_sdb36")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 6, 1, -8)
 
 [node name="WallEnd21" parent="NavigationRegion3D/Walls" unique_id=831695901 groups=["hideable"] instance=ExtResource("13_sdb36")]
