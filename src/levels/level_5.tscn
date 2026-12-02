@@ -67,7 +67,7 @@ script = ExtResource("3_veaq4")
 player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1597008775 instance=ExtResource("4_5amoy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.088095, 1.0196929, 13.257416)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.111906, 1.0196929, -3.042584)
 
 [node name="HideAllWalls" type="Node" parent="." unique_id=1271136473]
 script = ExtResource("5_qvk6p")
