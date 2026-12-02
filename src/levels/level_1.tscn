@@ -393,7 +393,7 @@ script = ExtResource("24_owqi3")
 _body = NodePath("StaticBody3D")
 _navigation_region = NodePath("../..")
 
-[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=882521514]
+[node name="door_gate" parent="NavigationRegion3D/Objects/DoorGate" index="0" unique_id=643566056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 
 [node name="StaticBody3D" parent="NavigationRegion3D/Objects/DoorGate" index="1" unique_id=1215096006]
@@ -517,7 +517,7 @@ transform = Transform3D(0.9979803, 0.06257694, 0.010927665, -0.06332877, 0.96660
 [node name="crate_gltf" parent="NavigationRegion3D/Decorations" unique_id=881540509 instance=ExtResource("55_4vvpn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.909088, 0, 12.742737)
 
-[node name="crate" parent="NavigationRegion3D/Decorations/crate_gltf" index="0" unique_id=1274361382]
+[node name="crate" parent="NavigationRegion3D/Decorations/crate_gltf" index="0" unique_id=269847566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
 [node name="crateDark_gltf" parent="NavigationRegion3D/Decorations" unique_id=1850862491 instance=ExtResource("56_263vh")]
@@ -552,7 +552,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.70
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9, 1, 1.8000002)
 sleep = true
 thoughts = Array[ExtResource("54_f54mj")]([SubResource("Resource_6u8ge"), SubResource("Resource_f54mj")])
-patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D"), NodePath("../PatrolMarker3D2"), NodePath("../PatrolMarker3D3"), NodePath("../PatrolMarker3D4")])
+patrolling_points = Array[NodePath]([NodePath("../PatrolMarker3D"), NodePath("../PatrolMarker3D2"), NodePath("../PatrolMarker3D3"), NodePath("../PatrolMarker3D5")])
 
 [node name="Guard2" parent="." unique_id=927176163 instance=ExtResource("53_6u8ge")]
 transform = Transform3D(-0.9848077, 0, -0.17364827, 0, 1, 0, 0.17364827, 0, -0.9848077, -10.8, 1, -1.8999999)
